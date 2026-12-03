@@ -1,0 +1,107 @@
+# 05 — UX, interface et parcours
+
+## 1. Direction artistique
+
+**Univers souhaité :** féerique, doux, élégant et lisible, inspiré de l'atmosphère du collectionnisme Bella Sara, sans reproduire les logos, interfaces, illustrations ou typographies protégés du produit officiel sans autorisation. Priorité à la manipulation d'inventaires massifs : la beauté ne doit pas ralentir la recherche.
+
+- Palette validée par le porteur (03/12/2026) : fond **rose très clair, proche du blanc** ; blocs/étiquettes de nom de série en **mauve doux** ; petites **étoiles décoratives gris clair ou blanc** semées sur le fond. Ambiance pastel et douce, à décliner ensuite en mode sombre équivalent (contrastes AA à vérifier, cf. §11).
+- Cartes en grille avec grande vignette **si visuel autorisé**, sinon silhouette/placeholder neutre et métadonnées lisibles. Photo de carte **agrandissable au clic** (lightbox/zoom), fermeture facile, alternative clavier.
+- Badges discrets : langue, édition, type foil, statut de vérification.
+- Version mobile pour cocher vite dans un classeur ; desktop pour recherche avancée, tableaux et validation en lots.
+- Navigation de base : **Explorer · Ma collection · Mes recherches · Marché · Profil** ; menu « Administration » selon rôle.
+
+## 2. Page d'accueil
+
+- **Bandeau d'en-tête** : zone décorative (déclinaison du §1 : fond pastel, étoiles), titre du site **personnalisable par l'administrateur** (ex. par défaut « Bella Sara Dex »), sans réutiliser de logo/visuel officiel protégé.
+- **Liste verticale de toutes les séries** (une ligne/bloc par série — étiquette mauve sur fond clair, pas une grille de tuiles), triée par **ordre chronologique de sortie** (jamais alphabétique) ; chaque entrée ouvre la page de la série.
+- Barre de recherche universelle, recherche par numéro + série, accès rapide « Ajouter mes cartes », récemment documentées et annonces, en complément de la liste.
+- Ne pas afficher une grande « cote totale » sans expliquer la couverture estimée.
+
+**Ouvert :** date de référence du tri chronologique à confirmer quand les marchés d'une même série sortent à des dates différentes (première édition mondiale vs édition suivie par l'utilisateur).
+
+## 3. Page d'une série
+
+- En-tête avec nom canonique, alias locaux, liste d'éditions disponibles, année/source si connue.
+- Filtres persistants : édition, langue, catégorie, finition, statut vérification, « mes manquantes ».
+- Mode galerie et mode tableau ; navigation clavier, recherche immédiate et tri par numéro **imprimé**.
+- Cocher une carte et quantité sans quitter la grille ; états indéterminés si la variante est ambiguë.
+- **Compteur contextualisé** : `23/48 cartes standard FR confirmées` plutôt que `23/48` non défini.
+- **Langue d'affichage** : la série s'affiche dans la langue choisie à la création du compte (ex. français) ; si aucune édition n'existe dans cette langue, repli sur la langue d'origine disponible (jamais de traduction inventée). Les **versions alternatives en d'autres langues** de la même carte restent accessibles, jamais fusionnées silencieusement.
+- **Cartes promo** : affichées **en fin de liste** par défaut ; un **module/réglage** permet de les faire remonter en tête si l'utilisateur le préfère.
+
+**Ouvert :** portée exacte du module promo — en fin de **chaque série** consultée, et/ou entrée distincte en fin de la liste des séries sur l'accueil ? À préciser plus tard.
+
+## 4. Fiche d'une impression
+
+```text
+[Recto autorisé]  [Verso autorisé]
+Nom local | Nom canonique | # imprimé
+Série • édition • pays/marché • langue • finition
+Statut : vérifiée / probable / litigieuse
+
+[+ Ajouter à ma collection] [♡ Rechercher] [Vendre un double]
+
+Variantes proches : FR standard | EN flat foil | EU star foil …
+Prix : ventes vérifiées / prix demandés / estimation
+Sources : [preuve 1] [preuve 2] — dernière vérification
+[Signaler une erreur]
+```
+
+Si le visuel est incertain ou non licencié, la fiche reste **entièrement utilisable** sur ses métadonnées.
+
+## 5. « Ma collection » : l'écran majeur
+
+- Tableau de bord : total d'exemplaires, références uniques, doubles, complétion par édition suivie, références recherchées.
+- Regrouper par série, langue, édition, classeur/emplacement, état et statut vente.
+- Mode « rangement dans mes classeurs » : sélectionner un album utilisateur, page, rangée et poche.
+- Import via CSV/XLSX (aperçu, colonnes suggérées, candidats, erreurs et import rejouable).
+- Import de captures ou photos : aide à identifier ; aucun engagement d'exactitude si édition/foil non visibles.
+- Export tabulaire de ses données, y compris identifiants du catalogue, sans exporter les visuels tiers sans droit.
+
+## 6. Ajout en masse sans friction
+
+**Priorité confirmée par le porteur (03/12/2026) :** d'abord recenser l'intégralité des cartes existantes (catalogue, V0) ; la case à cocher et la modale ci-dessous viennent **ensuite** (V1). Les fonctionnalités suivantes (vente, échanges, reconnaissance…) seront précisées plus tard, pas d'urgence à les détailler maintenant.
+
+1. Choisir une série puis l'édition et la langue.
+2. Ouvrir la grille numérotée.
+3. Sous chaque carte, une **case à cocher** « possédée / non possédée ». Au clic sur la carte (ou sa case), une **fenêtre modale** affiche la version de base de la carte et propose d'ajouter aussi, séparément, une **version brillante (foil)** ou une **version dans une autre langue** — sans jamais fusionner ces variantes avec la version de base.
+4. Appui répété incrémente les doubles ; appui long ouvre l'état et les notes.
+5. Enregistrer en lot et afficher les conflits de version éventuels.
+6. Si une carte n'existe pas dans le catalogue : entrée provisoire personnelle + proposition de contribution.
+
+**Important :** la manipulation du stock appartient à l'utilisateur, pas à l'équipe d'administration. Mélina peut valider la fiche canonique sans voir les possessions privées des membres.
+
+## 7. Marché : vendeur
+
+- Depuis un double : `Créer une annonce` → copie de titre, édition, identifiant précis ; ajout état, photos personnelles, prix et frais.
+- Option « composer un lot » : choix de plusieurs exemplaires avec tableau détaillé, calcul de total, décote manuelle.
+- Prévisualisation avant copie/export/eBay ; estimation explicitement indicative.
+- Tableau de vente : brouillons, actifs, réservés, vendus, retirés, source marketplace, erreurs de synchronisation.
+
+## 8. Marché : acheteur et échanges
+
+- Filtre « exactement cette impression », préférence langue, finition et état.
+- Mes recherches + alertes opt-in ; fréquence et notifications paramétrables.
+- Vue « échanges possibles » avec un autre membre seulement si chacun choisit de rendre ses disponibilités visibles.
+- Masquer adresse, email et détails personnels jusqu'à une décision explicite de contact / transaction.
+
+## 9. Administration de Mélina
+
+- **Inbox de conflits**, triée par impact : nouvelle variante possible, contradiction entre sources, média manquant, prix aberrant.
+- Pour un conflit : données de chaque source côte à côte, critères physiques, liens, zoom photo sous droits adéquats.
+- Actions : `Valider`, `Créer une variante`, `Fusionner` (avec audit), `Différer`, `Demander preuve`, `Rejeter`.
+- Validation en lot après présélection, mais interdiction de fusion automatique de variantes avec attributs opposés.
+- Tableau par série : importées / confirmées / douteuses / données manquantes.
+- Historique des décisions et bouton de révision avec raison obligatoire.
+
+## 10. Microcopies et véracité
+
+- Préférer « **Prix demandé** : 14 € » à « Valeur : 14 € ».
+- « **Aucune vente comparable vérifiée** » plutôt qu'une moyenne inventée.
+- « **Édition probable** : vérifiez le verso et la finition » plutôt qu'un badge de certitude.
+- « **Image non disponible pour cette édition** » plutôt qu'une image d'une autre variante présentée comme authentique.
+- « **Collection privée** » comme réglage par défaut.
+
+## 11. Critères d'accessibilité
+
+Contrastes AA, focus visible, navigation au clavier, alternatives textuelles, tailles tactiles suffisantes, animations réduites avec `prefers-reduced-motion`, filtres utilisables sans couleur seule, champs correctement labellisés et fonctionnement sur connexion mobile lente.

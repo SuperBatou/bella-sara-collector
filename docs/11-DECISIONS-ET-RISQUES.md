@@ -1,0 +1,103 @@
+# 11 — Décisions, hypothèses, risques et questions ouvertes
+
+**Mise à jour : 22/11/2026 — document vivant.**
+
+## Décisions validées
+
+| ID | Décision | Portée |
+| --- | --- | --- |
+| D001 | Construire un équivalent Bella Sara de Pokécardex | Catalogue + collection + cotation + vente/échanges |
+| D002 | Ambition internationale : langues, régions, éditions et variantes | Modèle de données dès le début |
+| D003 | Réutiliser au maximum les données existantes | Imports et partenariat avant toute saisie manuelle massive |
+| D004 | Mélina rejoint l'effort en expertise collection | Référente des différenciations et des validations complexes |
+| D005 | Priorité au catalogue V0 puis inventaire V1 | Ventes et reconnaissance photo viennent ensuite |
+| D006 | Les prix devront distinguer faits et opinions | Ventes vérifiées, annonces, repères experts distincts |
+| D007 | Projet orienté web responsive / installation sur téléphone | PWA proposée, détails techniques encore à valider |
+| D008 | Accueil : liste verticale des séries triée par ordre chronologique de sortie (pas alphabétique, pas de grille de tuiles) | `docs/05-UX-UI-ET-PARCOURS.md` §2 |
+| D009 | Bandeau d'en-tête décoratif avec titre personnalisable (ex. par défaut « Bella Sara Dex ») | `docs/05-UX-UI-ET-PARCOURS.md` §2 |
+| D010 | Page de série affichée dans la langue de compte avec repli sur la langue d'origine si indisponible ; versions alternatives toujours accessibles séparément | `docs/05-UX-UI-ET-PARCOURS.md` §3, `docs/01-PRODUIT-FONCTIONNEL.md` §8 |
+| D011 | Cartes promo en fin de liste par défaut, avec module pour les remonter en tête | `docs/05-UX-UI-ET-PARCOURS.md` §3 — portée exacte (par série et/ou accueil) à préciser |
+| D012 | Palette pastel : fond rose très clair, étiquettes de série mauves, étoiles décoratives gris clair/blanc ; photo de carte agrandissable au clic | `docs/05-UX-UI-ET-PARCOURS.md` §1 |
+| D013 | Ordre de priorité confirmé : catalogue complet d'abord (V0), puis case à cocher possédée/non possédée + modale d'ajout de variante (brillante / autre langue) en V1 ; reste des fonctionnalités détaillé plus tard | `docs/05-UX-UI-ET-PARCOURS.md` §6, `docs/01-PRODUIT-FONCTIONNEL.md` §3-4 |
+
+## Hypothèses non encore vérifiées
+
+- Les administrateurs des bases existantes accepteront un export ou un partenariat.
+- Les conditions de réutilisation permettront d'héberger des visuels de cartes sur un site public.
+- Une proportion substantielle des variantes est déjà décrite et récupérable sans validation individuelle.
+- Les vendeurs pourront connecter leur compte eBay avec les autorisations nécessaires.
+- Les données de prix seront assez abondantes pour fournir des fourchettes fiables sur une part significative des impressions.
+
+Aucune de ces hypothèses ne doit être transformée en promesse publique.
+
+## Risques et mitigation
+
+| ID | Risque | Gravité | Réponse |
+| --- | --- | --- | --- |
+| R01 | Droits images et marque | Critique | Permissions écrites, placeholders, retrait et crédits |
+| R02 | Extraction non autorisée de catalogues tiers | Critique | Contrats/export/API avec consentement et contrôle par source |
+| R03 | Fusion erronée FR/US/DE ou foil | Critique | Clés physiques, preuve, revue experte, annulation de fusion |
+| R04 | Prix trompeurs par manque de ventes | Forte | Fiabilité affichée, abstention quand insuffisant |
+| R05 | Épuisement de Mélina par validations | Forte | Validation uniquement des exceptions, regroupement des cas |
+| R06 | Saisie trop lente pour gros collectionneurs | Forte | Grille par série, import CSV, quantité/doubles, scanner plus tard |
+| R07 | Dépendance aux API marketplace | Forte | Export manuel fiable d'abord, connecteurs optionnels |
+| R08 | Atteinte aux collections privées | Critique | ACL/RLS, tests d'accès, privées par défaut, backups |
+| R09 | Coûts de stockage/scan et requêtes | Moyenne | Dérivées optimisées autorisées, quotas, cache et reporting |
+| R10 | Communautés percevant une captation de leur travail | Forte | Partenariats, attribution, échanges de corrections |
+| R11 | Marketplace interne trop complexe | Forte | Paiement interne reporté ; étude juridique avant décision |
+| R12 | Chiffres « complétude » erronés | Forte | Totaux par périmètre sourcé, inconnus explicites |
+
+## Questions ouvertes prioritaires
+
+1. **Données** : quelles sources permettront réellement un export / affichage public ; quelles restrictions et formes d'attribution ?
+2. **Marque/visuels** : quelles autorisations Bella Sara Company ApS accepterait-elle pour un projet communautaire pouvant devenir commercial ?
+3. **Mélina** : sous quel format dispose-t-elle d'un éventuel inventaire, si elle souhaite le partager ? **Pas bloquant pour la V0.**
+4. **Tech** : hébergement PostgreSQL/auth et budget mensuel maximal souhaité ?
+5. **Communauté** : profils publics opt-in, contributions modérées ; politique sur utilisateurs mineurs ?
+6. **Ventes** : marketplace interne **avec** paiements un jour, ou aide à la vente externe seulement ?
+7. **Cotations** : les preuves de ventes seront-elles obtenues via contributions, partenariat, ou source de données sous licence ?
+8. **Marque produit** : garder « Bella Sara Collector » comme nom de travail ou choisir un nom indépendant non susceptible de confusion ?
+
+## Décisions différées
+
+- Prestataire exact de base de données/auth.
+- Nom de domaine et marque définitive.
+- Modèle économique : gratuit/freemium/abonnement/commission.
+- Paiement intégré et périmètre de marketplace.
+- Échelle exacte des états des cartes ; critères de rareté experts.
+- Choix des services de reconnaissance photo et de traduction.
+
+## Format du journal des décisions
+
+Pour chaque nouvelle décision, ajouter : `ID`, `date`, `question`, `options`, `décision`, `motif`, `décideurs`, `conséquences`, `documents modifiés`, `statut`.
+
+
+## Journal d’implémentation — 22 novembre 2026, ETL V0.2
+
+- Livré : `services/etl/bella_import.py`, registre `sources.json`, base locale SQLite, semences documentaires et six tests hors réseau.
+- La base contient initialement 29 séries/sous-séries et 5 références partielles issues du Wiki Bella Sara ; **aucune variante n'est présumée vérifiée**.
+- Les outils importent CSV/TSV/JSON et, sous réserve de formats compatibles, des tableaux HTML ; l'accès API MediaWiki est expérimental et non confirmé.
+- Les URLs et droits de provenance sont conservés ; aucune image importée ; aucune cote réelle disponible.
+- L'identification conservatrice interdit la fusion aveugle d'impressions lorsque langue/édition/marché/finition manquent.
+- P0 suite : obtenir les accords/exports, créer l'adaptateur de source le plus riche et brancher une interface de revue destinée à Mélina.
+- Risque : certaines checklists possèdent des présentations HTML variées nécessitant des parseurs spécifiques, le parseur générique n'est pas exhaustif.
+- Risque : le modèle de staging SQLite ne remplace pas les migrations PostgreSQL du produit final.
+
+## Journal d'implémentation — 3 décembre 2026, séries « Bella » 2005-2006
+
+- Source : [Bella Sara Wiki — Card Series](https://bellasara.wiki.gg/wiki/Card_Series), révision du 21/06/2026 (oldid 106271), lecture d'une seule page publique (pas de contournement anti-bot, pas d'aspiration de masse).
+- Constat : la page distingue une section « Bella Series » (Bella Silver sept. 2005, Bella Gold déc. 2005, Bella Copper mars 2006, Bella Wise Warriors oct. 2006 — « exclusive to Denmark, Sweden, and Norway ») absente du fichier `services/etl/data/seed_sets.csv` (29 lignes), antérieure et distincte de la série « Bella Sara » qui commence avec « First Series » (oct. 2006).
+- Ajout de ces 4 lignes avec `set_type=bella_series` (type dédié pour ne pas les confondre avec la série « Bella Sara » principale, cf. règle AGENTS.md n°1) ; total désormais **33 séries/sous-séries**. Aucune carte individuelle de ces 4 séries n'a été transcrite (hors périmètre de la page listée) : aucune invention d'impression.
+- Tests mis à jour (`services/etl/tests/test_importer.py`, compte 29→33, `source_versions` 34→38) ; suite complète relancée et verte. Sauvegarde prise avant réexécution (`output/backup-avant-maj-bella-series.sqlite3`) ; `seed` relancé : idempotent, 0 doublon, 0 erreur.
+- Documents mis à jour en conséquence : `AGENTS.md` (état du code), `services/etl/README.md` (décompte des séries).
+- **Limite identifiée (non corrigée ici) :** le tri `ORDER BY release_year, slug` (exports `sets.csv`/rapport) n'ordonne pas par mois réel dans une même année (ex. 2007 : Second Series mars, Northern Lights juin, Ancient Lights oct., Mythology nov. ne sortent pas dans cet ordre alphabétique). Pour la liste chronologique de la page d'accueil (D008), il faudra soit un champ de tri numérique (année+mois), soit un classement manuel validé par Mélina avant mise en production.
+- Aucune image, prix ou carte individuelle supplémentaire n'a été importée ; droits d'image toujours non évalués pour ce projet.
+
+## Journal d'implémentation — 3 décembre 2026, première version du site (`apps/web`)
+
+- Livré : squelette Next.js 15 / React 19 / TypeScript / Tailwind sous `apps/web`, conforme à la stack cible de `docs/04-ARCHITECTURE-TECHNIQUE.md` §1 (choix provisoire déjà documenté, pas un nouveau choix).
+- Reprend fidèlement D008-D013 et §1-3/§6 de `docs/05-UX-UI-ET-PARCOURS.md` : bandeau personnalisable (`src/config/site.ts`), liste verticale chronologique des 33 séries avec module « promos en tête » (réglage persistant `localStorage`), page de série avec repli et avertissements d'incertitude, case à cocher + modale « version brillante / autre langue », photo agrandissable (placeholder, aucune image réelle).
+- Les 33 séries et les 5 références de cartes partielles viennent de `services/etl/data/*.csv` (mêmes sources, mêmes réserves) ; recopiées en TypeScript (`apps/web/src/data/`) plutôt que lues depuis la base SQLite, faute de backend pour l'instant — **aucune nouvelle donnée inventée**.
+- **Corrige localement** le tri chronologique (`setsInChronologicalOrder` trie par année puis mois réel) ; la limite notée plus haut (export CSV/SQL encore trié par année+alphabétique) n'est pas corrigée côté `services/etl`, seulement contournée côté front — reste à faire avant de brancher une vraie base.
+- Pas de compte, pas de confidentialité réelle, pas de backend : toute donnée « possédée »/« variante ajoutée » reste dans le navigateur local, perdue au nettoyage du cache. Definition of Done non applicable en entier (pas de test automatisé ajouté pour ce front — à faire avant de considérer une fonctionnalité « terminée »).
+- Prochaine étape suggérée : tests (Playwright/Vitest), page des cartes promo si elle doit être une entrée distincte de l'accueil (question ouverte §3), puis vrai backend/compte avant tout accès public à une collection personnelle.

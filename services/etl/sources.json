@@ -1,0 +1,44 @@
+{
+  "wiki-seed": {
+    "name": "Bella Sara Wiki – transcribed series and limited card index",
+    "homepage": "https://bellasara.wiki.gg/wiki/Card_Series",
+    "permission_status": "license_to_verify",
+    "metadata_license": "Wiki text CC BY-SA 4.0 unless otherwise noted; images excluded",
+    "notes": "Seed list transcribed from public search excerpts; verify version, revisions, attribution before public redistribution"
+  },
+  "wiki-api": {
+    "name": "Bella Sara Wiki – MediaWiki API (when accessible)",
+    "homepage": "https://bellasara.wiki.gg/",
+    "permission_status": "license_to_verify",
+    "metadata_license": "Wiki text CC BY-SA 4.0 unless otherwise noted; images excluded",
+    "notes": "Requires an explicit opt-in, compliance with access terms and robots.txt; availability unverified"
+  },
+  "ccgtrader": {
+    "name": "CCG Trader",
+    "homepage": "https://www.ccgtrader.net/games/bella-sara-tcg/",
+    "permission_status": "unknown",
+    "metadata_license": null,
+    "notes": "Use authorized export supplied by the site administrator; no scraper included"
+  },
+  "unofficial-db": {
+    "name": "Unofficial Bella Sara Database",
+    "homepage": "https://www.unofficialbellasaradatabase.com/bella-sara-cards",
+    "permission_status": "unknown",
+    "metadata_license": null,
+    "notes": "Ask for metadata and price history export; ask and sold prices must remain distinct"
+  },
+  "archive": {
+    "name": "Bella SaraRCHIVE",
+    "homepage": "https://m30wler.wixsite.com/bellasararchive",
+    "permission_status": "unknown",
+    "metadata_license": null,
+    "notes": "Do not copy, serve or republish image archives without permission"
+  },
+  "coleka": {
+    "name": "Coleka Bella Sara",
+    "homepage": "https://www.coleka.com/fr/cartes-de-collection/cartes-bella-sara_r10065",
+    "permission_status": "unknown",
+    "metadata_license": null,
+    "notes": "Request authorized exports and license; no scraper included"
+  }
+}

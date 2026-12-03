@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Décor "étoiles" : motif CSS généré (pas un visuel officiel Bella Sara),
+  cf. docs/05-UX-UI-ET-PARCOURS.md §1 et AGENTS.md règle 3.
+*/
+:root {
+  --star-color: #ffffff;
+}
+
+.bg-starfield {
+  background-color: #fdf1f2;
+  background-image:
+    radial-gradient(circle at 10% 20%, var(--star-color) 0, var(--star-color) 2px, transparent 3px),
+    radial-gradient(circle at 80% 10%, var(--star-color) 0, var(--star-color) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 60% 40%, #f3eef0 0, #f3eef0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 30% 70%, var(--star-color) 0, var(--star-color) 2px, transparent 3px),
+    radial-gradient(circle at 90% 80%, #f3eef0 0, #f3eef0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 45% 90%, var(--star-color) 0, var(--star-color) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 15% 55%, #f3eef0 0, #f3eef0 1.5px, transparent 2.5px);
+  background-size: 160px 160px;
+  background-repeat: repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-zoomable {
+    transition: transform 150ms ease-out;
+  }
+  .card-zoomable:hover {
+    transform: scale(1.03);
+  }
+}

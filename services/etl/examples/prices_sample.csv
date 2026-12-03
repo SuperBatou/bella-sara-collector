@@ -1,0 +1,3 @@
+source_record_key,printing_source,printing_source_record_key,observation_type,amount,currency,observed_at,proof_url
+TEST-PRICE-1,demo,TEST-001,asking_price,10.00,EUR,2026-11-22,
+TEST-PRICE-2,demo,TEST-002,verified_sale,15.50,EUR,2026-11-21,https://example.invalid/transaction-test

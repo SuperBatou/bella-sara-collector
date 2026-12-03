@@ -1,0 +1,4 @@
+source_record_key,name,set,number,language,market,finish,edition,card_type,source_url
+TEST-001,Exemple A,Second Series,1/97,fr,FR,standard,FR 2007,horse,https://example.invalid/test1
+TEST-002,Exemple A,Second Series,1/97,en,US,flat_foil,US 2007,horse,https://example.invalid/test2
+TEST-003,Exemple B,Second Series,2/97,,,,,horse,https://example.invalid/test3
