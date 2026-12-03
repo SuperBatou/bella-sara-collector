@@ -20,6 +20,8 @@
 | D012 | Palette pastel : fond de page rose avec étoiles blanches à 4 branches scintillantes (pas le bandeau, qui recevra une photo de chevaux), étiquettes de série mauves, photo de carte agrandissable au clic | `docs/05-UX-UI-ET-PARCOURS.md` §1 |
 | D014 | Barre fixe (menu ☰ à gauche, compte à droite) visible en permanence au défilement + bouton « remonter en haut » après défilement | `docs/05-UX-UI-ET-PARCOURS.md` §1 |
 | D015 | Espace de présentation (texte + emplacements d'image) entre le bandeau et la liste des séries, plutôt qu'un accès direct à la liste | `docs/05-UX-UI-ET-PARCOURS.md` §1-2 |
+| D016 | Fiche carte en modale (numéro/date série/langue/artiste/type/finition, « Inconnu » si non documenté) + case « je la possède » ; cartes non possédées grisées dans la grille ; jauge violette possédé/total sur la liste des séries | `docs/05-UX-UI-ET-PARCOURS.md` §6 bis |
+| D017 | Pas d'image de carte scannée publiée sur le site tant que les droits ne sont pas clarifiés (AGENTS.md règle 3, risque R01) ; extraction du wiki limitée aux 33 pages de série, jamais aux pages individuelles de carte (pas de crawl de masse, AGENTS.md règle 4) | `docs/02-SOURCES-ET-STRATEGIE-IMPORT.md`, `docs/09-JURIDIQUE-ET-CONFORMITE.md` |
 | D013 | Ordre de priorité confirmé : catalogue complet d'abord (V0), puis case à cocher possédée/non possédée + modale d'ajout de variante (brillante / autre langue) en V1 ; reste des fonctionnalités détaillé plus tard | `docs/05-UX-UI-ET-PARCOURS.md` §6, `docs/01-PRODUIT-FONCTIONNEL.md` §3-4 |
 
 ## Hypothèses non encore vérifiées

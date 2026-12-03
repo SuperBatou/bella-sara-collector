@@ -74,6 +74,13 @@ Si le visuel est incertain ou non licencié, la fiche reste **entièrement utili
 
 **Important :** la manipulation du stock appartient à l'utilisateur, pas à l'équipe d'administration. Mélina peut valider la fiche canonique sans voir les possessions privées des membres.
 
+### 6 bis. Fiche carte en modale et indicateurs de possession (précisé le 04/12/2026)
+
+- Clic sur une carte → **modale** avec image (placeholder tant que les droits visuels ne sont pas clarifiés), numéro, date (celle de la série, les cartes n'ont pas de date individuelle documentée), langue, artiste, type, finition — chaque champ inconnu affiche « Inconnu », jamais une valeur devinée.
+- Dans la modale : case **« Je possède cette carte »** ; une fois cochée, propose d'ajouter aussi une version brillante ou dans une autre langue.
+- Dans la grille d'une série : une carte **possédée reste pleinement visible** ; une carte **non possédée est grisée/estompée** (pas masquée, reste cliquable pour la cocher).
+- Sur la liste des séries (accueil) : **jauge violette** possédé/total par série, avec le compte `possédées/total` à son extrémité ; si aucune carte n'est encore répertoriée pour une série, afficher « Cartes non encore répertoriées » plutôt qu'une jauge à 0 trompeuse.
+
 ## 7. Marché : vendeur
 
 - Depuis un double : `Créer une annonce` → copie de titre, édition, identifiant précis ; ajout état, photos personnelles, prix et frais.
