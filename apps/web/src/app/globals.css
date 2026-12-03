@@ -14,10 +14,10 @@
 
 .bg-stars-pink {
   background-color: #f7d2da;
-  background-image: var(--star-svg), var(--star-svg), var(--star-svg), var(--star-svg);
-  background-repeat: repeat, repeat, repeat, repeat;
-  background-size: 160px 160px, 110px 110px, 90px 90px, 200px 200px;
-  background-position: 0 0, 55px 40px, 20px 90px, 130px 10px;
+  background-image: var(--star-svg), var(--star-svg);
+  background-repeat: repeat, repeat;
+  background-size: 260px 260px, 320px 320px;
+  background-position: 0 0, 160px 140px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
