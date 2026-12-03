@@ -23,7 +23,7 @@ Projet **Bella Sara Collector**, spécifié le **22 novembre 2026**. Objectif : 
 
 ## État du code existant
 
-**Importeur V0.2 disponible** : `services/etl/bella_import.py` (SQLite + CSV/JSON/HTML, mode API Wiki expérimental), tests dans `services/etl/tests`, exécutable avec `python -m pytest -q services/etl/tests`. Lire `services/etl/README.md` avant toute évolution. La base locale contient 33 séries/sous-séries (dont les 4 « Bella Series » 2005-2006, exclusives Danemark/Suède/Norvège, ajoutées le 03/12/2026) et 5 références partielles, mais pas d'import mondial. Ne pas présenter l'API Wiki comme déjà vérifiée ; ne pas publier les médias ou les données sans contrôle des droits.
+**Importeur V0.2 disponible** : `services/etl/bella_import.py` (SQLite + CSV/JSON/HTML, mode API Wiki expérimental), tests dans `services/etl/tests`, exécutable avec `python -m pytest -q services/etl/tests`. Lire `services/etl/README.md` avant toute évolution. La base locale contient 33 séries/sous-séries (dont les 4 « Bella Series » 2005-2006, exclusives Danemark/Suède/Norvège, ajoutées le 03/12/2026) et 2500 références de cartes transcrites des 33 pages de série du wiki le 04/12/2026 (source `wiki-series-pages`) ; **toutes marquées `missing_variant_identifiers`** (langue/édition/marché/finition non documentés par la source pour la quasi-totalité), pas de scan/image publié, pas d'import mondial vérifié. Ne pas présenter l'API Wiki comme déjà vérifiée ; ne pas publier les médias ou les données sans contrôle des droits.
 
 ## Priorité immédiate à proposer
 

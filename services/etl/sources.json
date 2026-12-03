@@ -6,6 +6,13 @@
     "metadata_license": "Wiki text CC BY-SA 4.0 unless otherwise noted; images excluded",
     "notes": "Seed list transcribed from public search excerpts; verify version, revisions, attribution before public redistribution"
   },
+  "wiki-series-pages": {
+    "name": "Bella Sara Wiki – per-series checklist pages (Card Series links, English tab)",
+    "homepage": "https://bellasara.wiki.gg/wiki/Card_Series",
+    "permission_status": "license_to_verify",
+    "metadata_license": "Wiki text CC BY-SA 4.0 unless otherwise noted; images excluded — no page checked states image rights",
+    "notes": "Transcribed 04/12/2026 from the 33 series pages linked off Card_Series (English-tab checklists only; no crawl beyond those 33 pages, no individual card pages fetched). Several series pages state a different total than their own enumerated checklist (not resolved, left as-is); several long pages were only partially read (non-English tabs, some Energy sections) — see docs/11-DECISIONS-ET-RISQUES.md for the full list of caveats per series before treating any series as complete."
+  },
   "wiki-api": {
     "name": "Bella Sara Wiki – MediaWiki API (when accessible)",
     "homepage": "https://bellasara.wiki.gg/",

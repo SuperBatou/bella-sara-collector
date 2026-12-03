@@ -8,6 +8,7 @@
 - `output/bella_sara_staging.sqlite3` — base SQLite initiale préremplie et vérifiée.
 - `data/seed_sets.csv` — **33 séries/sous-séries** transcrites de la page « Card Series » du wiki Bella Sara, révision du 21/06/2026 (oldid 106271) : 4 « Bella Series » 2005-2006 exclusives Danemark/Suède/Norvège ; 21 « Bella Sara Series » dont une annoncée mais non sortie ; 5 séries promo ; 2 certificats ; 1 série non confirmée.
 - `data/seed_cards_wiki_excerpt.csv` — **5 références partielles** de *Second Series* connues via l'index public du wiki. **Aucune finition, langue ou édition n'a été déduite.**
+- `data/seed_cards_wiki_series_pages.csv` — **2495 références** transcrites le 04/12/2026 depuis les 33 pages de série liées depuis « Card Series » (onglet anglais uniquement, pas de pages de carte individuelles). Toutes marquées en revue (`missing_variant_identifiers`) : langue/édition/marché/finition non documentés par la source pour la quasi-totalité. Plusieurs séries ont un total affiché par le wiki différent de leur propre tableau de cartes, et certaines pages très longues n'ont été lues que partiellement (onglets non anglais, certaines sections Energy) — voir `journal d'implémentation` du 04/12/2026 dans `docs/11-DECISIONS-ET-RISQUES.md` pour le détail série par série avant toute communication publique de complétude.
 - `sources.json` — registre des sources, droits et limites connus.
 - `output/export/*.csv` — exports prêts à consulter.
 - `examples/*` — données **fictives pour tests uniquement**, ne pas importer dans le catalogue officiel.

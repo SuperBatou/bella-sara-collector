@@ -114,3 +114,25 @@ Pour chaque nouvelle décision, ajouter : `ID`, `date`, `question`, `options`, `
 - Ajouté : `IntroSection.tsx`, espace de présentation avant la liste des séries, texte sobre + emplacements d'image marqués « à venir » — pas de contenu inventé sur des fonctionnalités non construites.
 - Suppression de `Header.tsx` (remplacé par `Hero.tsx` + `TopBar.tsx`), devenu sans référence.
 - Build de production revérifié (export statique OK) avant republication.
+
+## Journal d'implémentation — 4 décembre 2026, import des 33 listes de cartes (source `wiki-series-pages`)
+
+**Demande :** recenser toutes les cartes de chaque série depuis le wiki fourni, alimenter le site, fiche carte en modale avec case « je la possède », jauge de progression par série.
+
+**Collecte :** 4 agents, chacun borné à un sous-ensemble fixe des 33 pages de série déjà identifiées (liens exacts obtenus depuis `Card_Series`), **sans suivre aucun lien vers une page de carte individuelle** (pas de crawl de masse, AGENTS.md règle 4). Aucune page bloquée (pas de 403/429/CAPTCHA). 2662 lignes brutes → **2495 cartes retenues** après suppression de 167 doublons exacts (même série+nom+numéro) détectés pendant la consolidation.
+
+**Import :** `services/etl/data/seed_cards_wiki_series_pages.csv` → `python bella_import.py import-file --kind cards --dry-run` puis import réel, source déclarée dans `sources.json` (`wiki-series-pages`, licence à vérifier, images explicitement exclues). Résultat : 2495 créations, 0 erreur ; **2500 `reviews_open`** (`missing_variant_identifiers` quasi systématique — langue/édition/marché/finition non documentés par la source pour la quasi-totalité, donc **aucune fusion de variante n'a été tentée**, conformément à la règle « pas de fusion sans identification physique complète ») + 5 `possible_same_printing` (noms identiques à des numéros différents dans une même série, ex. Mythology) à trancher par Mélina, pas par une heuristique.
+
+**Réserves connues par série (à lire avant de présenter une série comme complète ou de calculer un taux de complétion) :**
+- **Comptages qui ne correspondent pas au total affiché par le wiki lui-même** (incohérence de la source, non résolue par nous) : Bella Gold, Bella Copper, Northern Lights, Ancient Lights, Mythology, Magical Friends, Baby Bella, Treasures, Royalty, Bella's Ball, Sunflowers, Spring Carnival, Summer Camp.
+- **Pages tronquées à la lecture** (dépassaient la limite d'une requête de récupération unique ; onglets non anglais, parfois des sections Energy, non lus pour rester dans un fetch borné, pas une seconde requête) : Second Series (~200k/298k caractères lus), et les 8 séries du lot 2 (Mythology → Sunflowers, ~1/3 de pages de 140-300k caractères).
+- **Sections Energy introuvables dans le texte lu malgré un onglet annoncé** : First Series, Northern Lights, Ancient Lights.
+- **Comptage volontairement incomplet signalé par la source elle-même** : Foals (« 45 of 55 »), Baby Bella Certificates (« Exact Number Unknown »).
+- **« Foals - 2017 Promos » pourrait être une réimpression/variante d'un autre set promo** (comparaison recto/verso 2013↔2017 vue sur la page) — à vérifier avant de la traiter comme une série pleinement distincte.
+- Détail complet, série par série : `apps/web/src/data/series-meta.generated.json` (`totalStatedOnPage`, `fetchNotes`) et la colonne correspondante affichée sur chaque page de série du site (« Décompte indicatif »).
+
+**Droits d'image (rappel R01/D017) :** aucune des 33 pages ne donne de licence/droit pour les scans de cartes — seule la licence de texte CC BY-SA du site, qui ne couvre pas les images (AGENTS.md règle 3). Une page (Dreamriders Certificates) contient une note vague indiquant qu'une information aurait été « copiée sans permission » ailleurs — signalé, non exploité. **Aucune image n'a été téléchargée ni publiée** ; le site garde un placeholder silhouette partout. Artiste/illustrateur : absent de toutes les pages lues, champ `artist` donc `null` sur les 2495 cartes — c'est fidèle à la source, pas un oubli.
+
+**Site :** `apps/web/src/data/cards.ts` importe désormais `cards.generated.json` (2495 cartes) au lieu des 5 cartes codées en dur ; fiche carte en modale (numéro, date de série, langue, artiste, type, finition — « Inconnu » si non documenté) avec case « je la possède » ; cartes non possédées grisées dans la grille ; jauge violette possédé/total sur l'accueil, avec repli explicite « Cartes non encore répertoriées » là où il n'y a pas encore de données (nulle part après cet import, mais le code le gère si une série future en manque).
+
+**Pas fait / explicitement hors de ce lot :** aucune image, aucun prix, aucune donnée d'artiste inventée ; pas de résolution des incohérences de comptage du wiki (laissées à Mélina) ; pas de nouvel import ETL vers PostgreSQL (toujours une base SQLite de staging) ; pas de contact pris avec les détenteurs de droits.

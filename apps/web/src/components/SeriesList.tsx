@@ -124,8 +124,8 @@ export function SeriesList() {
         >
           Bella Sara Wiki — Card Series
         </a>{" "}
-        (révision du 21/06/2026). Liste de séries, pas encore de catalogue mondial des
-        impressions physiques — voir chaque page de série.
+        (révision du 21/06/2026) et pages de série individuelles (04/12/2026). Décomptes
+        indicatifs, pas encore un catalogue mondial vérifié — voir chaque page de série.
       </p>
     </section>
   );

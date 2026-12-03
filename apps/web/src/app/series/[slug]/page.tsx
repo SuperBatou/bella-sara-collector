@@ -3,6 +3,14 @@ import { notFound } from "next/navigation";
 import { getSetBySlug, SETS } from "@/data/sets";
 import { getCardsForSet } from "@/data/cards";
 import { CardTile } from "@/components/CardTile";
+import seriesMeta from "@/data/series-meta.generated.json";
+
+interface SeriesMeta {
+  setSlug: string;
+  totalStatedOnPage: number | null;
+  cardsExtracted: number;
+  fetchNotes: string;
+}
 
 export function generateStaticParams() {
   return SETS.map((set) => ({ slug: set.slug }));
@@ -18,6 +26,11 @@ export default async function SeriesPage({
   if (!set) notFound();
 
   const cards = getCardsForSet(set.slug);
+  const meta = (seriesMeta as SeriesMeta[]).find((m) => m.setSlug === set.slug);
+  const hasCaveat =
+    meta &&
+    (meta.fetchNotes ||
+      (meta.totalStatedOnPage !== null && meta.totalStatedOnPage !== cards.length));
 
   return (
     <main>
@@ -37,14 +50,27 @@ export default async function SeriesPage({
       <section className="mx-auto max-w-3xl px-4 py-8">
         {cards.length > 0 ? (
           <>
-            <p className="mb-4 text-sm text-bellamauve-600">
-              {cards.length} référence(s) documentaire(s) partielle(s) — langue, édition
-              et finition non documentées par la source, affichées comme inconnues plutôt
+            <p className="mb-2 text-sm text-bellamauve-600">
+              {cards.length} carte(s) répertoriée(s) — langue, édition et finition non
+              documentées par la source pour la plupart, affichées comme inconnues plutôt
               que devinées.
             </p>
+            {hasCaveat && (
+              <p className="mb-4 rounded-lg border border-bellamauve-300 bg-white/70 p-3 text-xs text-bellamauve-500">
+                ⚠ Décompte indicatif : {meta?.totalStatedOnPage !== null &&
+                meta?.totalStatedOnPage !== cards.length
+                  ? `le wiki indique ${meta?.totalStatedOnPage} carte(s) pour cette série, un chiffre différent de ce qui a pu être relevé ici. `
+                  : ""}
+                {meta?.fetchNotes}
+              </p>
+            )}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
               {cards.map((card) => (
-                <CardTile key={card.numberRaw} card={card} seriesDateLabel={set.dateLabel} />
+                <CardTile
+                  key={`${card.numberRaw}-${card.name}`}
+                  card={card}
+                  seriesDateLabel={set.dateLabel}
+                />
               ))}
             </div>
           </>
