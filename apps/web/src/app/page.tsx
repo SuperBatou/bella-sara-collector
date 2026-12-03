@@ -1,10 +1,12 @@
-import { Header } from "@/components/Header";
+import { Hero } from "@/components/Hero";
+import { IntroSection } from "@/components/IntroSection";
 import { SeriesList } from "@/components/SeriesList";
 
 export default function HomePage() {
   return (
     <main>
-      <Header />
+      <Hero />
+      <IntroSection />
       <SeriesList />
     </main>
   );

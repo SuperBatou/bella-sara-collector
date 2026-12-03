@@ -21,7 +21,7 @@ export default async function SeriesPage({
 
   return (
     <main>
-      <div className="bg-starfield border-b border-bellamauve-300 px-4 py-8">
+      <div className="mx-4 mt-4 rounded-2xl border border-bellamauve-300 bg-white/70 px-4 py-6 backdrop-blur-sm sm:px-6">
         <div className="mx-auto max-w-3xl">
           <Link href="/" className="text-sm text-bellamauve-500 underline">
             ← Toutes les séries

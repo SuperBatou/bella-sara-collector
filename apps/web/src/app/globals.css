@@ -3,32 +3,45 @@
 @tailwind utilities;
 
 /*
-  Décor "étoiles" : motif CSS généré (pas un visuel officiel Bella Sara),
-  cf. docs/05-UX-UI-ET-PARCOURS.md §1 et AGENTS.md règle 3.
+  Décor "étoiles scintillantes" : motif CSS généré (pas un visuel officiel
+  Bella Sara, cf. AGENTS.md règle 3), sur fond rose — pour le FOND DE PAGE,
+  pas pour le bandeau (qui recevra une photo de chevaux fournie séparément).
+  Étoile à 4 branches (N/S/E/O) en blanc, cf. docs/05-UX-UI-ET-PARCOURS.md §1.
 */
 :root {
-  --star-color: #ffffff;
+  --star-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' d='M50 38C50 38 51 47 53 49C55 51 62 50 62 50C62 50 55 51 53 53C51 55 50 62 50 62C50 62 49 55 47 53C45 51 38 50 38 50C38 50 45 51 47 49C49 47 50 38 50 38Z'/%3E%3C/svg%3E");
 }
 
-.bg-starfield {
-  background-color: #fdf1f2;
-  background-image:
-    radial-gradient(circle at 10% 20%, var(--star-color) 0, var(--star-color) 2px, transparent 3px),
-    radial-gradient(circle at 80% 10%, var(--star-color) 0, var(--star-color) 1.5px, transparent 2.5px),
-    radial-gradient(circle at 60% 40%, #f3eef0 0, #f3eef0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 30% 70%, var(--star-color) 0, var(--star-color) 2px, transparent 3px),
-    radial-gradient(circle at 90% 80%, #f3eef0 0, #f3eef0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 45% 90%, var(--star-color) 0, var(--star-color) 1.5px, transparent 2.5px),
-    radial-gradient(circle at 15% 55%, #f3eef0 0, #f3eef0 1.5px, transparent 2.5px);
-  background-size: 160px 160px;
-  background-repeat: repeat;
+.bg-stars-pink {
+  background-color: #f7d2da;
+  background-image: var(--star-svg), var(--star-svg), var(--star-svg), var(--star-svg);
+  background-repeat: repeat, repeat, repeat, repeat;
+  background-size: 160px 160px, 110px 110px, 90px 90px, 200px 200px;
+  background-position: 0 0, 55px 40px, 20px 90px, 130px 10px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .bg-stars-pink {
+    animation: twinkle 4s ease-in-out infinite;
+  }
   .card-zoomable {
     transition: transform 150ms ease-out;
   }
   .card-zoomable:hover {
     transform: scale(1.03);
   }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    background-color: #f7d2da;
+  }
+  50% {
+    background-color: #f3c3cd;
+  }
+}
+
+.topbar-shadow {
+  box-shadow: 0 1px 6px rgba(111, 76, 118, 0.15);
 }

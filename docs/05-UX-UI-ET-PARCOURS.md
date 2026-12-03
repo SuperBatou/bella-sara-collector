@@ -4,11 +4,14 @@
 
 **Univers souhaité :** féerique, doux, élégant et lisible, inspiré de l'atmosphère du collectionnisme Bella Sara, sans reproduire les logos, interfaces, illustrations ou typographies protégés du produit officiel sans autorisation. Priorité à la manipulation d'inventaires massifs : la beauté ne doit pas ralentir la recherche.
 
-- Palette validée par le porteur (03/12/2026) : fond **rose très clair, proche du blanc** ; blocs/étiquettes de nom de série en **mauve doux** ; petites **étoiles décoratives gris clair ou blanc** semées sur le fond. Ambiance pastel et douce, à décliner ensuite en mode sombre équivalent (contrastes AA à vérifier, cf. §11).
+- Palette précisée par le porteur (03 et 04/12/2026) : le **fond de page** (pas le bandeau) est **rose** avec de petites **étoiles blanches à 4 branches scintillantes** (N/S/E/O, pas des points) ; blocs/étiquettes de nom de série en **mauve doux**. Ambiance pastel et douce, à décliner ensuite en mode sombre équivalent (contrastes AA à vérifier, cf. §11).
+- **Bandeau d'accueil** : recevra une photo de chevaux fournie par le porteur (pas de fond étoilé dessus, pas de visuel officiel Bella Sara en attendant) ; le titre et l'accroche restent en surimpression.
 - Cartes en grille avec grande vignette **si visuel autorisé**, sinon silhouette/placeholder neutre et métadonnées lisibles. Photo de carte **agrandissable au clic** (lightbox/zoom), fermeture facile, alternative clavier.
 - Badges discrets : langue, édition, type foil, statut de vérification.
 - Version mobile pour cocher vite dans un classeur ; desktop pour recherche avancée, tableaux et validation en lots.
-- Navigation de base : **Explorer · Ma collection · Mes recherches · Marché · Profil** ; menu « Administration » selon rôle.
+- **Barre fixe toujours visible au défilement** (coin haut gauche : menu ☰ ; coin haut droit : icône compte/connexion) ; **bouton « remonter en haut »** visible après défilement — explicitement demandé, à ne pas retirer sans redemander.
+- Navigation de base (dans le menu ☰) : **Explorer · Ma collection · Mes recherches · Marché · Profil** ; menu « Administration » selon rôle. Seul « Explorer » est actif tant que comptes/inventaire (V1) n'existent pas ; les autres s'affichent désactivés (« Bientôt »), jamais comme s'ils fonctionnaient déjà.
+- Avant la liste des séries : un **espace de présentation** (texte d'intro + emplacements d'image) plutôt qu'un saut direct à la liste.
 
 ## 2. Page d'accueil
 

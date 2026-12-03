@@ -14,6 +14,8 @@ const config: Config = {
           50: "#fffaf9",
           100: "#fdf1f2",
           200: "#fbe4e8",
+          300: "#f7d2da",
+          400: "#f0a8b8",
         },
         bellamauve: {
           300: "#d9c0de",

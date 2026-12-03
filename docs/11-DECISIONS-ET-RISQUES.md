@@ -17,7 +17,9 @@
 | D009 | Bandeau d'en-tête décoratif avec titre personnalisable (ex. par défaut « Bella Sara Dex ») | `docs/05-UX-UI-ET-PARCOURS.md` §2 |
 | D010 | Page de série affichée dans la langue de compte avec repli sur la langue d'origine si indisponible ; versions alternatives toujours accessibles séparément | `docs/05-UX-UI-ET-PARCOURS.md` §3, `docs/01-PRODUIT-FONCTIONNEL.md` §8 |
 | D011 | Cartes promo en fin de liste par défaut, avec module pour les remonter en tête | `docs/05-UX-UI-ET-PARCOURS.md` §3 — portée exacte (par série et/ou accueil) à préciser |
-| D012 | Palette pastel : fond rose très clair, étiquettes de série mauves, étoiles décoratives gris clair/blanc ; photo de carte agrandissable au clic | `docs/05-UX-UI-ET-PARCOURS.md` §1 |
+| D012 | Palette pastel : fond de page rose avec étoiles blanches à 4 branches scintillantes (pas le bandeau, qui recevra une photo de chevaux), étiquettes de série mauves, photo de carte agrandissable au clic | `docs/05-UX-UI-ET-PARCOURS.md` §1 |
+| D014 | Barre fixe (menu ☰ à gauche, compte à droite) visible en permanence au défilement + bouton « remonter en haut » après défilement | `docs/05-UX-UI-ET-PARCOURS.md` §1 |
+| D015 | Espace de présentation (texte + emplacements d'image) entre le bandeau et la liste des séries, plutôt qu'un accès direct à la liste | `docs/05-UX-UI-ET-PARCOURS.md` §1-2 |
 | D013 | Ordre de priorité confirmé : catalogue complet d'abord (V0), puis case à cocher possédée/non possédée + modale d'ajout de variante (brillante / autre langue) en V1 ; reste des fonctionnalités détaillé plus tard | `docs/05-UX-UI-ET-PARCOURS.md` §6, `docs/01-PRODUIT-FONCTIONNEL.md` §3-4 |
 
 ## Hypothèses non encore vérifiées
@@ -101,3 +103,12 @@ Pour chaque nouvelle décision, ajouter : `ID`, `date`, `question`, `options`, `
 - **Corrige localement** le tri chronologique (`setsInChronologicalOrder` trie par année puis mois réel) ; la limite notée plus haut (export CSV/SQL encore trié par année+alphabétique) n'est pas corrigée côté `services/etl`, seulement contournée côté front — reste à faire avant de brancher une vraie base.
 - Pas de compte, pas de confidentialité réelle, pas de backend : toute donnée « possédée »/« variante ajoutée » reste dans le navigateur local, perdue au nettoyage du cache. Definition of Done non applicable en entier (pas de test automatisé ajouté pour ce front — à faire avant de considérer une fonctionnalité « terminée »).
 - Prochaine étape suggérée : tests (Playwright/Vitest), page des cartes promo si elle doit être une entrée distincte de l'accueil (question ouverte §3), puis vrai backend/compte avant tout accès public à une collection personnelle.
+
+## Journal d'implémentation — 4 décembre 2026, retours esthétique/navigation (D012 révisé, D014, D015)
+
+- Retour du porteur : le fond rose + étoiles était sur le bandeau au lieu du fond de page ; les étoiles devaient être des sparkles à 4 branches (N/S/E/O), pas des points ; le bandeau recevra une vraie photo de chevaux (à venir, non fournie ici).
+- Appliqué : fond de page (`bg-stars-pink`, `apps/web/src/app/globals.css`) rose avec sparkle SVG généré (pas un visuel officiel) ; bandeau redevenu une zone neutre avec cadre pointillé et texte « photo de chevaux à venir » (`apps/web/src/components/Hero.tsx`), prêt à recevoir l'image fournie séparément.
+- Ajouté : barre fixe menu/compte (`TopBar.tsx`, `MenuDrawer.tsx`, `AccountButton.tsx`) et bouton « remonter en haut » (`BackToTop.tsx`) — explicitement demandés comme importants, ne pas retirer sans redemander. Le menu n'active que « Explorer » ; les autres entrées sont visibles mais marquées « Bientôt », pour ne pas laisser croire à une fonctionnalité déjà disponible (AGENTS.md règle 11).
+- Ajouté : `IntroSection.tsx`, espace de présentation avant la liste des séries, texte sobre + emplacements d'image marqués « à venir » — pas de contenu inventé sur des fonctionnalités non construites.
+- Suppression de `Header.tsx` (remplacé par `Hero.tsx` + `TopBar.tsx`), devenu sans référence.
+- Build de production revérifié (export statique OK) avant republication.
