@@ -2,20 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import type { CardSet } from "@/data/sets";
 import { setsInChronologicalOrder, setsWithPromosFirst } from "@/data/sets";
 import { getCardsForSet } from "@/data/cards";
 import { countOwnedForSet } from "@/lib/ownership";
 
 const PROMO_FIRST_STORAGE_KEY = "bella-sara-dex:promos-en-tete";
-
-const TYPE_BADGE: Record<CardSet["setType"], string> = {
-  bella_series: "Série « Bella »",
-  main: "Série principale",
-  promo: "Promo",
-  certificate: "Certificat",
-  unconfirmed: "Non confirmée",
-};
 
 export function SeriesList() {
   const [promosFirst, setPromosFirst] = useState(false);
@@ -85,7 +76,6 @@ export function SeriesList() {
                     )}
                   </span>
                   <span className="flex items-center gap-3 text-sm text-bellamauve-600">
-                    <span className="text-xs font-medium">{TYPE_BADGE[set.setType]}</span>
                     <span>{set.dateLabel}</span>
                   </span>
                 </span>
