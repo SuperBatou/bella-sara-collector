@@ -1,16 +1,24 @@
+import Image from "next/image";
 import { SITE_CONFIG } from "@/config/site";
 
+const basePath = process.env.NEXT_BASE_PATH || "";
+
 /**
- * Bandeau d'accueil. Recevra une photo de chevaux fournie par la porteuse
- * du projet (voir conversation) ; en attendant, zone neutre clairement
- * provisoire — pas de visuel officiel Bella Sara en attendant (AGENTS.md règle 3).
+ * Bandeau d'accueil. Image fournie directement par la porteuse du projet le
+ * 04/12/2026 (pas un visuel officiel Bella Sara, pas une image du wiki — donc
+ * pas concernée par la réserve de droits d'AGENTS.md règle 3).
  */
 export function Hero() {
   return (
-    <div className="relative mx-4 mt-4 flex h-56 items-end overflow-hidden rounded-2xl border-2 border-dashed border-bellamauve-300 bg-bellamauve-100 sm:h-72">
-      <div className="absolute inset-0 flex items-center justify-center text-sm text-bellamauve-400">
-        Bandeau : photo de chevaux à venir
-      </div>
+    <div className="relative mx-4 mt-4 flex h-56 items-end overflow-hidden rounded-2xl border border-bellamauve-300 sm:h-72">
+      <Image
+        src={`${basePath}/images/hero-banner.jpg`}
+        alt=""
+        fill
+        priority
+        sizes="(min-width: 640px) 768px, 100vw"
+        className="object-cover"
+      />
       <div className="relative z-10 w-full bg-gradient-to-t from-bellamauve-700/70 to-transparent p-5 text-center">
         <h1 className="font-display text-3xl font-semibold text-white drop-shadow sm:text-4xl">
           {SITE_CONFIG.title}
