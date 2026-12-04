@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Modal } from "@/components/Modal";
 import type { CardReference } from "@/data/cards";
 import { isCardOwned, setCardOwned } from "@/lib/ownership";
+import { isCardWishlisted, setCardWishlisted } from "@/lib/wishlist";
 
 const CARD_TYPE_LABEL: Record<CardReference["cardType"], string> = {
   horse: "Cheval",
@@ -42,11 +43,13 @@ export function CardTile({
   seriesDateLabel: string;
 }) {
   const [owned, setOwned] = useState(false);
+  const [wishlisted, setWishlisted] = useState(false);
   const [open, setOpen] = useState(false);
   const [addedVariants, setAddedVariants] = useState<string[]>([]);
 
   useEffect(() => {
     setOwned(isCardOwned(card.setSlug, card.numberRaw));
+    setWishlisted(isCardWishlisted(card.setSlug, card.numberRaw));
   }, [card.setSlug, card.numberRaw]);
 
   function toggleOwned(next: boolean) {
@@ -54,33 +57,73 @@ export function CardTile({
     setCardOwned(card.setSlug, card.numberRaw, next);
   }
 
+  function toggleWishlisted(next: boolean) {
+    setWishlisted(next);
+    setCardWishlisted(card.setSlug, card.numberRaw, next);
+  }
+
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={`Ouvrir la fiche de ${card.name}`}
-        className={`card-zoomable flex flex-col items-center gap-2 rounded-xl border p-3 text-left transition ${
-          owned
-            ? "border-bellamauve-300 bg-white/70"
-            : "border-bellamauve-200 bg-white/40 opacity-50 grayscale"
+      <div
+        className={`flex flex-col items-center gap-2 rounded-xl border p-3 transition ${
+          owned ? "border-bellamauve-300 bg-white/70" : "border-bellamauve-200 bg-white/40"
         }`}
       >
-        <span className="relative flex h-28 w-20 items-center justify-center rounded-lg border border-bellamauve-300 bg-bellapink-100 text-3xl">
-          🐴
-          {owned && (
-            <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-bellamauve-500 text-xs text-white">
-              ✓
-            </span>
-          )}
-        </span>
-        <span className="text-center">
-          <span className="block text-sm font-medium text-bellamauve-700">
-            {card.name}
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label={`Ouvrir la fiche de ${card.name}`}
+          className={`card-zoomable flex flex-col items-center gap-2 text-left transition ${
+            owned ? "" : "opacity-50 grayscale"
+          }`}
+        >
+          <span className="relative flex h-28 w-20 items-center justify-center rounded-lg border border-bellamauve-300 bg-bellapink-100 text-3xl">
+            🐴
+            {owned && (
+              <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-bellamauve-500 text-xs text-white">
+                ✓
+              </span>
+            )}
           </span>
-          <span className="block text-xs text-bellamauve-500">{card.numberRaw}</span>
-        </span>
-      </button>
+          <span className="text-center">
+            <span className="block text-sm font-medium text-bellamauve-700">
+              {card.name}
+            </span>
+            <span className="block text-xs text-bellamauve-500">{card.numberRaw}</span>
+          </span>
+        </button>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => toggleOwned(!owned)}
+            aria-pressed={owned}
+            aria-label={owned ? "Retirer de la collection" : "Marquer comme possédée"}
+            title={owned ? "Retirer de la collection" : "Marquer comme possédée"}
+            className={`flex h-7 w-7 items-center justify-center rounded-md border text-sm transition ${
+              owned
+                ? "border-green-600 bg-green-500 text-white"
+                : "border-bellamauve-300 bg-white/80 text-bellamauve-300 hover:border-green-400 hover:text-green-500"
+            }`}
+          >
+            ✓
+          </button>
+          <button
+            type="button"
+            onClick={() => toggleWishlisted(!wishlisted)}
+            aria-pressed={wishlisted}
+            aria-label={wishlisted ? "Retirer de la wishlist" : "Ajouter à la wishlist"}
+            title={wishlisted ? "Retirer de la wishlist" : "Ajouter à la wishlist"}
+            className={`flex h-7 w-7 items-center justify-center rounded-md border text-sm transition ${
+              wishlisted
+                ? "border-red-600 bg-red-500 text-white"
+                : "border-bellamauve-300 bg-white/80 text-bellamauve-300 hover:border-red-400 hover:text-red-500"
+            }`}
+          >
+            ♥
+          </button>
+        </div>
+      </div>
 
       {open && (
         <Modal title={card.name} onClose={() => setOpen(false)}>

@@ -80,6 +80,7 @@ Si le visuel est incertain ou non licencié, la fiche reste **entièrement utili
 - Dans la modale : case **« Je possède cette carte »** ; une fois cochée, propose d'ajouter aussi une version brillante ou dans une autre langue.
 - Dans la grille d'une série : une carte **possédée reste pleinement visible** ; une carte **non possédée est grisée/estompée** (pas masquée, reste cliquable pour la cocher).
 - Sur la liste des séries (accueil) : **jauge violette** possédé/total par série, avec le compte `possédées/total` à son extrémité ; si aucune carte n'est encore répertoriée pour une série, afficher « Cartes non encore répertoriées » plutôt qu'une jauge à 0 trompeuse.
+- Sous chaque vignette de la grille, deux cases côte à côte indépendantes de la modale (ajouté le 04/12/2026) : une case **✓** (verte une fois cochée) qui bascule « possédée » — c'est elle qui retire le grisé de la carte, pas un clic sur la vignette — et une case **♥** (rouge une fois cochée) pour la **wishlist** (« je la veux »), indépendante de la possession : une carte peut être à la fois non possédée et en wishlist. Les deux restent en couleur normale même quand la carte est grisée (le grisé ne s'applique qu'à l'image/nom cliquable). Démo locale uniquement (`localStorage`), comme le reste de la possession — pas encore de wishlist consultable à part sur cette V0.
 
 ## 7. Marché : vendeur
 
