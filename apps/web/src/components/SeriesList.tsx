@@ -85,15 +85,13 @@ export function SeriesList() {
                     )}
                   </span>
                   <span className="flex items-center gap-3 text-sm text-bellamauve-600">
-                    <span className="rounded-full bg-white/70 px-2 py-0.5 text-xs">
-                      {TYPE_BADGE[set.setType]}
-                    </span>
+                    <span className="text-xs font-medium">{TYPE_BADGE[set.setType]}</span>
                     <span>{set.dateLabel}</span>
                   </span>
                 </span>
                 {p && p.total > 0 ? (
                   <span className="flex items-center gap-2">
-                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/70">
+                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-bellamauve-700/15">
                       <span
                         className="block h-full rounded-full bg-bellamauve-600"
                         style={{ width: `${pct}%` }}
