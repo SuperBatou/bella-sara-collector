@@ -6,28 +6,15 @@ import { useLocale } from "@/i18n/LanguageContext";
 import { formatDateLabel, type CardSet } from "@/data/sets";
 import type { CardReference } from "@/data/cards";
 
-interface SeriesMeta {
-  setSlug: string;
-  totalStatedOnPage: number | null;
-  cardsExtracted: number;
-  fetchNotes: string;
-}
-
 export function SeriesPageContent({
   set,
   cards,
-  meta,
 }: {
   set: CardSet;
   cards: CardReference[];
-  meta?: SeriesMeta;
 }) {
   const { t, locale } = useLocale();
   const dateLabel = formatDateLabel(set, locale);
-  const hasCaveat =
-    meta &&
-    (meta.fetchNotes ||
-      (meta.totalStatedOnPage !== null && meta.totalStatedOnPage !== cards.length));
 
   return (
     <main>
@@ -50,16 +37,6 @@ export function SeriesPageContent({
             <p className="mb-2 text-sm text-bellamauve-600">
               {t("series.cardsListed", { count: cards.length })}
             </p>
-            {hasCaveat && (
-              <p className="mb-4 rounded-lg border border-bellamauve-300 bg-white/70 p-3 text-xs text-bellamauve-500">
-                ⚠ {t("series.caveatLabel")}{" "}
-                {meta?.totalStatedOnPage !== null &&
-                meta?.totalStatedOnPage !== cards.length
-                  ? t("series.caveatMismatch", { total: meta?.totalStatedOnPage ?? "" })
-                  : ""}
-                {meta?.fetchNotes}
-              </p>
-            )}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
               {cards.map((card) => (
                 <CardTile

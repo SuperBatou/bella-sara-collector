@@ -52,9 +52,6 @@ const fr: Dict = {
   "series.backToAll": "← Toutes les séries",
   "series.cardsListed":
     "{count} carte(s) répertoriée(s) — langue, édition et finition non documentées par la source pour la plupart, affichées comme inconnues plutôt que devinées.",
-  "series.caveatLabel": "Décompte indicatif :",
-  "series.caveatMismatch":
-    "le wiki indique {total} carte(s) pour cette série, un chiffre différent de ce qui a pu être relevé ici. ",
   "series.notCatalogued":
     "Catalogue non encore renseigné pour cette série. Aucune carte n'est inventée tant qu'elle n'est pas documentée avec sa source (cf. AGENTS.md, règle 11).",
   "series.source": "Source :",
@@ -148,9 +145,6 @@ const en: Dict = {
   "series.backToAll": "← All series",
   "series.cardsListed":
     "{count} card(s) listed — language, edition and finish mostly undocumented by the source, shown as unknown rather than guessed.",
-  "series.caveatLabel": "Indicative count:",
-  "series.caveatMismatch":
-    "the wiki states {total} card(s) for this series, a different figure from what could be recorded here. ",
   "series.notCatalogued":
     "Catalog not yet filled in for this series. No card is invented until it is documented with its source (see AGENTS.md, rule 11).",
   "series.source": "Source:",
@@ -243,9 +237,6 @@ const it: Dict = {
   "series.backToAll": "← Tutte le serie",
   "series.cardsListed":
     "{count} carta/e elencata/e — lingua, edizione e finitura per lo più non documentate dalla fonte, mostrate come sconosciute anziché indovinate.",
-  "series.caveatLabel": "Conteggio indicativo:",
-  "series.caveatMismatch":
-    "il wiki indica {total} carta/e per questa serie, una cifra diversa da quella qui rilevata. ",
   "series.notCatalogued":
     "Catalogo non ancora compilato per questa serie. Nessuna carta viene inventata finché non è documentata con la sua fonte (cfr. AGENTS.md, regola 11).",
   "series.source": "Fonte:",
@@ -339,9 +330,6 @@ const nl: Dict = {
   "series.backToAll": "← Alle series",
   "series.cardsListed":
     "{count} kaart(en) vermeld — taal, editie en afwerking grotendeels niet gedocumenteerd door de bron, weergegeven als onbekend in plaats van geraden.",
-  "series.caveatLabel": "Indicatief aantal:",
-  "series.caveatMismatch":
-    "de wiki geeft {total} kaart(en) op voor deze serie, een ander aantal dan hier kon worden vastgelegd. ",
   "series.notCatalogued":
     "Catalogus voor deze serie nog niet ingevuld. Er wordt geen kaart verzonnen zolang die niet met haar bron is gedocumenteerd (zie AGENTS.md, regel 11).",
   "series.source": "Bron:",
@@ -435,9 +423,6 @@ const de: Dict = {
   "series.backToAll": "← Alle Serien",
   "series.cardsListed":
     "{count} Karte(n) erfasst — Sprache, Auflage und Ausführung von der Quelle größtenteils nicht dokumentiert, als unbekannt angezeigt statt geraten.",
-  "series.caveatLabel": "Richtwert:",
-  "series.caveatMismatch":
-    "das Wiki gibt {total} Karte(n) für diese Serie an, eine andere Zahl als hier erfasst werden konnte. ",
   "series.notCatalogued":
     "Katalog für diese Serie noch nicht ausgefüllt. Es wird keine Karte erfunden, solange sie nicht mit ihrer Quelle dokumentiert ist (siehe AGENTS.md, Regel 11).",
   "series.source": "Quelle:",
