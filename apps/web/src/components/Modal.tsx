@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useLocale } from "@/i18n/LanguageContext";
 
 export function Modal({
   title,
@@ -11,6 +12,8 @@ export function Modal({
   onClose: () => void;
   children: React.ReactNode;
 }) {
+  const { t } = useLocale();
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -37,7 +40,7 @@ export function Modal({
           </h3>
           <button
             onClick={onClose}
-            aria-label="Fermer"
+            aria-label={t("modal.close")}
             className="rounded-full px-2 text-bellamauve-500 hover:bg-bellamauve-100"
           >
             ✕

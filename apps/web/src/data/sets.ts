@@ -26,24 +26,24 @@ export interface CardSet {
 
 const SOURCE_URL = "https://bellasara.wiki.gg/wiki/Card_Series";
 
-const MONTH_ABBR: Record<number, string> = {
-  1: "Jan",
-  2: "Fév",
-  3: "Mar",
-  4: "Avr",
-  5: "Mai",
-  6: "Jun",
-  7: "Jul",
-  8: "Aoû",
-  9: "Sep",
-  10: "Oct",
-  11: "Nov",
-  12: "Déc",
+/**
+ * Abréviations de mois sur 3 lettres par langue (ajout i18n du 04/12/2026).
+ * "Jun"/"Jul" restent utilisés en français pour désambiguïser Juin/Juillet.
+ */
+const MONTH_ABBR: Record<string, Record<number, string>> = {
+  fr: { 1: "Jan", 2: "Fév", 3: "Mar", 4: "Avr", 5: "Mai", 6: "Jun", 7: "Jul", 8: "Aoû", 9: "Sep", 10: "Oct", 11: "Nov", 12: "Déc" },
+  en: { 1: "Jan", 2: "Feb", 3: "Mar", 4: "Apr", 5: "May", 6: "Jun", 7: "Jul", 8: "Aug", 9: "Sep", 10: "Oct", 11: "Nov", 12: "Dec" },
+  it: { 1: "Gen", 2: "Feb", 3: "Mar", 4: "Apr", 5: "Mag", 6: "Giu", 7: "Lug", 8: "Ago", 9: "Set", 10: "Ott", 11: "Nov", 12: "Dic" },
+  nl: { 1: "Jan", 2: "Feb", 3: "Mrt", 4: "Apr", 5: "Mei", 6: "Jun", 7: "Jul", 8: "Aug", 9: "Sep", 10: "Okt", 11: "Nov", 12: "Dec" },
+  de: { 1: "Jan", 2: "Feb", 3: "Mär", 4: "Apr", 5: "Mai", 6: "Jun", 7: "Jul", 8: "Aug", 9: "Sep", 10: "Okt", 11: "Nov", 12: "Dez" },
 };
 
-/** Nom de mois sur 3 lettres (demandé le 04/12/2026) ; sans mois connu, garde le libellé tel quel. */
-export function formatDateLabel(set: CardSet): string {
-  if (set.month !== null) return `${MONTH_ABBR[set.month]} ${set.year}`;
+/** Nom de mois sur 3 lettres (demandé le 04/12/2026), traduit par langue ; sans mois connu, garde le libellé source (français) tel quel. */
+export function formatDateLabel(set: CardSet, locale: string = "fr"): string {
+  if (set.month !== null) {
+    const abbr = (MONTH_ABBR[locale] ?? MONTH_ABBR.fr)[set.month];
+    return `${abbr} ${set.year}`;
+  }
   return set.dateLabel;
 }
 

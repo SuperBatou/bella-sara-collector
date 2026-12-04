@@ -1,35 +1,36 @@
+"use client";
+
 import Link from "next/link";
+import { useLocale } from "@/i18n/LanguageContext";
 
 /**
  * Espace de présentation avant la liste des séries, avec deux raccourcis
- * (demande explicite du 04/12/2026) : "Ma collection" (cartes possédées,
- * par série) et "Ma wishlist" (cartes recherchées, par série). Rien
- * d'inventé : les deux pages existent réellement (AGENTS.md règle 11).
+ * (demande explicite du 04/12/2026) : "Ma collection" et "Ma wishlist".
+ * Rien d'inventé : les deux pages existent réellement (AGENTS.md règle 11).
  */
-const SHORTCUTS = [
-  {
-    href: "/collection",
-    icon: "✓",
-    title: "Ma collection",
-    description: "Les cartes possédées",
-  },
-  {
-    href: "/wishlist",
-    icon: "♥",
-    title: "Ma wishlist",
-    description: "Les cartes recherchées",
-  },
-];
-
 export function IntroSection() {
+  const { t } = useLocale();
+
+  const shortcuts = [
+    {
+      href: "/collection",
+      icon: "✓",
+      title: t("intro.collectionTitle"),
+      description: t("intro.collectionDesc"),
+    },
+    {
+      href: "/wishlist",
+      icon: "♥",
+      title: t("intro.wishlistTitle"),
+      description: t("intro.wishlistDesc"),
+    },
+  ];
+
   return (
     <section className="mx-auto max-w-3xl px-4 pb-2 pt-8">
-      <p className="text-center text-sm text-bellamauve-600">
-        Un catalogue communautaire pour retrouver, série par série, les cartes Bella
-        Sara — projet indépendant, non officiel.
-      </p>
+      <p className="text-center text-sm text-bellamauve-600">{t("intro.description")}</p>
       <div className="mt-4 grid grid-cols-2 gap-4">
-        {SHORTCUTS.map((s) => (
+        {shortcuts.map((s) => (
           <Link
             key={s.href}
             href={s.href}

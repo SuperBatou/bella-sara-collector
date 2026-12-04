@@ -5,24 +5,17 @@ import { Modal } from "@/components/Modal";
 import type { CardReference } from "@/data/cards";
 import { isCardOwned, setCardOwned } from "@/lib/ownership";
 import { isCardWishlisted, setCardWishlisted } from "@/lib/wishlist";
+import { useLocale } from "@/i18n/LanguageContext";
 
-const CARD_TYPE_LABEL: Record<CardReference["cardType"], string> = {
-  horse: "Cheval",
-  energy: "Énergie",
-  story: "Histoire",
-  checklist: "Checklist",
-  rules: "Règles",
-  promo: "Promo",
-  other: "Autre",
-  unknown: "Inconnu",
-};
+const VARIANT_KEYS = ["card.variantShiny", "card.variantLanguage"] as const;
 
 function Field({ label, value }: { label: string; value: string | null }) {
+  const { t } = useLocale();
   return (
     <div className="flex justify-between gap-3 border-b border-bellamauve-100 py-1.5 text-sm">
       <span className="text-bellamauve-500">{label}</span>
       <span className={value ? "text-bellamauve-700" : "italic text-bellamauve-400"}>
-        {value ?? "Inconnu"}
+        {value ?? t("common.unknown")}
       </span>
     </div>
   );
@@ -42,6 +35,7 @@ export function CardTile({
   card: CardReference;
   seriesDateLabel: string;
 }) {
+  const { t } = useLocale();
   const [owned, setOwned] = useState(false);
   const [wishlisted, setWishlisted] = useState(false);
   const [open, setOpen] = useState(false);
@@ -72,7 +66,7 @@ export function CardTile({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label={`Ouvrir la fiche de ${card.name}`}
+          aria-label={t("card.openSheet", { name: card.name })}
           className={`card-zoomable flex flex-col items-center gap-2 text-left transition ${
             owned ? "" : "opacity-50 grayscale"
           }`}
@@ -98,8 +92,8 @@ export function CardTile({
             type="button"
             onClick={() => toggleOwned(!owned)}
             aria-pressed={owned}
-            aria-label={owned ? "Retirer de la collection" : "Marquer comme possédée"}
-            title={owned ? "Retirer de la collection" : "Marquer comme possédée"}
+            aria-label={owned ? t("card.removeOwned") : t("card.markOwned")}
+            title={owned ? t("card.removeOwned") : t("card.markOwned")}
             className={`flex h-7 w-7 items-center justify-center rounded-md border text-sm transition ${
               owned
                 ? "border-green-600 bg-green-500 text-white"
@@ -112,8 +106,8 @@ export function CardTile({
             type="button"
             onClick={() => toggleWishlisted(!wishlisted)}
             aria-pressed={wishlisted}
-            aria-label={wishlisted ? "Retirer de la wishlist" : "Ajouter à la wishlist"}
-            title={wishlisted ? "Retirer de la wishlist" : "Ajouter à la wishlist"}
+            aria-label={wishlisted ? t("card.removeWishlist") : t("card.addWishlist")}
+            title={wishlisted ? t("card.removeWishlist") : t("card.addWishlist")}
             className={`flex h-7 w-7 items-center justify-center rounded-md border text-sm transition ${
               wishlisted
                 ? "border-red-600 bg-red-500 text-white"
@@ -134,16 +128,16 @@ export function CardTile({
               </div>
             </div>
             <p className="text-center text-xs text-bellamauve-500">
-              Image non disponible pour cette fiche (droits de visuel non clarifiés).
+              {t("card.imageUnavailable")}
             </p>
 
             <div>
-              <Field label="Numéro" value={card.numberRaw} />
-              <Field label="Série / date" value={seriesDateLabel} />
-              <Field label="Langue" value={card.language} />
-              <Field label="Artiste" value={card.artist} />
-              <Field label="Type" value={CARD_TYPE_LABEL[card.cardType]} />
-              <Field label="Finition" value={card.finish} />
+              <Field label={t("card.number")} value={card.numberRaw} />
+              <Field label={t("card.seriesDate")} value={seriesDateLabel} />
+              <Field label={t("card.language")} value={card.language} />
+              <Field label={t("card.artist")} value={card.artist} />
+              <Field label={t("card.type")} value={t(`cardType.${card.cardType}`)} />
+              <Field label={t("card.finish")} value={card.finish} />
             </div>
 
             <label className="flex items-center gap-2 text-sm font-medium text-bellamauve-700">
@@ -153,25 +147,26 @@ export function CardTile({
                 checked={owned}
                 onChange={(e) => toggleOwned(e.target.checked)}
               />
-              Je possède cette carte
+              {t("card.iOwnThis")}
             </label>
 
             {owned && (
               <div className="flex flex-col gap-2 border-t border-bellamauve-100 pt-3">
-                <p className="text-xs text-bellamauve-500">
-                  Ajouter aussi une autre version (démo locale) :
-                </p>
-                {["Version brillante", "Autre langue"].map((label) => {
-                  const added = addedVariants.includes(label);
+                <p className="text-xs text-bellamauve-500">{t("card.addVariant")}</p>
+                {VARIANT_KEYS.map((variantKey) => {
+                  const label = t(variantKey);
+                  const added = addedVariants.includes(variantKey);
                   return (
                     <button
-                      key={label}
+                      key={variantKey}
                       type="button"
                       disabled={added}
-                      onClick={() => setAddedVariants((prev) => [...prev, label])}
+                      onClick={() => setAddedVariants((prev) => [...prev, variantKey])}
                       className="rounded-lg border border-bellamauve-400 bg-bellamauve-300/40 px-3 py-2 text-left text-sm text-bellamauve-700 hover:bg-bellamauve-300/70 disabled:opacity-50"
                     >
-                      {added ? `✓ ${label} ajoutée` : `+ Ajouter : ${label}`}
+                      {added
+                        ? t("card.variantAdded", { label })
+                        : t("card.variantAddLabel", { label })}
                     </button>
                   );
                 })}
@@ -179,7 +174,7 @@ export function CardTile({
             )}
 
             <p className="text-xs text-bellamauve-400">
-              Source :{" "}
+              {t("series.source")}{" "}
               <a className="underline" href={card.sourceUrl} target="_blank" rel="noreferrer">
                 {card.sourceUrl}
               </a>

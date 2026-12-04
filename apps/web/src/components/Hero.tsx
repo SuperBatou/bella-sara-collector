@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { SITE_CONFIG } from "@/config/site";
+import { HeroTagline } from "@/components/HeroTagline";
 
 const basePath = process.env.NEXT_BASE_PATH || "";
 
@@ -23,7 +24,7 @@ export function Hero() {
         <h1 className="font-display text-3xl font-semibold text-white drop-shadow sm:text-4xl">
           {SITE_CONFIG.title}
         </h1>
-        <p className="mt-1 text-sm text-white/90">{SITE_CONFIG.tagline}</p>
+        <HeroTagline />
       </div>
     </div>
   );

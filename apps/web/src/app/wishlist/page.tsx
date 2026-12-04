@@ -7,6 +7,7 @@ import { setsInChronologicalOrder, formatDateLabel } from "@/data/sets";
 import { isCardWishlisted } from "@/lib/wishlist";
 import { isCardOwned } from "@/lib/ownership";
 import { CardTile } from "@/components/CardTile";
+import { useLocale } from "@/i18n/LanguageContext";
 
 /**
  * "Ma wishlist" — séries dans l'ordre chronologique (comme l'accueil),
@@ -15,6 +16,7 @@ import { CardTile } from "@/components/CardTile";
  * (localStorage), comme le reste de la possession/wishlist.
  */
 export default function WishlistPage() {
+  const { t, locale } = useLocale();
   const [hydrated, setHydrated] = useState(false);
   const [wishlistBySet, setWishlistBySet] = useState<Record<string, CardReference[]>>({});
 
@@ -47,13 +49,13 @@ export default function WishlistPage() {
       <div className="mx-4 mt-4 rounded-2xl border border-bellamauve-300 bg-white/70 px-4 py-6 backdrop-blur-sm sm:px-6">
         <div className="mx-auto max-w-3xl">
           <Link href="/" className="text-sm text-bellamauve-500 underline">
-            ← Accueil
+            {t("collection.backHome")}
           </Link>
-          <h1 className="font-display mt-2 text-3xl text-bellamauve-700">Ma wishlist</h1>
+          <h1 className="font-display mt-2 text-3xl text-bellamauve-700">
+            {t("wishlist.title")}
+          </h1>
           <p className="mt-1 text-sm text-bellamauve-600">
-            {hydrated
-              ? `${total} carte(s) recherchée(s), pas encore possédée(s)`
-              : "Chargement…"}
+            {hydrated ? t("wishlist.count", { count: total }) : t("common.loading")}
           </p>
         </div>
       </div>
@@ -61,8 +63,7 @@ export default function WishlistPage() {
       <section className="mx-auto max-w-3xl px-4 py-8">
         {hydrated && orderedSets.length === 0 && (
           <p className="rounded-xl border border-bellamauve-300 bg-white/70 p-6 text-sm text-bellamauve-600">
-            Aucune carte en wishlist pour l&rsquo;instant. Depuis une série, cochez ♥
-            sous une carte qui vous manque.
+            {t("wishlist.empty")}
           </p>
         )}
 
@@ -79,7 +80,8 @@ export default function WishlistPage() {
                     {set.name}
                   </Link>
                   <span className="text-xs text-bellamauve-500">
-                    {formatDateLabel(set)} · {cards.length} recherchée(s)
+                    {formatDateLabel(set, locale)} ·{" "}
+                    {t("wishlist.wantedCount", { count: cards.length })}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
@@ -87,7 +89,7 @@ export default function WishlistPage() {
                     <CardTile
                       key={`${card.numberRaw}-${card.name}`}
                       card={card}
-                      seriesDateLabel={formatDateLabel(set)}
+                      seriesDateLabel={formatDateLabel(set, locale)}
                     />
                   ))}
                 </div>

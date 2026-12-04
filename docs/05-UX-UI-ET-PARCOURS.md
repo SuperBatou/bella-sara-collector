@@ -123,3 +123,11 @@ Si le visuel est incertain ou non licencié, la fiche reste **entièrement utili
 ## 11. Critères d'accessibilité
 
 Contrastes AA, focus visible, navigation au clavier, alternatives textuelles, tailles tactiles suffisantes, animations réduites avec `prefers-reduced-motion`, filtres utilisables sans couleur seule, champs correctement labellisés et fonctionnement sur connexion mobile lente.
+
+## 12. Internationalisation par langue du navigateur (ajouté le 04/12/2026)
+
+- Demande explicite de la porteuse : elle reste toujours en français ; les autres personnes voient le site dans la langue de leur navigateur parmi **anglais, italien, néerlandais, allemand**, anglais par défaut si aucune de ces langues ne correspond.
+- Détection côté client uniquement (`navigator.language`/`navigator.languages`), via `apps/web/src/i18n/LanguageContext.tsx` (`LanguageProvider`/`useLocale()`) ; pas de compte ni de préférence enregistrée pour l'instant, la détection se refait à chaque visite.
+- **Limite technique à connaître** : le site est un export statique sans serveur (GitHub Pages) ; le premier rendu (avant hydratation JS) est donc toujours en français, puis le texte bascule vers la langue détectée juste après. Un bref affichage en français est normal pour les autres langues, ce n'est pas un bug.
+- Couvre tout le texte d'interface (menu, boutons, fiches carte, pages « Ma collection »/« Ma wishlist », pages de série) ainsi que les abréviations de mois (ex. « Dec »/« Dez »/« Dic »/« Dec » selon la langue, au lieu de « Déc » toujours en français).
+- **Reste en français dans toutes les langues** (données du catalogue, pas du texte d'interface, donc non traduites pour ne pas inventer de contenu) : noms de série et de carte (ex. « Bella Silver », « Second Series »), notes de région (« Exclusive Danemark / Suède / Norvège »), et les libellés de date sans mois connu (ex. « Printemps 2013 (annoncée, non sortie) »).

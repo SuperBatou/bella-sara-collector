@@ -5,10 +5,12 @@ import Link from "next/link";
 import { formatDateLabel, setsInChronologicalOrder, setsWithPromosFirst } from "@/data/sets";
 import { getCardsForSet } from "@/data/cards";
 import { countOwnedForSet } from "@/lib/ownership";
+import { useLocale } from "@/i18n/LanguageContext";
 
 const PROMO_FIRST_STORAGE_KEY = "bella-sara-dex:promos-en-tete";
 
 export function SeriesList() {
+  const { t, locale } = useLocale();
   const [promosFirst, setPromosFirst] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
@@ -45,7 +47,7 @@ export function SeriesList() {
     <section className="mx-auto max-w-3xl px-4 py-8">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-lg font-medium text-bellamauve-600">
-          Toutes les séries ({sets.length})
+          {t("home.allSeries", { count: sets.length })}
         </h2>
         <label className="flex cursor-pointer items-center gap-2 text-sm text-bellamauve-600">
           <input
@@ -54,7 +56,7 @@ export function SeriesList() {
             onChange={(e) => setPromosFirst(e.target.checked)}
             className="h-4 w-4 accent-bellamauve-500"
           />
-          Remonter les promos en tête
+          {t("home.promosFirst")}
         </label>
       </div>
 
@@ -76,7 +78,7 @@ export function SeriesList() {
                     )}
                   </span>
                   <span className="flex items-center gap-3 text-sm text-bellamauve-600">
-                    <span>{formatDateLabel(set)}</span>
+                    <span>{formatDateLabel(set, locale)}</span>
                   </span>
                 </span>
                 {p && p.total > 0 ? (
@@ -93,7 +95,7 @@ export function SeriesList() {
                   </span>
                 ) : (
                   <span className="text-xs italic text-bellamauve-400">
-                    Cartes non encore répertoriées
+                    {t("home.notCatalogued")}
                   </span>
                 )}
               </Link>
@@ -103,7 +105,7 @@ export function SeriesList() {
       </ol>
 
       <p className="mt-6 text-xs text-bellamauve-500">
-        Source :{" "}
+        {t("home.sourcePrefix")}{" "}
         <a
           className="underline"
           href="https://bellasara.wiki.gg/wiki/Card_Series"
@@ -112,8 +114,7 @@ export function SeriesList() {
         >
           Bella Sara Wiki — Card Series
         </a>{" "}
-        (révision du 21/06/2026) et pages de série individuelles (04/12/2026). Décomptes
-        indicatifs, pas encore un catalogue mondial vérifié — voir chaque page de série.
+        {t("home.sourceSuffix")}
       </p>
     </section>
   );

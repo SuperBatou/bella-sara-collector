@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { MenuDrawer } from "@/components/MenuDrawer";
 import { AccountButton } from "@/components/AccountButton";
+import { useLocale } from "@/i18n/LanguageContext";
 
 /**
  * Barre fixe (menu hamburger + compte) qui reste affichée pendant le défilement
@@ -10,6 +11,7 @@ import { AccountButton } from "@/components/AccountButton";
  */
 export function TopBar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { t } = useLocale();
 
   return (
     <>
@@ -17,7 +19,7 @@ export function TopBar() {
         <button
           type="button"
           onClick={() => setMenuOpen(true)}
-          aria-label="Ouvrir le menu"
+          aria-label={t("topbar.openMenu")}
           className="flex h-9 w-9 flex-col items-center justify-center gap-1 rounded-lg hover:bg-bellamauve-100"
         >
           <span className="block h-0.5 w-5 bg-bellamauve-600" />
