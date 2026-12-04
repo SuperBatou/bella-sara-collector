@@ -80,7 +80,14 @@ Si le visuel est incertain ou non licencié, la fiche reste **entièrement utili
 - Dans la modale : case **« Je possède cette carte »** ; une fois cochée, propose d'ajouter aussi une version brillante ou dans une autre langue.
 - Dans la grille d'une série : une carte **possédée reste pleinement visible** ; une carte **non possédée est grisée/estompée** (pas masquée, reste cliquable pour la cocher).
 - Sur la liste des séries (accueil) : **jauge violette** possédé/total par série, avec le compte `possédées/total` à son extrémité ; si aucune carte n'est encore répertoriée pour une série, afficher « Cartes non encore répertoriées » plutôt qu'une jauge à 0 trompeuse.
-- Sous chaque vignette de la grille, deux cases côte à côte indépendantes de la modale (ajouté le 04/12/2026) : une case **✓** (verte une fois cochée) qui bascule « possédée » — c'est elle qui retire le grisé de la carte, pas un clic sur la vignette — et une case **♥** (rouge une fois cochée) pour la **wishlist** (« je la veux »), indépendante de la possession : une carte peut être à la fois non possédée et en wishlist. Les deux restent en couleur normale même quand la carte est grisée (le grisé ne s'applique qu'à l'image/nom cliquable). Démo locale uniquement (`localStorage`), comme le reste de la possession — pas encore de wishlist consultable à part sur cette V0.
+- Sous chaque vignette de la grille, deux cases côte à côte indépendantes de la modale (ajouté le 04/12/2026) : une case **✓** (verte une fois cochée) qui bascule « possédée » — c'est elle qui retire le grisé de la carte, pas un clic sur la vignette — et une case **♥** (rouge une fois cochée) pour la **wishlist** (« je la veux »), indépendante de la possession : une carte peut être à la fois non possédée et en wishlist. Les deux restent en couleur normale même quand la carte est grisée (le grisé ne s'applique qu'à l'image/nom cliquable). Démo locale uniquement (`localStorage`), comme le reste de la possession.
+
+### 6 ter. Pages « Ma collection » et « Ma wishlist » (ajouté le 04/12/2026)
+
+- Deux raccourcis dans l'espace de présentation de l'accueil (remplacent les deux « Image à venir »), aussi dans le menu ☰.
+- **Ma collection** (`/collection`) : toutes les cartes marquées possédées, groupées par série ; tri par défaut chronologique (comme l'accueil), bascule possible vers l'ordre alphabétique des séries. Une série sans carte possédée n'apparaît pas dans la liste.
+- **Ma wishlist** (`/wishlist`) : séries dans l'ordre chronologique (comme l'accueil, pas de tri alternatif), n'affichant que les cartes mises en wishlist **et pas encore possédées** — dès qu'une carte de la wishlist est cochée « possédée », elle quitte cette page (elle n'est plus « à chercher »). Une série sans carte en wishlist n'apparaît pas.
+- Les deux pages réutilisent la fiche carte en modale et les cases ✓/♥ : on peut gérer sa collection/wishlist directement depuis ces pages, pas seulement depuis une page de série.
 
 ## 7. Marché : vendeur
 

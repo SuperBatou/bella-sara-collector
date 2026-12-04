@@ -4,8 +4,8 @@ import Link from "next/link";
 
 const NAV_ITEMS: { label: string; href?: string }[] = [
   { label: "Explorer", href: "/" },
-  { label: "Ma collection" },
-  { label: "Mes recherches" },
+  { label: "Ma collection", href: "/collection" },
+  { label: "Ma wishlist", href: "/wishlist" },
   { label: "Marché" },
   { label: "Profil" },
 ];

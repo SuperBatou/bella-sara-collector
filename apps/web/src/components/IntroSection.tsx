@@ -1,9 +1,26 @@
+import Link from "next/link";
+
 /**
- * Espace de présentation avant la liste des séries — demande explicite :
- * "de l'espace pour des images et des informations" plutôt que d'arriver
- * tout de suite sur la liste. Contenu volontairement sobre : rien n'est
- * inventé sur les fonctionnalités réelles du site (AGENTS.md règle 11).
+ * Espace de présentation avant la liste des séries, avec deux raccourcis
+ * (demande explicite du 04/12/2026) : "Ma collection" (cartes possédées,
+ * par série) et "Ma wishlist" (cartes recherchées, par série). Rien
+ * d'inventé : les deux pages existent réellement (AGENTS.md règle 11).
  */
+const SHORTCUTS = [
+  {
+    href: "/collection",
+    icon: "✓",
+    title: "Ma collection",
+    description: "Les cartes possédées, par série",
+  },
+  {
+    href: "/wishlist",
+    icon: "♥",
+    title: "Ma wishlist",
+    description: "Les cartes recherchées, par série",
+  },
+];
+
 export function IntroSection() {
   return (
     <section className="mx-auto max-w-3xl px-4 pb-2 pt-8">
@@ -12,13 +29,16 @@ export function IntroSection() {
         Sara — projet indépendant, non officiel.
       </p>
       <div className="mt-4 grid grid-cols-2 gap-4">
-        {["Image à venir", "Image à venir"].map((label, i) => (
-          <div
-            key={i}
-            className="flex h-24 items-center justify-center rounded-xl border-2 border-dashed border-bellamauve-300 bg-white/60 text-xs text-bellamauve-400"
+        {SHORTCUTS.map((s) => (
+          <Link
+            key={s.href}
+            href={s.href}
+            className="flex h-24 flex-col items-center justify-center gap-1 rounded-xl border border-bellamauve-300 bg-bellamauve-300/40 text-center transition hover:bg-bellamauve-300/70"
           >
-            {label}
-          </div>
+            <span className="text-xl text-bellamauve-700">{s.icon}</span>
+            <span className="text-sm font-medium text-bellamauve-700">{s.title}</span>
+            <span className="text-xs text-bellamauve-500">{s.description}</span>
+          </Link>
         ))}
       </div>
     </section>
