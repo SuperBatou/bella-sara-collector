@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { setsInChronologicalOrder, setsWithPromosFirst } from "@/data/sets";
+import { formatDateLabel, setsInChronologicalOrder, setsWithPromosFirst } from "@/data/sets";
 import { getCardsForSet } from "@/data/cards";
 import { countOwnedForSet } from "@/lib/ownership";
 
@@ -76,7 +76,7 @@ export function SeriesList() {
                     )}
                   </span>
                   <span className="flex items-center gap-3 text-sm text-bellamauve-600">
-                    <span>{set.dateLabel}</span>
+                    <span>{formatDateLabel(set)}</span>
                   </span>
                 </span>
                 {p && p.total > 0 ? (

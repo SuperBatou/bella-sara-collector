@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSetBySlug, SETS } from "@/data/sets";
+import { formatDateLabel, getSetBySlug, SETS } from "@/data/sets";
 import { getCardsForSet } from "@/data/cards";
 import { CardTile } from "@/components/CardTile";
 import seriesMeta from "@/data/series-meta.generated.json";
@@ -41,7 +41,7 @@ export default async function SeriesPage({
           </Link>
           <h1 className="font-display mt-2 text-3xl text-bellamauve-700">{set.name}</h1>
           <p className="mt-1 text-sm text-bellamauve-600">
-            {set.dateLabel}
+            {formatDateLabel(set)}
             {set.regionNote ? ` · ${set.regionNote}` : ""}
           </p>
         </div>
@@ -69,7 +69,7 @@ export default async function SeriesPage({
                 <CardTile
                   key={`${card.numberRaw}-${card.name}`}
                   card={card}
-                  seriesDateLabel={set.dateLabel}
+                  seriesDateLabel={formatDateLabel(set)}
                 />
               ))}
             </div>

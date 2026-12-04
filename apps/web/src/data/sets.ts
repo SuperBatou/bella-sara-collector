@@ -26,6 +26,27 @@ export interface CardSet {
 
 const SOURCE_URL = "https://bellasara.wiki.gg/wiki/Card_Series";
 
+const MONTH_ABBR: Record<number, string> = {
+  1: "Jan",
+  2: "Fév",
+  3: "Mar",
+  4: "Avr",
+  5: "Mai",
+  6: "Jun",
+  7: "Jul",
+  8: "Aoû",
+  9: "Sep",
+  10: "Oct",
+  11: "Nov",
+  12: "Déc",
+};
+
+/** Nom de mois sur 3 lettres (demandé le 04/12/2026) ; sans mois connu, garde le libellé tel quel. */
+export function formatDateLabel(set: CardSet): string {
+  if (set.month !== null) return `${MONTH_ABBR[set.month]} ${set.year}`;
+  return set.dateLabel;
+}
+
 export const SETS: CardSet[] = [
   { slug: "bella-silver", name: "Bella Silver", setType: "bella_series", year: 2005, month: 9, dateLabel: "Septembre 2005", status: "released", regionNote: "Exclusive Danemark / Suède / Norvège", sourceUrl: SOURCE_URL },
   { slug: "bella-gold", name: "Bella Gold", setType: "bella_series", year: 2005, month: 12, dateLabel: "Décembre 2005", status: "released", regionNote: "Exclusive Danemark / Suède / Norvège", sourceUrl: SOURCE_URL },
