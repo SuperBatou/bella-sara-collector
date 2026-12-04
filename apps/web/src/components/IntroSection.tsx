@@ -11,13 +11,13 @@ const SHORTCUTS = [
     href: "/collection",
     icon: "✓",
     title: "Ma collection",
-    description: "Les cartes possédées, par série",
+    description: "Les cartes possédées",
   },
   {
     href: "/wishlist",
     icon: "♥",
     title: "Ma wishlist",
-    description: "Les cartes recherchées, par série",
+    description: "Les cartes recherchées",
   },
 ];
 
