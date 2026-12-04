@@ -33,10 +33,9 @@ const fr: Dict = {
   "account.comingSoon":
     "La connexion et l'inventaire personnel arrivent dans une prochaine version.",
 
-  "hero.tagline": "Catalogue communautaire des cartes Bella Sara — non officiel",
+  "hero.tagline": "Catalogue communautaire des cartes Bella Sara",
 
-  "intro.description":
-    "Un catalogue communautaire pour retrouver, série par série, les cartes Bella Sara — projet indépendant, non officiel.",
+  "intro.description": "Un catalogue communautaire pour retrouver, série par série, les cartes Bella Sara.",
   "intro.collectionTitle": "Ma collection",
   "intro.collectionDesc": "Les cartes possédées",
   "intro.wishlistTitle": "Ma wishlist",
@@ -45,16 +44,11 @@ const fr: Dict = {
   "home.allSeries": "Toutes les séries ({count})",
   "home.promosFirst": "Remonter les promos en tête",
   "home.notCatalogued": "Cartes non encore répertoriées",
-  "home.sourcePrefix": "Source :",
-  "home.sourceSuffix":
-    "(révision du 21/06/2026) et pages de série individuelles (04/12/2026). Décomptes indicatifs, pas encore un catalogue mondial vérifié — voir chaque page de série.",
 
   "series.backToAll": "← Toutes les séries",
-  "series.cardsListed":
-    "{count} carte(s) répertoriée(s) — langue, édition et finition non documentées par la source pour la plupart, affichées comme inconnues plutôt que devinées.",
+  "series.cardsListed": "{count} carte(s) répertoriée(s)",
   "series.notCatalogued":
     "Catalogue non encore renseigné pour cette série. Aucune carte n'est inventée tant qu'elle n'est pas documentée avec sa source (cf. AGENTS.md, règle 11).",
-  "series.source": "Source :",
 
   "card.openSheet": "Ouvrir la fiche de {name}",
   "card.markOwned": "Marquer comme possédée",
@@ -67,8 +61,7 @@ const fr: Dict = {
   "card.artist": "Artiste",
   "card.type": "Type",
   "card.finish": "Finition",
-  "card.imageUnavailable":
-    "Image non disponible pour cette fiche (droits de visuel non clarifiés).",
+  "card.imageUnavailable": "Image non disponible pour cette fiche.",
   "card.iOwnThis": "Je possède cette carte",
   "card.addVariant": "Ajouter aussi une autre version (démo locale) :",
   "card.variantShiny": "Version brillante",
@@ -104,6 +97,20 @@ const fr: Dict = {
   "backtotop.aria": "Remonter en haut de la page",
 
   "modal.close": "Fermer",
+
+  "footer.legal": "Informations légales",
+  "legal.title": "Informations légales",
+  "legal.statusTitle": "Statut du site",
+  "legal.statusBody": "Projet indépendant, non officiel, non affilié à Bella Sara Company ApS.",
+  "legal.rightsTitle": "Marque et droits d'auteur",
+  "legal.rightsBody": "Bella Sara, ses illustrations et ses textes appartiennent à leurs ayants droit. Le site officiel affiche « © Bella Sara Company ApS ». Aucune image de carte n'est publiée ici : les droits sur les visuels ne sont pas clarifiés.",
+  "legal.sourcesTitle": "Sources des données",
+  "legal.sourcesBody": "Liste des séries et des cartes transcrite du Bella Sara Wiki (liste des séries : révision du 21/06/2026 ; pages de série : 04/12/2026), puis réorganisée pour ce catalogue.",
+  "legal.license": "Sauf mention contraire, le texte du wiki est sous licence",
+  "legal.licenseNoImages": "Cette licence ne couvre pas les images.",
+  "legal.dataTitle": "Fiabilité des données",
+  "legal.dataBody": "Les décomptes sont indicatifs : ce n'est pas encore un catalogue mondial vérifié. La langue, l'édition et la finition ne sont pas documentées par la source pour la plupart des cartes ; elles sont affichées comme inconnues plutôt que devinées.",
+  "legal.seriesPages": "Pages sources par série",
 };
 
 const en: Dict = {
@@ -126,10 +133,9 @@ const en: Dict = {
   "account.comingSoon":
     "Sign-in and a personal inventory are coming in a future version.",
 
-  "hero.tagline": "Community catalog of Bella Sara cards — unofficial",
+  "hero.tagline": "Community catalog of Bella Sara cards",
 
-  "intro.description":
-    "A community catalog to find Bella Sara cards, series by series — independent, unofficial project.",
+  "intro.description": "A community catalog to find Bella Sara cards, series by series.",
   "intro.collectionTitle": "My collection",
   "intro.collectionDesc": "Cards you own",
   "intro.wishlistTitle": "My wishlist",
@@ -138,16 +144,11 @@ const en: Dict = {
   "home.allSeries": "All series ({count})",
   "home.promosFirst": "Move promos to the top",
   "home.notCatalogued": "Cards not catalogued yet",
-  "home.sourcePrefix": "Source:",
-  "home.sourceSuffix":
-    "(revision of 21/06/2026) and individual series pages (04/12/2026). Indicative counts, not yet a verified worldwide catalog — see each series page.",
 
   "series.backToAll": "← All series",
-  "series.cardsListed":
-    "{count} card(s) listed — language, edition and finish mostly undocumented by the source, shown as unknown rather than guessed.",
+  "series.cardsListed": "{count} card(s) listed",
   "series.notCatalogued":
     "Catalog not yet filled in for this series. No card is invented until it is documented with its source (see AGENTS.md, rule 11).",
-  "series.source": "Source:",
 
   "card.openSheet": "Open the sheet for {name}",
   "card.markOwned": "Mark as owned",
@@ -160,7 +161,7 @@ const en: Dict = {
   "card.artist": "Artist",
   "card.type": "Type",
   "card.finish": "Finish",
-  "card.imageUnavailable": "Image unavailable for this card (image rights not clarified).",
+  "card.imageUnavailable": "Image unavailable for this card.",
   "card.iOwnThis": "I own this card",
   "card.addVariant": "Also add another version (local demo):",
   "card.variantShiny": "Shiny version",
@@ -196,6 +197,20 @@ const en: Dict = {
   "backtotop.aria": "Back to top",
 
   "modal.close": "Close",
+
+  "footer.legal": "Legal notice",
+  "legal.title": "Legal notice",
+  "legal.statusTitle": "About this site",
+  "legal.statusBody": "Independent, unofficial project, not affiliated with Bella Sara Company ApS.",
+  "legal.rightsTitle": "Trademark and copyright",
+  "legal.rightsBody": "Bella Sara, its artwork and its texts belong to their rights holders. The official website displays “© Bella Sara Company ApS”. No card image is published here: image rights have not been clarified.",
+  "legal.sourcesTitle": "Data sources",
+  "legal.sourcesBody": "Series and card lists transcribed from the Bella Sara Wiki (series list: revision of 21/06/2026; series pages: 04/12/2026), then reorganised for this catalog.",
+  "legal.license": "Unless otherwise noted, the wiki's text is licensed under",
+  "legal.licenseNoImages": "This licence does not cover images.",
+  "legal.dataTitle": "Data reliability",
+  "legal.dataBody": "Counts are indicative: this is not yet a verified worldwide catalog. Language, edition and finish are undocumented by the source for most cards; they are shown as unknown rather than guessed.",
+  "legal.seriesPages": "Source pages by series",
 };
 
 const it: Dict = {
@@ -218,10 +233,9 @@ const it: Dict = {
   "account.comingSoon":
     "L'accesso e l'inventario personale arriveranno in una prossima versione.",
 
-  "hero.tagline": "Catalogo comunitario delle carte Bella Sara — non ufficiale",
+  "hero.tagline": "Catalogo comunitario delle carte Bella Sara",
 
-  "intro.description":
-    "Un catalogo comunitario per ritrovare, serie per serie, le carte Bella Sara — progetto indipendente, non ufficiale.",
+  "intro.description": "Un catalogo comunitario per ritrovare, serie per serie, le carte Bella Sara.",
   "intro.collectionTitle": "La mia collezione",
   "intro.collectionDesc": "Le carte possedute",
   "intro.wishlistTitle": "La mia wishlist",
@@ -230,16 +244,11 @@ const it: Dict = {
   "home.allSeries": "Tutte le serie ({count})",
   "home.promosFirst": "Porta le promo in cima",
   "home.notCatalogued": "Carte non ancora catalogate",
-  "home.sourcePrefix": "Fonte:",
-  "home.sourceSuffix":
-    "(revisione del 21/06/2026) e pagine delle singole serie (04/12/2026). Conteggi indicativi, non ancora un catalogo mondiale verificato — vedi ogni pagina di serie.",
 
   "series.backToAll": "← Tutte le serie",
-  "series.cardsListed":
-    "{count} carta/e elencata/e — lingua, edizione e finitura per lo più non documentate dalla fonte, mostrate come sconosciute anziché indovinate.",
+  "series.cardsListed": "{count} carta/e elencata/e",
   "series.notCatalogued":
     "Catalogo non ancora compilato per questa serie. Nessuna carta viene inventata finché non è documentata con la sua fonte (cfr. AGENTS.md, regola 11).",
-  "series.source": "Fonte:",
 
   "card.openSheet": "Apri la scheda di {name}",
   "card.markOwned": "Segna come posseduta",
@@ -252,8 +261,7 @@ const it: Dict = {
   "card.artist": "Artista",
   "card.type": "Tipo",
   "card.finish": "Finitura",
-  "card.imageUnavailable":
-    "Immagine non disponibile per questa scheda (diritti sull'immagine non chiariti).",
+  "card.imageUnavailable": "Immagine non disponibile per questa scheda.",
   "card.iOwnThis": "Possiedo questa carta",
   "card.addVariant": "Aggiungi anche un'altra versione (demo locale):",
   "card.variantShiny": "Versione scintillante",
@@ -289,6 +297,20 @@ const it: Dict = {
   "backtotop.aria": "Torna in cima",
 
   "modal.close": "Chiudi",
+
+  "footer.legal": "Note legali",
+  "legal.title": "Note legali",
+  "legal.statusTitle": "Informazioni sul sito",
+  "legal.statusBody": "Progetto indipendente, non ufficiale, non affiliato a Bella Sara Company ApS.",
+  "legal.rightsTitle": "Marchio e diritti d'autore",
+  "legal.rightsBody": "Bella Sara, le sue illustrazioni e i suoi testi appartengono ai rispettivi titolari dei diritti. Il sito ufficiale riporta «© Bella Sara Company ApS». Qui non è pubblicata alcuna immagine di carta: i diritti sulle immagini non sono chiariti.",
+  "legal.sourcesTitle": "Fonti dei dati",
+  "legal.sourcesBody": "Elenchi di serie e carte trascritti dalla Bella Sara Wiki (elenco delle serie: revisione del 21/06/2026; pagine delle serie: 04/12/2026) e poi riorganizzati per questo catalogo.",
+  "legal.license": "Salvo diversa indicazione, il testo della wiki è distribuito con licenza",
+  "legal.licenseNoImages": "Questa licenza non copre le immagini.",
+  "legal.dataTitle": "Affidabilità dei dati",
+  "legal.dataBody": "I conteggi sono indicativi: non è ancora un catalogo mondiale verificato. Lingua, edizione e finitura non sono documentate dalla fonte per la maggior parte delle carte; sono indicate come sconosciute anziché indovinate.",
+  "legal.seriesPages": "Pagine di origine per serie",
 };
 
 const nl: Dict = {
@@ -311,10 +333,9 @@ const nl: Dict = {
   "account.comingSoon":
     "Inloggen en een persoonlijke inventaris komen in een volgende versie.",
 
-  "hero.tagline": "Communitycatalogus van Bella Sara-kaarten — niet officieel",
+  "hero.tagline": "Communitycatalogus van Bella Sara-kaarten",
 
-  "intro.description":
-    "Een communitycatalogus om, serie per serie, Bella Sara-kaarten terug te vinden — onafhankelijk, niet-officieel project.",
+  "intro.description": "Een communitycatalogus om, serie per serie, Bella Sara-kaarten terug te vinden.",
   "intro.collectionTitle": "Mijn collectie",
   "intro.collectionDesc": "De kaarten die je bezit",
   "intro.wishlistTitle": "Mijn verlanglijst",
@@ -323,16 +344,11 @@ const nl: Dict = {
   "home.allSeries": "Alle series ({count})",
   "home.promosFirst": "Promo's bovenaan zetten",
   "home.notCatalogued": "Nog niet gecatalogiseerde kaarten",
-  "home.sourcePrefix": "Bron:",
-  "home.sourceSuffix":
-    "(herziening van 21/06/2026) en individuele seriepagina's (04/12/2026). Indicatieve aantallen, nog geen geverifieerde wereldwijde catalogus — zie elke seriepagina.",
 
   "series.backToAll": "← Alle series",
-  "series.cardsListed":
-    "{count} kaart(en) vermeld — taal, editie en afwerking grotendeels niet gedocumenteerd door de bron, weergegeven als onbekend in plaats van geraden.",
+  "series.cardsListed": "{count} kaart(en) vermeld",
   "series.notCatalogued":
     "Catalogus voor deze serie nog niet ingevuld. Er wordt geen kaart verzonnen zolang die niet met haar bron is gedocumenteerd (zie AGENTS.md, regel 11).",
-  "series.source": "Bron:",
 
   "card.openSheet": "Fiche van {name} openen",
   "card.markOwned": "Markeren als bezit",
@@ -345,8 +361,7 @@ const nl: Dict = {
   "card.artist": "Artiest",
   "card.type": "Type",
   "card.finish": "Afwerking",
-  "card.imageUnavailable":
-    "Afbeelding niet beschikbaar voor deze fiche (beeldrechten niet verduidelijkt).",
+  "card.imageUnavailable": "Afbeelding niet beschikbaar voor deze fiche.",
   "card.iOwnThis": "Ik bezit deze kaart",
   "card.addVariant": "Ook een andere versie toevoegen (lokale demo):",
   "card.variantShiny": "Glanzende versie",
@@ -382,6 +397,20 @@ const nl: Dict = {
   "backtotop.aria": "Terug naar boven",
 
   "modal.close": "Sluiten",
+
+  "footer.legal": "Juridische informatie",
+  "legal.title": "Juridische informatie",
+  "legal.statusTitle": "Over deze site",
+  "legal.statusBody": "Onafhankelijk, niet-officieel project, niet verbonden aan Bella Sara Company ApS.",
+  "legal.rightsTitle": "Merk en auteursrecht",
+  "legal.rightsBody": "Bella Sara, de illustraties en de teksten zijn eigendom van de rechthebbenden. De officiële website vermeldt „© Bella Sara Company ApS”. Hier worden geen kaartafbeeldingen gepubliceerd: de beeldrechten zijn niet verduidelijkt.",
+  "legal.sourcesTitle": "Gegevensbronnen",
+  "legal.sourcesBody": "Serie- en kaartlijsten overgenomen uit de Bella Sara Wiki (serielijst: herziening van 21/06/2026; seriepagina's: 04/12/2026) en daarna voor deze catalogus herschikt.",
+  "legal.license": "Tenzij anders vermeld valt de tekst van de wiki onder de licentie",
+  "legal.licenseNoImages": "Deze licentie geldt niet voor afbeeldingen.",
+  "legal.dataTitle": "Betrouwbaarheid van de gegevens",
+  "legal.dataBody": "De aantallen zijn indicatief: dit is nog geen geverifieerde wereldwijde catalogus. Taal, editie en afwerking zijn voor de meeste kaarten niet door de bron gedocumenteerd; ze worden als onbekend weergegeven in plaats van geraden.",
+  "legal.seriesPages": "Bronpagina's per serie",
 };
 
 const de: Dict = {
@@ -404,10 +433,9 @@ const de: Dict = {
   "account.comingSoon":
     "Anmeldung und ein persönliches Inventar kommen in einer zukünftigen Version.",
 
-  "hero.tagline": "Community-Katalog der Bella-Sara-Karten — inoffiziell",
+  "hero.tagline": "Community-Katalog der Bella-Sara-Karten",
 
-  "intro.description":
-    "Ein Community-Katalog, um Bella-Sara-Karten Serie für Serie wiederzufinden — unabhängiges, inoffizielles Projekt.",
+  "intro.description": "Ein Community-Katalog, um Bella-Sara-Karten Serie für Serie wiederzufinden.",
   "intro.collectionTitle": "Meine Sammlung",
   "intro.collectionDesc": "Die besessenen Karten",
   "intro.wishlistTitle": "Meine Wunschliste",
@@ -416,16 +444,11 @@ const de: Dict = {
   "home.allSeries": "Alle Serien ({count})",
   "home.promosFirst": "Promos nach oben verschieben",
   "home.notCatalogued": "Noch nicht erfasste Karten",
-  "home.sourcePrefix": "Quelle:",
-  "home.sourceSuffix":
-    "(Revision vom 21.06.2026) und einzelne Serienseiten (04.12.2026). Richtwerte, noch kein geprüfter weltweiter Katalog — siehe jede Serienseite.",
 
   "series.backToAll": "← Alle Serien",
-  "series.cardsListed":
-    "{count} Karte(n) erfasst — Sprache, Auflage und Ausführung von der Quelle größtenteils nicht dokumentiert, als unbekannt angezeigt statt geraten.",
+  "series.cardsListed": "{count} Karte(n) erfasst",
   "series.notCatalogued":
     "Katalog für diese Serie noch nicht ausgefüllt. Es wird keine Karte erfunden, solange sie nicht mit ihrer Quelle dokumentiert ist (siehe AGENTS.md, Regel 11).",
-  "series.source": "Quelle:",
 
   "card.openSheet": "Karteikarte von {name} öffnen",
   "card.markOwned": "Als besessen markieren",
@@ -438,8 +461,7 @@ const de: Dict = {
   "card.artist": "Künstler",
   "card.type": "Typ",
   "card.finish": "Ausführung",
-  "card.imageUnavailable":
-    "Bild für diese Karteikarte nicht verfügbar (Bildrechte nicht geklärt).",
+  "card.imageUnavailable": "Bild für diese Karteikarte nicht verfügbar.",
   "card.iOwnThis": "Ich besitze diese Karte",
   "card.addVariant": "Auch eine weitere Version hinzufügen (lokale Demo):",
   "card.variantShiny": "Glänzende Version",
@@ -475,6 +497,20 @@ const de: Dict = {
   "backtotop.aria": "Nach oben",
 
   "modal.close": "Schließen",
+
+  "footer.legal": "Rechtliche Hinweise",
+  "legal.title": "Rechtliche Hinweise",
+  "legal.statusTitle": "Über diese Seite",
+  "legal.statusBody": "Unabhängiges, inoffizielles Projekt, nicht mit der Bella Sara Company ApS verbunden.",
+  "legal.rightsTitle": "Marke und Urheberrecht",
+  "legal.rightsBody": "Bella Sara, die Illustrationen und Texte gehören den jeweiligen Rechteinhabern. Die offizielle Website zeigt „© Bella Sara Company ApS“. Hier werden keine Kartenbilder veröffentlicht: Die Bildrechte sind nicht geklärt.",
+  "legal.sourcesTitle": "Datenquellen",
+  "legal.sourcesBody": "Serien- und Kartenlisten aus dem Bella Sara Wiki übertragen (Serienliste: Revision vom 21.06.2026; Serienseiten: 04.12.2026) und für diesen Katalog neu geordnet.",
+  "legal.license": "Sofern nicht anders angegeben, steht der Text des Wikis unter der Lizenz",
+  "legal.licenseNoImages": "Diese Lizenz gilt nicht für Bilder.",
+  "legal.dataTitle": "Verlässlichkeit der Daten",
+  "legal.dataBody": "Die Zahlen sind Richtwerte: Dies ist noch kein geprüfter weltweiter Katalog. Sprache, Auflage und Ausführung sind für die meisten Karten von der Quelle nicht dokumentiert; sie werden als unbekannt angezeigt statt geraten.",
+  "legal.seriesPages": "Quellseiten nach Serie",
 };
 
 export const TRANSLATIONS: Record<Locale, Dict> = { fr, en, it, nl, de };

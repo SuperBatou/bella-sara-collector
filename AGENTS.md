@@ -20,6 +20,7 @@ Projet **Bella Sara Collector**, spécifié le **22 novembre 2026**. Objectif : 
 10. La marketplace avec paiement interne **n'est pas validée** ; ne pas développer sans décision et audit réglementaire.
 11. Éviter d'inventer des cartes, totaux, éditions, prix, raretés ou API. Les exemples synthétiques doivent rester étiquetés comme tels.
 12. Lorsque l'IA ajoute une capacité importante, **mettre à jour les documents concernés** et le journal de décisions/risques avant de déclarer la fonctionnalité terminée.
+13. **Aucune information légale ou de copyright visible dans le contenu du site** (mentions « non officiel » / « non affilié », droits, licences, sources et attributions, réserves juridiques). Tout va uniquement sur la page `/mentions-legales` (`apps/web/src/app/mentions-legales/page.tsx`), accessible par le petit lien du pied de page (D022, demande de la porteuse du 04/12/2026).
 
 ## État du code existant
 

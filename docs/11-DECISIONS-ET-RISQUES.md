@@ -27,6 +27,7 @@
 | D019 | Pas de scraping ni de hotlink des images de carte du wiki Bella Sara, même pour éviter techniquement d'avoir besoin de la licence | Refus motivé le 04/12/2026 (AGENTS.md règle 3, droits non clarifiés même sur les pages File: individuelles, cf. R01) ; seules des photos fournies directement par la porteuse peuvent être publiées |
 | D020 | Langue d'interface selon le navigateur : français fixe pour la porteuse, anglais/italien/néerlandais/allemand pour les autres (anglais par défaut sinon) | `docs/05-UX-UI-ET-PARCOURS.md` §12, demande du 04/12/2026 |
 | D021 | Retrait du bandeau d'avertissement « Décompte indicatif » sur les pages de série, à la demande explicite de la porteuse, malgré la réserve de AGENTS.md règle 6 (marquer l'incertitude) que ce bandeau servait à respecter | Décision prise en connaissance de cause le 04/12/2026 après qu'une alternative (garder le texte, changer seulement le style) a été proposée et refusée ; les données sous-jacentes (`series-meta.generated.json`, `fetchNotes`/`totalStatedOnPage`) ne sont pas supprimées, seulement retirées de l'affichage public |
+| D022 | Toutes les informations légales, de copyright et de source sont regroupées sur la page `/mentions-legales`, liée en pied de page ; plus rien de tel dans le contenu des autres pages | Demande de la porteuse du 04/12/2026 ; AGENTS.md règle 13 |
 
 ## Hypothèses non encore vérifiées
 
@@ -172,3 +173,10 @@ Pour chaque nouvelle décision, ajouter : `ID`, `date`, `question`, `options`, `
 - **Fait** : suppression du bloc JSX conditionnel (`hasCaveat`) dans `apps/web/src/components/SeriesPageContent.tsx` ; nettoyage en cascade du code devenu mort (prop `meta` retirée de `SeriesPageContent`, lecture de `series-meta.generated.json` retirée de `apps/web/src/app/series/[slug]/page.tsx`, clés de traduction `series.caveatLabel`/`series.caveatMismatch` retirées des 5 dictionnaires `apps/web/src/i18n/translations.ts`).
 - **Pas supprimé** : le fichier `apps/web/src/data/series-meta.generated.json` lui-même (33 entrées `totalStatedOnPage`/`fetchNotes`) et les réserves documentées plus haut dans ce journal restent disponibles pour un usage futur (ex. interface de revue de Mélina évoquée dans AGENTS.md « Priorité immédiate »), seul l'affichage public est retiré.
 - **Conséquence à connaître** : les visiteurs du site ne voient plus que le compte de cartes recensées sur chaque page de série, sans indication que ce chiffre peut différer de celui du wiki ou être incomplet pour les séries concernées ; cette information reste uniquement dans ce document et dans les données générées.
+
+## Journal d'implémentation — 4 décembre 2026, page « Informations légales » (D022)
+
+- Nouvelle page `/mentions-legales` (5 langues) et pied de page (`Footer.tsx`) avec un seul petit lien.
+- Retirés du reste du site : « non officiel » (bandeau, présentation, description de la page), ligne « Source » de l'accueil, des pages de série et des fiches carte, réserves sur la langue/édition/finition, motif de droits sous l'image absente.
+- Ajoutés sur la page : non-affiliation (formulation de `docs/09` §1), droits des titulaires, sources par série, licence CC BY-SA 4.0 du texte du wiki, fiabilité des données.
+- **Manque encore** (non inventé) : identité de l'éditeur, contact et procédure de retrait, hébergeur, politique de confidentialité (`docs/09` §7).

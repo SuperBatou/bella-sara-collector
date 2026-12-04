@@ -52,13 +52,6 @@ export function SeriesPageContent({
             {t("series.notCatalogued")}
           </p>
         )}
-
-        <p className="mt-8 text-xs text-bellamauve-500">
-          {t("series.source")}{" "}
-          <a className="underline" href={set.sourceUrl} target="_blank" rel="noreferrer">
-            {set.sourceUrl}
-          </a>
-        </p>
       </section>
     </main>
   );

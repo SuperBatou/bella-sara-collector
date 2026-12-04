@@ -27,6 +27,7 @@ function Field({ label, value }: { label: string; value: string | null }) {
  * navigateur) : pas encore de compte ni d'inventaire serveur
  * (cf. docs/01-PRODUIT-FONCTIONNEL.md §4, V1). Aucune image de carte n'est
  * affichée : droits non clarifiés (AGENTS.md règle 3) — silhouette neutre.
+ * Aucune mention légale ou de source ici : tout va sur /mentions-legales (D022).
  */
 export function CardTile({
   card,
@@ -172,13 +173,6 @@ export function CardTile({
                 })}
               </div>
             )}
-
-            <p className="text-xs text-bellamauve-400">
-              {t("series.source")}{" "}
-              <a className="underline" href={card.sourceUrl} target="_blank" rel="noreferrer">
-                {card.sourceUrl}
-              </a>
-            </p>
           </div>
         </Modal>
       )}

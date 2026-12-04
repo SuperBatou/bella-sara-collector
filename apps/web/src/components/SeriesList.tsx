@@ -103,19 +103,6 @@ export function SeriesList() {
           );
         })}
       </ol>
-
-      <p className="mt-6 text-xs text-bellamauve-500">
-        {t("home.sourcePrefix")}{" "}
-        <a
-          className="underline"
-          href="https://bellasara.wiki.gg/wiki/Card_Series"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Bella Sara Wiki — Card Series
-        </a>{" "}
-        {t("home.sourceSuffix")}
-      </p>
     </section>
   );
 }

@@ -131,3 +131,7 @@ Contrastes AA, focus visible, navigation au clavier, alternatives textuelles, ta
 - **Limite technique à connaître** : le site est un export statique sans serveur (GitHub Pages) ; le premier rendu (avant hydratation JS) est donc toujours en français, puis le texte bascule vers la langue détectée juste après. Un bref affichage en français est normal pour les autres langues, ce n'est pas un bug.
 - Couvre tout le texte d'interface (menu, boutons, fiches carte, pages « Ma collection »/« Ma wishlist », pages de série) ainsi que les abréviations de mois (ex. « Dec »/« Dez »/« Dic »/« Dec » selon la langue, au lieu de « Déc » toujours en français).
 - **Reste en français dans toutes les langues** (données du catalogue, pas du texte d'interface, donc non traduites pour ne pas inventer de contenu) : noms de série et de carte (ex. « Bella Silver », « Second Series »), notes de région (« Exclusive Danemark / Suède / Norvège »), et les libellés de date sans mois connu (ex. « Printemps 2013 (annoncée, non sortie) »).
+
+## 13. Informations légales (D022, 04/12/2026)
+
+Aucune mention légale, de droits ou de source dans le contenu des pages. Tout est sur `/mentions-legales`, accessible par un petit lien en pied de page. Les marquages « Inconnu » des fiches restent : ce sont des données, pas des mentions légales.
