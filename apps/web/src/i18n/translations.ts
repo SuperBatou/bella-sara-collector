@@ -33,7 +33,7 @@ const fr: Dict = {
   "account.comingSoon":
     "La connexion et l'inventaire personnel arrivent dans une prochaine version.",
 
-  "hero.tagline": "Catalogue communautaire des cartes Bella Sara",
+  "hero.tagline": "Gérer sa collection Bella Sara",
 
   "intro.description": "Un catalogue communautaire pour retrouver, série par série, les cartes Bella Sara.",
   "intro.collectionTitle": "Ma collection",
@@ -60,9 +60,9 @@ const fr: Dict = {
   "card.language": "Langue",
   "card.imageUnavailable": "Image non disponible pour cette fiche.",
   "card.iOwnThis": "Je possède cette carte",
+  "card.ownedLanguages": "Langue(s) possédée(s) :",
   "card.addVariant": "Ajouter aussi une autre version (démo locale) :",
   "card.variantShiny": "Version brillante",
-  "card.variantLanguage": "Autre langue",
   "card.variantAdded": "✓ {label} ajoutée",
   "card.variantAddLabel": "+ Ajouter : {label}",
 
@@ -122,7 +122,7 @@ const en: Dict = {
   "account.comingSoon":
     "Sign-in and a personal inventory are coming in a future version.",
 
-  "hero.tagline": "Community catalog of Bella Sara cards",
+  "hero.tagline": "Manage your Bella Sara collection",
 
   "intro.description": "A community catalog to find Bella Sara cards, series by series.",
   "intro.collectionTitle": "My collection",
@@ -149,9 +149,9 @@ const en: Dict = {
   "card.language": "Language",
   "card.imageUnavailable": "Image unavailable for this card.",
   "card.iOwnThis": "I own this card",
+  "card.ownedLanguages": "Owned language(s):",
   "card.addVariant": "Also add another version (local demo):",
   "card.variantShiny": "Shiny version",
-  "card.variantLanguage": "Other language",
   "card.variantAdded": "✓ {label} added",
   "card.variantAddLabel": "+ Add: {label}",
 
@@ -211,7 +211,7 @@ const it: Dict = {
   "account.comingSoon":
     "L'accesso e l'inventario personale arriveranno in una prossima versione.",
 
-  "hero.tagline": "Catalogo comunitario delle carte Bella Sara",
+  "hero.tagline": "Gestisci la tua collezione Bella Sara",
 
   "intro.description": "Un catalogo comunitario per ritrovare, serie per serie, le carte Bella Sara.",
   "intro.collectionTitle": "La mia collezione",
@@ -238,9 +238,9 @@ const it: Dict = {
   "card.language": "Lingua",
   "card.imageUnavailable": "Immagine non disponibile per questa scheda.",
   "card.iOwnThis": "Possiedo questa carta",
+  "card.ownedLanguages": "Lingua/e posseduta/e:",
   "card.addVariant": "Aggiungi anche un'altra versione (demo locale):",
   "card.variantShiny": "Versione scintillante",
-  "card.variantLanguage": "Altra lingua",
   "card.variantAdded": "✓ {label} aggiunta",
   "card.variantAddLabel": "+ Aggiungi: {label}",
 
@@ -300,7 +300,7 @@ const nl: Dict = {
   "account.comingSoon":
     "Inloggen en een persoonlijke inventaris komen in een volgende versie.",
 
-  "hero.tagline": "Communitycatalogus van Bella Sara-kaarten",
+  "hero.tagline": "Beheer je Bella Sara-collectie",
 
   "intro.description": "Een communitycatalogus om, serie per serie, Bella Sara-kaarten terug te vinden.",
   "intro.collectionTitle": "Mijn collectie",
@@ -327,9 +327,9 @@ const nl: Dict = {
   "card.language": "Taal",
   "card.imageUnavailable": "Afbeelding niet beschikbaar voor deze fiche.",
   "card.iOwnThis": "Ik bezit deze kaart",
+  "card.ownedLanguages": "Bezeten taal/talen:",
   "card.addVariant": "Ook een andere versie toevoegen (lokale demo):",
   "card.variantShiny": "Glanzende versie",
-  "card.variantLanguage": "Andere taal",
   "card.variantAdded": "✓ {label} toegevoegd",
   "card.variantAddLabel": "+ Toevoegen: {label}",
 
@@ -389,7 +389,7 @@ const de: Dict = {
   "account.comingSoon":
     "Anmeldung und ein persönliches Inventar kommen in einer zukünftigen Version.",
 
-  "hero.tagline": "Community-Katalog der Bella-Sara-Karten",
+  "hero.tagline": "Verwalte deine Bella-Sara-Sammlung",
 
   "intro.description": "Ein Community-Katalog, um Bella-Sara-Karten Serie für Serie wiederzufinden.",
   "intro.collectionTitle": "Meine Sammlung",
@@ -416,9 +416,9 @@ const de: Dict = {
   "card.language": "Sprache",
   "card.imageUnavailable": "Bild für diese Karteikarte nicht verfügbar.",
   "card.iOwnThis": "Ich besitze diese Karte",
+  "card.ownedLanguages": "Besessene Sprache(n):",
   "card.addVariant": "Auch eine weitere Version hinzufügen (lokale Demo):",
   "card.variantShiny": "Glänzende Version",
-  "card.variantLanguage": "Andere Sprache",
   "card.variantAdded": "✓ {label} hinzugefügt",
   "card.variantAddLabel": "+ Hinzufügen: {label}",
 

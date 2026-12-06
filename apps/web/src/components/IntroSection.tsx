@@ -34,11 +34,11 @@ export function IntroSection() {
           <Link
             key={s.href}
             href={s.href}
-            className="flex h-24 flex-col items-center justify-center gap-1 rounded-xl border border-bellamauve-300 bg-bellamauve-300/40 text-center transition hover:bg-bellamauve-300/70"
+            className="flex h-24 flex-col items-center justify-center gap-1 rounded-xl border border-bellamauve-600 bg-bellamauve-600 text-center transition hover:bg-bellamauve-700"
           >
-            <span className="text-xl text-bellamauve-700">{s.icon}</span>
-            <span className="text-sm font-medium text-bellamauve-700">{s.title}</span>
-            <span className="text-xs text-bellamauve-500">{s.description}</span>
+            <span className="text-xl text-white">{s.icon}</span>
+            <span className="text-sm font-medium text-white">{s.title}</span>
+            <span className="text-xs text-white/80">{s.description}</span>
           </Link>
         ))}
       </div>

@@ -3,21 +3,24 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ALL_CARDS, type CardReference } from "@/data/cards";
-import { setsInChronologicalOrder, formatDateLabel } from "@/data/sets";
+import { SETS, setsInChronologicalOrder, formatDateLabel } from "@/data/sets";
 import { isCardWishlisted } from "@/lib/wishlist";
 import { isCardOwned } from "@/lib/ownership";
 import { CardTile } from "@/components/CardTile";
 import { useLocale } from "@/i18n/LanguageContext";
 
+type SortMode = "chronological" | "alphabetical";
+
 /**
- * "Ma wishlist" — séries dans l'ordre chronologique (comme l'accueil),
- * n'affichant que les cartes mises en wishlist et pas encore possédées
- * (celles qu'il manque encore de trouver). Démo locale uniquement
- * (localStorage), comme le reste de la possession/wishlist.
+ * "Ma wishlist" — séries triables chronologiquement ou alphabétiquement
+ * (comme "Ma collection"), n'affichant que les cartes mises en wishlist et
+ * pas encore possédées (celles qu'il manque encore de trouver). Démo locale
+ * uniquement (localStorage), comme le reste de la possession/wishlist.
  */
 export default function WishlistPage() {
   const { t, locale } = useLocale();
   const [hydrated, setHydrated] = useState(false);
+  const [sortMode, setSortMode] = useState<SortMode>("chronological");
   const [wishlistBySet, setWishlistBySet] = useState<Record<string, CardReference[]>>({});
 
   useEffect(() => {
@@ -34,10 +37,16 @@ export default function WishlistPage() {
     setHydrated(true);
   }, []);
 
-  const orderedSets = useMemo(
-    () => setsInChronologicalOrder().filter((s) => (wishlistBySet[s.slug]?.length ?? 0) > 0),
-    [wishlistBySet]
-  );
+  const orderedSets = useMemo(() => {
+    const withWishlist = SETS.filter((s) => (wishlistBySet[s.slug]?.length ?? 0) > 0);
+    if (sortMode === "alphabetical") {
+      return [...withWishlist].sort((a, b) => a.name.localeCompare(b.name, locale));
+    }
+    const chronoSlugs = setsInChronologicalOrder().map((s) => s.slug);
+    return [...withWishlist].sort(
+      (a, b) => chronoSlugs.indexOf(a.slug) - chronoSlugs.indexOf(b.slug)
+    );
+  }, [wishlistBySet, sortMode, locale]);
 
   const total = useMemo(
     () => Object.values(wishlistBySet).reduce((sum, cards) => sum + cards.length, 0),
@@ -61,6 +70,32 @@ export default function WishlistPage() {
       </div>
 
       <section className="mx-auto max-w-3xl px-4 py-8">
+        <div className="mb-6 flex items-center gap-2 text-sm text-bellamauve-600">
+          <span>{t("collection.sortBy")}</span>
+          <button
+            type="button"
+            onClick={() => setSortMode("chronological")}
+            className={`rounded-full border px-3 py-1 text-xs transition ${
+              sortMode === "chronological"
+                ? "border-bellamauve-600 bg-bellamauve-600 text-white"
+                : "border-bellamauve-300 text-bellamauve-600 hover:bg-bellamauve-300/30"
+            }`}
+          >
+            {t("collection.chronological")}
+          </button>
+          <button
+            type="button"
+            onClick={() => setSortMode("alphabetical")}
+            className={`rounded-full border px-3 py-1 text-xs transition ${
+              sortMode === "alphabetical"
+                ? "border-bellamauve-600 bg-bellamauve-600 text-white"
+                : "border-bellamauve-300 text-bellamauve-600 hover:bg-bellamauve-300/30"
+            }`}
+          >
+            {t("collection.alphabetical")}
+          </button>
+        </div>
+
         {hydrated && orderedSets.length === 0 && (
           <p className="rounded-xl border border-bellamauve-300 bg-white/70 p-6 text-sm text-bellamauve-600">
             {t("wishlist.empty")}

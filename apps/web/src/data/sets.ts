@@ -103,6 +103,18 @@ export function setsWithPromosFirst(): CardSet[] {
   return [...promos, ...others];
 }
 
+/**
+ * Par défaut (D026) : séries promo regroupées tout en bas, à part, plutôt que
+ * mélangées par ordre chronologique au reste — seul l'ordre entre elles reste
+ * chronologique. Inverse de `setsWithPromosFirst` (module "remonter en tête").
+ */
+export function setsWithPromosLast(): CardSet[] {
+  const ordered = setsInChronologicalOrder();
+  const promos = ordered.filter((s) => s.setType === "promo");
+  const others = ordered.filter((s) => s.setType !== "promo");
+  return [...others, ...promos];
+}
+
 export function getSetBySlug(slug: string): CardSet | undefined {
   return SETS.find((s) => s.slug === slug);
 }

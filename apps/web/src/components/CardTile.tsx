@@ -4,11 +4,17 @@ import { useEffect, useState } from "react";
 import { Modal } from "@/components/Modal";
 import type { CardReference } from "@/data/cards";
 import { getCardImageUrl } from "@/data/card-images";
-import { isCardOwned, setCardOwned } from "@/lib/ownership";
+import {
+  getOwnedLanguages,
+  isCardOwned,
+  setCardLanguageOwned,
+  setCardOwned,
+} from "@/lib/ownership";
 import { isCardWishlisted, setCardWishlisted } from "@/lib/wishlist";
+import { getAvailableLanguages } from "@/data/series-languages";
 import { useLocale } from "@/i18n/LanguageContext";
 
-const VARIANT_KEYS = ["card.variantShiny", "card.variantLanguage"] as const;
+const VARIANT_KEYS = ["card.variantShiny"] as const;
 
 /**
  * Séries où le wiki n'assigne aucun vrai numéro imprimé (numérotation
@@ -55,16 +61,26 @@ export function CardTile({
   const [wishlisted, setWishlisted] = useState(false);
   const [open, setOpen] = useState(false);
   const [addedVariants, setAddedVariants] = useState<string[]>([]);
+  const [ownedLanguages, setOwnedLanguages] = useState<string[]>([]);
   const imageUrl = getCardImageUrl(card.setSlug, card.numberRaw);
+  const availableLanguages = getAvailableLanguages(card.setSlug);
 
   useEffect(() => {
     setOwned(isCardOwned(card.setSlug, card.numberRaw));
     setWishlisted(isCardWishlisted(card.setSlug, card.numberRaw));
+    setOwnedLanguages(getOwnedLanguages(card.setSlug, card.numberRaw));
   }, [card.setSlug, card.numberRaw]);
 
   function toggleOwned(next: boolean) {
     setOwned(next);
     setCardOwned(card.setSlug, card.numberRaw, next);
+    if (!next) setOwnedLanguages([]);
+  }
+
+  function toggleOwnedLanguage(language: string, next: boolean) {
+    setCardLanguageOwned(card.setSlug, card.numberRaw, language, next);
+    setOwnedLanguages(getOwnedLanguages(card.setSlug, card.numberRaw));
+    setOwned(isCardOwned(card.setSlug, card.numberRaw));
   }
 
   function toggleWishlisted(next: boolean) {
@@ -185,6 +201,35 @@ export function CardTile({
               />
               {t("card.iOwnThis")}
             </label>
+
+            {owned && availableLanguages && (
+              <div className="flex flex-col gap-2 border-t border-bellamauve-100 pt-3">
+                <p className="text-xs text-bellamauve-500">{t("card.ownedLanguages")}</p>
+                <div className="flex flex-wrap gap-2">
+                  {availableLanguages.map((language) => {
+                    const checked = ownedLanguages.includes(language);
+                    return (
+                      <label
+                        key={language}
+                        className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition ${
+                          checked
+                            ? "border-bellamauve-600 bg-bellamauve-600 text-white"
+                            : "border-bellamauve-300 text-bellamauve-600 hover:bg-bellamauve-300/30"
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          className="sr-only"
+                          checked={checked}
+                          onChange={(e) => toggleOwnedLanguage(language, e.target.checked)}
+                        />
+                        {language}
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {owned && (
               <div className="flex flex-col gap-2 border-t border-bellamauve-100 pt-3">

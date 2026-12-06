@@ -53,6 +53,6 @@
     "homepage": null,
     "permission_status": "granted",
     "metadata_license": null,
-    "notes": "Faits communiqués directement par la porteuse du projet depuis sa propre collection physique, pas une source tierce. Ex. : langue English confirmée le 06/12/2026 pour Bella Silver, Bella Gold, Bella Copper, Bella Wise Warriors (214 cartes) — voir docs/11-DECISIONS-ET-RISQUES.md."
+    "notes": "Faits communiqués directement par la porteuse du projet depuis sa propre collection physique, pas une source tierce. Ex. : langue English confirmée le 06/12/2026 pour Bella Silver, Bella Gold, Bella Copper, Bella Wise Warriors (214 cartes) ; photos des cartes des séries Bella Silver et Bella Wise Warriors ; langues disponibles par série pour 20 séries principales (liste fournie le 06/12/2026, sert uniquement au sélecteur de langue possédée, ne remplit pas le champ `language` par carte) — voir docs/11-DECISIONS-ET-RISQUES.md (D023-D026)."
   }
 }

@@ -21,6 +21,7 @@
  * + `python bella_import.py import-file ... --kind cards`.
  */
 import generatedCards from "./cards.generated.json";
+import type { CardSet } from "./sets";
 
 export type CardType =
   | "horse"
@@ -48,6 +49,22 @@ export const ALL_CARDS: CardReference[] = generatedCards as CardReference[];
 
 export function getCardsForSet(setSlug: string): CardReference[] {
   return ALL_CARDS.filter((c) => c.setSlug === setSlug);
+}
+
+/**
+ * Cartes comptées dans la jauge de progression (D026) : à l'intérieur d'une
+ * série principale, les cartes promo (`cardType === "promo"`, champ fiable
+ * et déjà documenté) sont exclues du décompte (ex. le Tao promo de Bella Wise
+ * Warriors). Les séries qui SONT elles-mêmes des séries promo (`setType ===
+ * "promo"`, ex. Plushie Promos) gardent toutes leurs cartes : rien à exclure.
+ * Les cartes brillantes/foil ne sont pas exclues : la source ne les distingue
+ * pas par un champ structuré (seulement des notes en texte libre, peu
+ * fiables à interpréter automatiquement) — cf. docs/11-DECISIONS-ET-RISQUES.md (D026).
+ */
+export function getCountableCardsForSet(set: Pick<CardSet, "slug" | "setType">): CardReference[] {
+  const cards = getCardsForSet(set.slug);
+  if (set.setType === "promo") return cards;
+  return cards.filter((c) => c.cardType !== "promo");
 }
 
 export function getCardCountForSet(setSlug: string): number {

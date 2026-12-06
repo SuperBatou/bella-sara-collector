@@ -4,5 +4,5 @@
  */
 export const SITE_CONFIG = {
   title: "Bella Sara Dex",
-  tagline: "Catalogue communautaire des cartes Bella Sara",
+  tagline: "Gérer sa collection Bella Sara",
 };

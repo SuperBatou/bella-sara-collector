@@ -2,12 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { formatDateLabel, setsInChronologicalOrder, setsWithPromosFirst } from "@/data/sets";
-import { getCardsForSet } from "@/data/cards";
+import { formatDateLabel, setsWithPromosFirst, setsWithPromosLast } from "@/data/sets";
+import { getCountableCardsForSet } from "@/data/cards";
 import { countOwnedForSet } from "@/lib/ownership";
 import { useLocale } from "@/i18n/LanguageContext";
-
-const PROMO_FIRST_STORAGE_KEY = "bella-sara-dex:promos-en-tete";
+import { PROMOS_FIRST_STORAGE_KEY } from "@/lib/preferences";
 
 export function SeriesList() {
   const { t, locale } = useLocale();
@@ -15,18 +14,18 @@ export function SeriesList() {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(PROMO_FIRST_STORAGE_KEY);
+    const stored = window.localStorage.getItem(PROMOS_FIRST_STORAGE_KEY);
     if (stored === "1") setPromosFirst(true);
     setHydrated(true);
   }, []);
 
   useEffect(() => {
     if (!hydrated) return;
-    window.localStorage.setItem(PROMO_FIRST_STORAGE_KEY, promosFirst ? "1" : "0");
+    window.localStorage.setItem(PROMOS_FIRST_STORAGE_KEY, promosFirst ? "1" : "0");
   }, [promosFirst, hydrated]);
 
   const sets = useMemo(
-    () => (promosFirst ? setsWithPromosFirst() : setsInChronologicalOrder()),
+    () => (promosFirst ? setsWithPromosFirst() : setsWithPromosLast()),
     [promosFirst]
   );
 
@@ -37,7 +36,7 @@ export function SeriesList() {
   useEffect(() => {
     const next: Record<string, { owned: number; total: number }> = {};
     for (const set of sets) {
-      const cards = getCardsForSet(set.slug);
+      const cards = getCountableCardsForSet(set);
       next[set.slug] = { owned: countOwnedForSet(set.slug, cards), total: cards.length };
     }
     setProgress(next);
@@ -61,11 +60,19 @@ export function SeriesList() {
       </div>
 
       <ol className="flex flex-col gap-2">
-        {sets.map((set) => {
+        {sets.map((set, index) => {
           const p = progress[set.slug];
           const pct = p && p.total > 0 ? Math.round((p.owned / p.total) * 100) : 0;
+          const previous = sets[index - 1];
+          const startsNewGroup =
+            !!previous && (previous.setType === "promo") !== (set.setType === "promo");
+          const leavesBellaSeries =
+            !!previous && previous.setType === "bella_series" && set.setType !== "bella_series";
           return (
-            <li key={set.slug}>
+            <li
+              key={set.slug}
+              className={startsNewGroup || leavesBellaSeries ? "mt-4" : undefined}
+            >
               <Link
                 href={`/series/${set.slug}`}
                 className="flex flex-col gap-2 rounded-xl border border-bellamauve-300 bg-bellamauve-300/40 px-5 py-3 transition hover:bg-bellamauve-300/70 hover:shadow-sm"
