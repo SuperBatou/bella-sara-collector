@@ -47,5 +47,12 @@
     "permission_status": "unknown",
     "metadata_license": null,
     "notes": "Request authorized exports and license; no scraper included"
+  },
+  "porteuse-connaissance-directe": {
+    "name": "Connaissance directe de la porteuse (collection personnelle)",
+    "homepage": null,
+    "permission_status": "granted",
+    "metadata_license": null,
+    "notes": "Faits communiqués directement par la porteuse du projet depuis sa propre collection physique, pas une source tierce. Ex. : langue English confirmée le 06/12/2026 pour Bella Silver, Bella Gold, Bella Copper, Bella Wise Warriors (214 cartes) — voir docs/11-DECISIONS-ET-RISQUES.md."
   }
 }

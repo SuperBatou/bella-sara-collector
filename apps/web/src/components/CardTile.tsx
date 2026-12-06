@@ -10,6 +10,18 @@ import { useLocale } from "@/i18n/LanguageContext";
 
 const VARIANT_KEYS = ["card.variantShiny", "card.variantLanguage"] as const;
 
+/**
+ * Séries où le wiki n'assigne aucun vrai numéro imprimé (numérotation
+ * alphabétique/positionnelle du wiki uniquement) — demande du 06/12/2026 de
+ * ne plus afficher ce faux numéro sous la vignette pour ces 4 séries.
+ */
+const HIDE_NUMBER_SLUGS = new Set([
+  "bella-silver",
+  "bella-gold",
+  "bella-copper",
+  "bella-wise-warriors",
+]);
+
 function Field({ label, value }: { label: string; value: string | null }) {
   const { t } = useLocale();
   return (
@@ -97,7 +109,9 @@ export function CardTile({
             <span className="block text-sm font-medium text-bellamauve-700">
               {card.name}
             </span>
-            <span className="block text-xs text-bellamauve-500">{card.numberRaw}</span>
+            {!HIDE_NUMBER_SLUGS.has(card.setSlug) && (
+              <span className="block text-xs text-bellamauve-500">{card.numberRaw}</span>
+            )}
           </span>
         </button>
 
@@ -160,9 +174,6 @@ export function CardTile({
               <Field label={t("card.number")} value={card.numberRaw} />
               <Field label={t("card.seriesDate")} value={seriesDateLabel} />
               <Field label={t("card.language")} value={card.language} />
-              <Field label={t("card.artist")} value={card.artist} />
-              <Field label={t("card.type")} value={t(`cardType.${card.cardType}`)} />
-              <Field label={t("card.finish")} value={card.finish} />
             </div>
 
             <label className="flex items-center gap-2 text-sm font-medium text-bellamauve-700">

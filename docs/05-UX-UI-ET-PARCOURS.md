@@ -76,7 +76,8 @@ Si le visuel est incertain ou non licencié, la fiche reste **entièrement utili
 
 ### 6 bis. Fiche carte en modale et indicateurs de possession (précisé le 04/12/2026)
 
-- Clic sur une carte → **modale** avec image (placeholder tant que les droits visuels ne sont pas clarifiés), numéro, date (celle de la série, les cartes n'ont pas de date individuelle documentée), langue, artiste, type, finition — chaque champ inconnu affiche « Inconnu », jamais une valeur devinée.
+- Clic sur une carte → **modale** avec image (placeholder tant que les droits visuels ne sont pas clarifiés), numéro, date (celle de la série, les cartes n'ont pas de date individuelle documentée), langue — chaque champ inconnu affiche « Inconnu », jamais une valeur devinée. Les champs artiste/type/finition, jamais renseignés par la source, ont été retirés de l'affichage le 06/12/2026 (D024) ; les données restent dans `cards.generated.json` si elles doivent être réaffichées un jour.
+- Pour les 4 séries « Bella Series » (Bella Silver, Gold, Copper, Wise Warriors) : le wiki n'assigne pas de vrai numéro imprimé, seulement une position alphabétique ou d'ordre de page — ce faux numéro est masqué sous la vignette (grille) pour ces 4 séries depuis le 06/12/2026, mais reste visible dans le champ « Numéro » de la modale.
 - Dans la modale : case **« Je possède cette carte »** ; une fois cochée, propose d'ajouter aussi une version brillante ou dans une autre langue.
 - Dans la grille d'une série : une carte **possédée reste pleinement visible** ; une carte **non possédée est grisée/estompée** (pas masquée, reste cliquable pour la cocher).
 - Sur la liste des séries (accueil) : **jauge violette** possédé/total par série, avec le compte `possédées/total` à son extrémité ; si aucune carte n'est encore répertoriée pour une série, afficher « Cartes non encore répertoriées » plutôt qu'une jauge à 0 trompeuse.
