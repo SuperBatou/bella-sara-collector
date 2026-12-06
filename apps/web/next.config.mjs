@@ -13,6 +13,8 @@ const nextConfig = {
   basePath,
   assetPrefix: basePath ? `${basePath}/` : undefined,
   images: { unoptimized: true },
+  // Exposé aussi aux composants client (photos de cartes dans CardTile).
+  env: { NEXT_BASE_PATH: basePath },
 };
 
 export default nextConfig;

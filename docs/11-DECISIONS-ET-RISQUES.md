@@ -28,6 +28,7 @@
 | D020 | Langue d'interface selon le navigateur : français fixe pour la porteuse, anglais/italien/néerlandais/allemand pour les autres (anglais par défaut sinon) | `docs/05-UX-UI-ET-PARCOURS.md` §12, demande du 04/12/2026 |
 | D021 | Retrait du bandeau d'avertissement « Décompte indicatif » sur les pages de série, à la demande explicite de la porteuse, malgré la réserve de AGENTS.md règle 6 (marquer l'incertitude) que ce bandeau servait à respecter | Décision prise en connaissance de cause le 04/12/2026 après qu'une alternative (garder le texte, changer seulement le style) a été proposée et refusée ; les données sous-jacentes (`series-meta.generated.json`, `fetchNotes`/`totalStatedOnPage`) ne sont pas supprimées, seulement retirées de l'affichage public |
 | D022 | Toutes les informations légales, de copyright et de source sont regroupées sur la page `/mentions-legales`, liée en pied de page ; plus rien de tel dans le contenu des autres pages | Demande de la porteuse du 04/12/2026 ; AGENTS.md règle 13 |
+| D023 | Affichage des photos de cartes prises par la porteuse sur ses propres exemplaires (première série : Bella Silver, 45/45 cartes), dans les vignettes et les fiches ; les images de sources tierces restent exclues (D019 inchangée) | Demande de la porteuse du 06/12/2026. Risque résiduel : la photo est la sienne, mais l'illustration reproduite reste protégée par le droit d'auteur de ses titulaires — décision prise par la porteuse, à réexaminer si le site devient public à grande échelle ou sur demande de retrait |
 
 ## Hypothèses non encore vérifiées
 
@@ -180,3 +181,13 @@ Pour chaque nouvelle décision, ajouter : `ID`, `date`, `question`, `options`, `
 - Retirés du reste du site : « non officiel » (bandeau, présentation, description de la page), ligne « Source » de l'accueil, des pages de série et des fiches carte, réserves sur la langue/édition/finition, motif de droits sous l'image absente.
 - Ajoutés sur la page : non-affiliation (formulation de `docs/09` §1), droits des titulaires, sources par série, licence CC BY-SA 4.0 du texte du wiki, fiabilité des données.
 - **Manque encore** (non inventé) : identité de l'éditeur, contact et procédure de retrait, hébergeur, politique de confidentialité (`docs/09` §7).
+
+## Journal d'implémentation — 6 décembre 2026, photos de la série Bella Silver (D023)
+
+- **Source** : archive `Archive1.zip` fournie par la porteuse, 45 photos HEIC `IMG_4216` → `IMG_4260` (prises le 04/12/2026 entre 19:48:14 et 19:53:44 d'après l'EXIF ; ordre des noms de fichiers = ordre de prise de vue). Les fichiers `__MACOSX/` de l'archive sont ignorés.
+- **Association** : l'ordre de prise de vue correspond exactement à l'ordre des 45 cartes `bella-silver` du site (alphabétique wiki, Angel → Yellow). **Chaque association a été vérifiée visuellement sur le nom imprimé de la carte** (aucune déduction).
+- **Traitement** : conversion HEIC → JPEG 640 px de haut, qualité 80, **métadonnées EXIF (dont localisation GPS) non recopiées** ; fichiers `apps/web/public/images/cards/bella-silver/NN-nom.jpg` (~2,5 Mo au total).
+- **Code** : `apps/web/src/data/card-images.generated.json` (setSlug → numberRaw → chemin + nom du fichier d'origine pour traçabilité) et `apps/web/src/data/card-images.ts` (`getCardImageUrl`). `CardTile.tsx` affiche la photo dans la vignette (toujours grisée si non possédée) et en grand dans la fiche ; sinon silhouette 🐴 et mention « Image non disponible » comme avant. `next.config.mjs` expose `NEXT_BASE_PATH` aux composants client pour que les chemins d'image fonctionnent sur GitHub Pages.
+- **Non modifié** : aucune donnée de carte (langue, édition, finition restent inconnues) ; les photos ne servent pas de preuve de variante.
+- **Vérifié** : 45 images chargées sans erreur sur `/series/bella-silver/` (serveur de dev), fiche Diamond contrôlée à l'écran.
+- **Archive d'origine** : `Archive1.zip` laissée à la racine, non versionnée (photos sources volumineuses).

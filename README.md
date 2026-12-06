@@ -57,7 +57,7 @@ La **marketplace avec paiement intégré** est une piste ultérieure, **non déc
 
 ## Première version du site — V0 visuelle
 
-Le dossier [`apps/web/`](apps/web/) contient une première version Next.js/TypeScript/Tailwind de l'explorateur (bandeau personnalisable, liste chronologique des 33 séries avec module « promos en tête », page de série, case à cocher + modale de variante). Démo locale seulement : pas de compte, pas de base de données réelle, pas d'image de carte (droits non clarifiés). Voir [`apps/web/README.md`](apps/web/README.md) pour le lancer.
+Le dossier [`apps/web/`](apps/web/) contient une première version Next.js/TypeScript/Tailwind de l'explorateur (bandeau personnalisable, liste chronologique des 33 séries avec module « promos en tête », page de série, case à cocher + modale de variante). Démo locale seulement : pas de compte, pas de base de données réelle, pas d'image de carte de source tierce (seules les photos de la porteuse pour la série Bella Silver, D023). Voir [`apps/web/README.md`](apps/web/README.md) pour le lancer.
 
 ## Premier prototype de données — ETL V0.2
 

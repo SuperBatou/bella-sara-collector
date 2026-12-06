@@ -16,13 +16,14 @@ variante) pour validation avant de brancher une vraie base de données.
 - Page de série : affiche les 5 références de cartes partielles connues
   (*Second Series*) avec leurs réserves, ou un message explicite plutôt
   qu'une liste inventée pour les 32 autres séries.
-- Carte : photo-placeholder agrandissable au clic, case « je l'ai », puis
+- Carte : photo de la carte si disponible (`src/data/card-images.ts`, série
+  Bella Silver pour l'instant), sinon placeholder ; agrandissable au clic, case « je l'ai », puis
   modale proposant d'ajouter une version brillante ou une autre langue.
 
 ## Ce qui n'est PAS fait
 
 Pas de compte, pas d'authentification, pas de base de données, pas d'image
-de carte réelle (droits non clarifiés), pas d'anglais (FR seulement pour
+de carte de source tierce (seulement les photos de la porteuse, D023), pas d'anglais (FR seulement pour
 cette v0), pas de tests automatisés pour ce front. Les cases « possédée » et
 les variantes ajoutées ne vivent que dans le `localStorage` du navigateur :
 elles disparaissent si on vide le cache et ne sont vues par personne d'autre.

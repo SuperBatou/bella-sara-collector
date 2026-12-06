@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Modal } from "@/components/Modal";
 import type { CardReference } from "@/data/cards";
+import { getCardImageUrl } from "@/data/card-images";
 import { isCardOwned, setCardOwned } from "@/lib/ownership";
 import { isCardWishlisted, setCardWishlisted } from "@/lib/wishlist";
 import { useLocale } from "@/i18n/LanguageContext";
@@ -25,8 +26,9 @@ function Field({ label, value }: { label: string; value: string | null }) {
  * Case "possédée" + fiche carte en modale (image placeholder + infos +
  * proposition de variante). Démo locale uniquement (localStorage du
  * navigateur) : pas encore de compte ni d'inventaire serveur
- * (cf. docs/01-PRODUIT-FONCTIONNEL.md §4, V1). Aucune image de carte n'est
- * affichée : droits non clarifiés (AGENTS.md règle 3) — silhouette neutre.
+ * (cf. docs/01-PRODUIT-FONCTIONNEL.md §4, V1). Image : uniquement les photos
+ * fournies par la porteuse (data/card-images.ts, D023) ; sinon silhouette
+ * neutre. Aucune image de source tierce (AGENTS.md règle 3).
  * Aucune mention légale ou de source ici : tout va sur /mentions-legales (D022).
  */
 export function CardTile({
@@ -41,6 +43,7 @@ export function CardTile({
   const [wishlisted, setWishlisted] = useState(false);
   const [open, setOpen] = useState(false);
   const [addedVariants, setAddedVariants] = useState<string[]>([]);
+  const imageUrl = getCardImageUrl(card.setSlug, card.numberRaw);
 
   useEffect(() => {
     setOwned(isCardOwned(card.setSlug, card.numberRaw));
@@ -72,8 +75,18 @@ export function CardTile({
             owned ? "" : "opacity-50 grayscale"
           }`}
         >
-          <span className="relative flex h-28 w-20 items-center justify-center rounded-lg border border-bellamauve-300 bg-bellapink-100 text-3xl">
-            🐴
+          <span className="relative flex h-28 w-20 items-center justify-center overflow-hidden rounded-lg border border-bellamauve-300 bg-bellapink-100 text-3xl">
+            {imageUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={imageUrl}
+                alt=""
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              "🐴"
+            )}
             {owned && (
               <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-bellamauve-500 text-xs text-white">
                 ✓
@@ -124,13 +137,24 @@ export function CardTile({
         <Modal title={card.name} onClose={() => setOpen(false)}>
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-center">
-              <div className="flex h-48 w-36 items-center justify-center rounded-lg border border-bellamauve-300 bg-bellapink-100 text-6xl">
-                🐴
-              </div>
+              {imageUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={imageUrl}
+                  alt={card.name}
+                  className="max-h-[60vh] w-auto max-w-full rounded-lg border border-bellamauve-300"
+                />
+              ) : (
+                <div className="flex h-48 w-36 items-center justify-center rounded-lg border border-bellamauve-300 bg-bellapink-100 text-6xl">
+                  🐴
+                </div>
+              )}
             </div>
-            <p className="text-center text-xs text-bellamauve-500">
-              {t("card.imageUnavailable")}
-            </p>
+            {!imageUrl && (
+              <p className="text-center text-xs text-bellamauve-500">
+                {t("card.imageUnavailable")}
+              </p>
+            )}
 
             <div>
               <Field label={t("card.number")} value={card.numberRaw} />
