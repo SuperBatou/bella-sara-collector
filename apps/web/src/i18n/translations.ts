@@ -49,6 +49,15 @@ const fr: Dict = {
   "series.cardsListed": "{count} carte(s) répertoriée(s)",
   "series.notCatalogued":
     "Catalogue non encore renseigné pour cette série. Aucune carte n'est inventée tant qu'elle n'est pas documentée avec sa source (cf. AGENTS.md, règle 11).",
+  "series.selectAllCollection": "Tout ajouter à la collection",
+  "series.selectAllWishlist": "Tout ajouter à la wishlist",
+
+  "langModal.prompt": "Dans quelle(s) langue(s) possédez-vous cette carte ?",
+  "langModal.promptBulk": "Dans quelle(s) langue(s) possédez-vous les cartes de cette série ?",
+  "langModal.mainLanguage": "Langue principale ({language})",
+  "langModal.allLanguages": "Toutes les langues",
+  "langModal.pickManually": "Ou choisir précisément :",
+  "langModal.confirm": "Valider",
 
   "card.openSheet": "Ouvrir la fiche de {name}",
   "card.markOwned": "Marquer comme possédée",
@@ -82,6 +91,9 @@ const fr: Dict = {
   "wishlist.empty":
     "Aucune carte en wishlist pour l'instant. Depuis une série, cochez ♥ sous une carte qui vous manque.",
   "wishlist.wantedCount": "{count} recherchée(s)",
+  "wishlist.autoAddLabel": "Ajouter automatiquement toutes les cartes non obtenues à la wishlist",
+  "wishlist.noteLabel": "Message à afficher en haut de votre liste",
+  "wishlist.notePlaceholder": "Par ex. : je recherche surtout les cartes en français…",
 
   "backtotop.aria": "Remonter en haut de la page",
 
@@ -138,6 +150,15 @@ const en: Dict = {
   "series.cardsListed": "{count} card(s) listed",
   "series.notCatalogued":
     "Catalog not yet filled in for this series. No card is invented until it is documented with its source (see AGENTS.md, rule 11).",
+  "series.selectAllCollection": "Add all to collection",
+  "series.selectAllWishlist": "Add all to wishlist",
+
+  "langModal.prompt": "Which language(s) do you own this card in?",
+  "langModal.promptBulk": "Which language(s) do you own this series' cards in?",
+  "langModal.mainLanguage": "Main language ({language})",
+  "langModal.allLanguages": "All languages",
+  "langModal.pickManually": "Or pick precisely:",
+  "langModal.confirm": "Confirm",
 
   "card.openSheet": "Open the sheet for {name}",
   "card.markOwned": "Mark as owned",
@@ -171,6 +192,9 @@ const en: Dict = {
   "wishlist.empty":
     "No cards in your wishlist yet. From a series, tick ♥ under a card you're missing.",
   "wishlist.wantedCount": "{count} wanted",
+  "wishlist.autoAddLabel": "Automatically add all cards you don't own yet to the wishlist",
+  "wishlist.noteLabel": "Message to show above your list",
+  "wishlist.notePlaceholder": "E.g.: I'm mainly looking for the French cards…",
 
   "backtotop.aria": "Back to top",
 
@@ -227,6 +251,15 @@ const it: Dict = {
   "series.cardsListed": "{count} carta/e elencata/e",
   "series.notCatalogued":
     "Catalogo non ancora compilato per questa serie. Nessuna carta viene inventata finché non è documentata con la sua fonte (cfr. AGENTS.md, regola 11).",
+  "series.selectAllCollection": "Aggiungi tutto alla collezione",
+  "series.selectAllWishlist": "Aggiungi tutto alla wishlist",
+
+  "langModal.prompt": "In quale lingua (o lingue) possiedi questa carta?",
+  "langModal.promptBulk": "In quale lingua (o lingue) possiedi le carte di questa serie?",
+  "langModal.mainLanguage": "Lingua principale ({language})",
+  "langModal.allLanguages": "Tutte le lingue",
+  "langModal.pickManually": "Oppure scegli con precisione:",
+  "langModal.confirm": "Conferma",
 
   "card.openSheet": "Apri la scheda di {name}",
   "card.markOwned": "Segna come posseduta",
@@ -260,6 +293,9 @@ const it: Dict = {
   "wishlist.empty":
     "Nessuna carta nella wishlist per ora. Da una serie, spunta ♥ sotto una carta che ti manca.",
   "wishlist.wantedCount": "{count} cercate",
+  "wishlist.autoAddLabel": "Aggiungi automaticamente alla wishlist tutte le carte non ancora possedute",
+  "wishlist.noteLabel": "Messaggio da mostrare in cima alla tua lista",
+  "wishlist.notePlaceholder": "Es.: cerco soprattutto le carte in francese…",
 
   "backtotop.aria": "Torna in cima",
 
@@ -316,6 +352,15 @@ const nl: Dict = {
   "series.cardsListed": "{count} kaart(en) vermeld",
   "series.notCatalogued":
     "Catalogus voor deze serie nog niet ingevuld. Er wordt geen kaart verzonnen zolang die niet met haar bron is gedocumenteerd (zie AGENTS.md, regel 11).",
+  "series.selectAllCollection": "Alles toevoegen aan collectie",
+  "series.selectAllWishlist": "Alles toevoegen aan verlanglijst",
+
+  "langModal.prompt": "In welke taal/talen heb je deze kaart?",
+  "langModal.promptBulk": "In welke taal/talen heb je de kaarten van deze serie?",
+  "langModal.mainLanguage": "Hoofdtaal ({language})",
+  "langModal.allLanguages": "Alle talen",
+  "langModal.pickManually": "Of kies precies:",
+  "langModal.confirm": "Bevestigen",
 
   "card.openSheet": "Fiche van {name} openen",
   "card.markOwned": "Markeren als bezit",
@@ -349,6 +394,9 @@ const nl: Dict = {
   "wishlist.empty":
     "Nog geen kaarten op je verlanglijst. Vink vanuit een serie ♥ aan onder een kaart die je mist.",
   "wishlist.wantedCount": "{count} gezocht",
+  "wishlist.autoAddLabel": "Automatisch alle nog niet bezeten kaarten aan de verlanglijst toevoegen",
+  "wishlist.noteLabel": "Bericht om boven je lijst te tonen",
+  "wishlist.notePlaceholder": "Bijv.: ik zoek vooral de Franse kaarten…",
 
   "backtotop.aria": "Terug naar boven",
 
@@ -405,6 +453,15 @@ const de: Dict = {
   "series.cardsListed": "{count} Karte(n) erfasst",
   "series.notCatalogued":
     "Katalog für diese Serie noch nicht ausgefüllt. Es wird keine Karte erfunden, solange sie nicht mit ihrer Quelle dokumentiert ist (siehe AGENTS.md, Regel 11).",
+  "series.selectAllCollection": "Alles zur Sammlung hinzufügen",
+  "series.selectAllWishlist": "Alles zur Wunschliste hinzufügen",
+
+  "langModal.prompt": "In welcher Sprache (oder welchen Sprachen) besitzt du diese Karte?",
+  "langModal.promptBulk": "In welcher Sprache (oder welchen Sprachen) besitzt du die Karten dieser Serie?",
+  "langModal.mainLanguage": "Hauptsprache ({language})",
+  "langModal.allLanguages": "Alle Sprachen",
+  "langModal.pickManually": "Oder genau auswählen:",
+  "langModal.confirm": "Bestätigen",
 
   "card.openSheet": "Karteikarte von {name} öffnen",
   "card.markOwned": "Als besessen markieren",
@@ -438,6 +495,9 @@ const de: Dict = {
   "wishlist.empty":
     "Noch keine Karten auf deiner Wunschliste. Hake in einer Serie ♥ unter einer Karte an, die dir fehlt.",
   "wishlist.wantedCount": "{count} gesucht",
+  "wishlist.autoAddLabel": "Automatisch alle noch nicht besessenen Karten zur Wunschliste hinzufügen",
+  "wishlist.noteLabel": "Nachricht, die oben in deiner Liste angezeigt wird",
+  "wishlist.notePlaceholder": "Z. B.: Ich suche vor allem die französischen Karten…",
 
   "backtotop.aria": "Nach oben",
 

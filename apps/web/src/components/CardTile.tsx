@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Modal } from "@/components/Modal";
+import { LanguageChoiceModal } from "@/components/LanguageChoiceModal";
 import type { CardReference } from "@/data/cards";
 import { getCardImageUrl } from "@/data/card-images";
 import {
@@ -12,6 +13,7 @@ import {
 } from "@/lib/ownership";
 import { isCardWishlisted, setCardWishlisted } from "@/lib/wishlist";
 import { getAvailableLanguages } from "@/data/series-languages";
+import { getQuickChoice, recordChoice, type LanguageChoice } from "@/lib/quick-language";
 import { useLocale } from "@/i18n/LanguageContext";
 
 const VARIANT_KEYS = ["card.variantShiny"] as const;
@@ -62,6 +64,7 @@ export function CardTile({
   const [open, setOpen] = useState(false);
   const [addedVariants, setAddedVariants] = useState<string[]>([]);
   const [ownedLanguages, setOwnedLanguages] = useState<string[]>([]);
+  const [langModalOpen, setLangModalOpen] = useState(false);
   const imageUrl = getCardImageUrl(card.setSlug, card.numberRaw);
   const availableLanguages = getAvailableLanguages(card.setSlug);
 
@@ -71,10 +74,45 @@ export function CardTile({
     setOwnedLanguages(getOwnedLanguages(card.setSlug, card.numberRaw));
   }, [card.setSlug, card.numberRaw]);
 
-  function toggleOwned(next: boolean) {
-    setOwned(next);
-    setCardOwned(card.setSlug, card.numberRaw, next);
-    if (!next) setOwnedLanguages([]);
+  function applyOwnedLanguages(languages: string[]) {
+    for (const language of languages) {
+      setCardLanguageOwned(card.setSlug, card.numberRaw, language, true);
+    }
+    setOwnedLanguages(getOwnedLanguages(card.setSlug, card.numberRaw));
+    setOwned(true);
+  }
+
+  /**
+   * Coche/décoche "possédée". Quand la série documente ses langues (D026),
+   * cocher ouvre une petite modale de choix de langue — sur la grille de
+   * cartes, pas seulement dans la fiche détaillée (demande du 07/12/2026) —
+   * sauf si un raccourci "même langue 3 fois d'affilée" est actif
+   * (lib/quick-language.ts), auquel cas la langue est appliquée directement.
+   */
+  function requestOwned(next: boolean) {
+    if (!next) {
+      setOwned(false);
+      setCardOwned(card.setSlug, card.numberRaw, false);
+      setOwnedLanguages([]);
+      return;
+    }
+    if (!availableLanguages) {
+      setOwned(true);
+      setCardOwned(card.setSlug, card.numberRaw, true);
+      return;
+    }
+    const quick = getQuickChoice(availableLanguages);
+    if (quick) {
+      applyOwnedLanguages(quick);
+      return;
+    }
+    setLangModalOpen(true);
+  }
+
+  function handleLangModalConfirm(languages: string[], choice: LanguageChoice) {
+    applyOwnedLanguages(languages);
+    recordChoice(choice);
+    setLangModalOpen(false);
   }
 
   function toggleOwnedLanguage(language: string, next: boolean) {
@@ -134,7 +172,7 @@ export function CardTile({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => toggleOwned(!owned)}
+            onClick={() => requestOwned(!owned)}
             aria-pressed={owned}
             aria-label={owned ? t("card.removeOwned") : t("card.markOwned")}
             title={owned ? t("card.removeOwned") : t("card.markOwned")}
@@ -197,7 +235,7 @@ export function CardTile({
                 type="checkbox"
                 className="h-4 w-4 accent-bellamauve-500"
                 checked={owned}
-                onChange={(e) => toggleOwned(e.target.checked)}
+                onChange={(e) => requestOwned(e.target.checked)}
               />
               {t("card.iOwnThis")}
             </label>
@@ -255,6 +293,15 @@ export function CardTile({
             )}
           </div>
         </Modal>
+      )}
+
+      {langModalOpen && availableLanguages && (
+        <LanguageChoiceModal
+          title={card.name}
+          availableLanguages={availableLanguages}
+          onClose={() => setLangModalOpen(false)}
+          onConfirm={handleLangModalConfirm}
+        />
       )}
     </>
   );

@@ -47,3 +47,23 @@ export const SERIES_LANGUAGES: Record<string, string[]> = {
 export function getAvailableLanguages(setSlug: string): string[] | null {
   return SERIES_LANGUAGES[setSlug] ?? null;
 }
+
+/**
+ * Correspondance langue de l'interface → nom de langue utilisé dans
+ * SERIES_LANGUAGES, pour proposer "langue principale" dans la modale de
+ * langue (demande du 07/12/2026). Approximation : l'anglais "International"
+ * ou "US" n'est pas déductible de la langue du navigateur, donc jamais
+ * proposé comme langue principale.
+ */
+const LOCALE_TO_LANGUAGE: Record<string, string> = {
+  fr: "French",
+  en: "English",
+  it: "Italian",
+  nl: "Dutch",
+  de: "German",
+};
+
+/** Nom de langue correspondant à la langue d'interface détectée, ou null si non reconnue. */
+export function mainLanguageForLocale(locale: string): string | null {
+  return LOCALE_TO_LANGUAGE[locale] ?? null;
+}

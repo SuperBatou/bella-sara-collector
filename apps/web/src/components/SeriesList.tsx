@@ -7,6 +7,7 @@ import { getCountableCardsForSet } from "@/data/cards";
 import { countOwnedForSet } from "@/lib/ownership";
 import { useLocale } from "@/i18n/LanguageContext";
 import { PROMOS_FIRST_STORAGE_KEY } from "@/lib/preferences";
+import { clearQuickChoice } from "@/lib/quick-language";
 
 export function SeriesList() {
   const { t, locale } = useLocale();
@@ -17,6 +18,9 @@ export function SeriesList() {
     const stored = window.localStorage.getItem(PROMOS_FIRST_STORAGE_KEY);
     if (stored === "1") setPromosFirst(true);
     setHydrated(true);
+    // Retour sur la page de toutes les séries : on réinitialise le raccourci
+    // "même langue 3 fois d'affilée" (demande du 07/12/2026).
+    clearQuickChoice();
   }, []);
 
   useEffect(() => {

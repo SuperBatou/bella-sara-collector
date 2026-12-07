@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ALL_CARDS, type CardReference } from "@/data/cards";
 import { SETS, setsInChronologicalOrder, formatDateLabel } from "@/data/sets";
-import { isCardWishlisted } from "@/lib/wishlist";
+import { isCardWishlisted, setCardWishlisted } from "@/lib/wishlist";
 import { isCardOwned } from "@/lib/ownership";
 import { CardTile } from "@/components/CardTile";
 import { useLocale } from "@/i18n/LanguageContext";
 
 type SortMode = "chronological" | "alphabetical";
+
+/** Message libre affiché en tête de la wishlist (demande du 07/12/2026, pour le partage). */
+const NOTE_STORAGE_KEY = "bella-sara-dex:wishlist-note";
 
 /**
  * "Ma wishlist" — séries triables chronologiquement ou alphabétiquement
@@ -22,8 +25,9 @@ export default function WishlistPage() {
   const [hydrated, setHydrated] = useState(false);
   const [sortMode, setSortMode] = useState<SortMode>("chronological");
   const [wishlistBySet, setWishlistBySet] = useState<Record<string, CardReference[]>>({});
+  const [note, setNote] = useState("");
 
-  useEffect(() => {
+  const refreshWishlist = useCallback(() => {
     const grouped: Record<string, CardReference[]> = {};
     for (const card of ALL_CARDS) {
       if (
@@ -34,8 +38,33 @@ export default function WishlistPage() {
       }
     }
     setWishlistBySet(grouped);
-    setHydrated(true);
   }, []);
+
+  useEffect(() => {
+    refreshWishlist();
+    setNote(window.localStorage.getItem(NOTE_STORAGE_KEY) ?? "");
+    setHydrated(true);
+  }, [refreshWishlist]);
+
+  function handleNoteChange(value: string) {
+    setNote(value);
+    window.localStorage.setItem(NOTE_STORAGE_KEY, value);
+  }
+
+  const [autoAddChecked, setAutoAddChecked] = useState(false);
+
+  /** Case "tout ajouter" : met toutes les cartes non obtenues en wishlist (demande du 07/12/2026). Action ponctuelle, pas une préférence : la case se décoche d'elle-même. */
+  function handleAutoAddChange(checked: boolean) {
+    if (!checked) return;
+    for (const card of ALL_CARDS) {
+      if (!isCardOwned(card.setSlug, card.numberRaw)) {
+        setCardWishlisted(card.setSlug, card.numberRaw, true);
+      }
+    }
+    refreshWishlist();
+    setAutoAddChecked(true);
+    setTimeout(() => setAutoAddChecked(false), 1200);
+  }
 
   const orderedSets = useMemo(() => {
     const withWishlist = SETS.filter((s) => (wishlistBySet[s.slug]?.length ?? 0) > 0);
@@ -70,6 +99,25 @@ export default function WishlistPage() {
       </div>
 
       <section className="mx-auto max-w-3xl px-4 py-8">
+        <textarea
+          value={note}
+          onChange={(e) => handleNoteChange(e.target.value)}
+          placeholder={t("wishlist.notePlaceholder")}
+          aria-label={t("wishlist.noteLabel")}
+          rows={2}
+          className="mb-4 w-full rounded-xl border border-bellamauve-300 bg-white/70 px-3 py-2 text-sm text-bellamauve-700 placeholder:text-bellamauve-400"
+        />
+
+        <label className="mb-4 flex cursor-pointer items-center gap-2 text-sm text-bellamauve-600">
+          <input
+            type="checkbox"
+            checked={autoAddChecked}
+            onChange={(e) => handleAutoAddChange(e.target.checked)}
+            className="h-4 w-4 accent-bellamauve-500"
+          />
+          {t("wishlist.autoAddLabel")}
+        </label>
+
         <div className="mb-6 flex items-center gap-2 text-sm text-bellamauve-600">
           <span>{t("collection.sortBy")}</span>
           <button
