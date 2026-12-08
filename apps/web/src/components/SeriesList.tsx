@@ -68,14 +68,15 @@ export function SeriesList() {
           const p = progress[set.slug];
           const pct = p && p.total > 0 ? Math.round((p.owned / p.total) * 100) : 0;
           const previous = sets[index - 1];
-          const startsNewGroup =
-            !!previous && (previous.setType === "promo") !== (set.setType === "promo");
+          const isPromoGroupSet = (s: typeof set) =>
+            s.setType === "promo" || s.setType === "certificate";
+          const startsNewGroup = !!previous && isPromoGroupSet(previous) !== isPromoGroupSet(set);
           const leavesBellaSeries =
             !!previous && previous.setType === "bella_series" && set.setType !== "bella_series";
           return (
             <li
               key={set.slug}
-              className={startsNewGroup || leavesBellaSeries ? "mt-4" : undefined}
+              className={startsNewGroup || leavesBellaSeries ? "mt-9" : undefined}
             >
               <Link
                 href={`/series/${set.slug}`}
@@ -84,9 +85,6 @@ export function SeriesList() {
                 <span className="flex items-center justify-between">
                   <span className="flex flex-col">
                     <span className="font-medium text-bellamauve-700">{set.name}</span>
-                    {set.regionNote && (
-                      <span className="text-xs text-bellamauve-500">{set.regionNote}</span>
-                    )}
                   </span>
                   <span className="flex items-center gap-3 text-sm text-bellamauve-600">
                     <span>{formatDateLabel(set, locale)}</span>

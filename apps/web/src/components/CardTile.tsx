@@ -12,6 +12,7 @@ import {
   setCardOwned,
 } from "@/lib/ownership";
 import { isCardWishlisted, setCardWishlisted } from "@/lib/wishlist";
+import { isCardFavorite, setCardFavorite } from "@/lib/favorites";
 import { getAvailableLanguages } from "@/data/series-languages";
 import { getQuickChoice, recordChoice, type LanguageChoice } from "@/lib/quick-language";
 import { useLocale } from "@/i18n/LanguageContext";
@@ -54,13 +55,19 @@ function Field({ label, value }: { label: string; value: string | null }) {
 export function CardTile({
   card,
   seriesDateLabel,
+  showFavorite = false,
+  onFavoriteChange,
 }: {
   card: CardReference;
   seriesDateLabel: string;
+  /** Étoile "favorite/prioritaire", affichée uniquement dans la wishlist (demande du 07/12/2026). */
+  showFavorite?: boolean;
+  onFavoriteChange?: () => void;
 }) {
   const { t } = useLocale();
   const [owned, setOwned] = useState(false);
   const [wishlisted, setWishlisted] = useState(false);
+  const [favorite, setFavorite] = useState(false);
   const [open, setOpen] = useState(false);
   const [addedVariants, setAddedVariants] = useState<string[]>([]);
   const [ownedLanguages, setOwnedLanguages] = useState<string[]>([]);
@@ -71,8 +78,15 @@ export function CardTile({
   useEffect(() => {
     setOwned(isCardOwned(card.setSlug, card.numberRaw));
     setWishlisted(isCardWishlisted(card.setSlug, card.numberRaw));
+    setFavorite(isCardFavorite(card.setSlug, card.numberRaw));
     setOwnedLanguages(getOwnedLanguages(card.setSlug, card.numberRaw));
   }, [card.setSlug, card.numberRaw]);
+
+  function toggleFavorite(next: boolean) {
+    setFavorite(next);
+    setCardFavorite(card.setSlug, card.numberRaw, next);
+    onFavoriteChange?.();
+  }
 
   function applyOwnedLanguages(languages: string[]) {
     for (const language of languages) {
@@ -198,6 +212,22 @@ export function CardTile({
           >
             ♥
           </button>
+          {showFavorite && (
+            <button
+              type="button"
+              onClick={() => toggleFavorite(!favorite)}
+              aria-pressed={favorite}
+              aria-label={favorite ? t("card.removeFavorite") : t("card.addFavorite")}
+              title={favorite ? t("card.removeFavorite") : t("card.addFavorite")}
+              className={`flex h-7 w-7 items-center justify-center rounded-md border text-sm transition ${
+                favorite
+                  ? "border-yellow-500 bg-yellow-400 text-white"
+                  : "border-bellamauve-300 bg-white/80 text-bellamauve-300 hover:border-yellow-400 hover:text-yellow-500"
+              }`}
+            >
+              ★
+            </button>
+          )}
         </div>
       </div>
 

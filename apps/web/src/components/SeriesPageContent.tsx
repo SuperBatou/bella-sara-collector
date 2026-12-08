@@ -12,6 +12,9 @@ import { setCardOwned, setCardLanguageOwned } from "@/lib/ownership";
 import { setCardWishlisted } from "@/lib/wishlist";
 import { getAvailableLanguages } from "@/data/series-languages";
 import { recordChoice, type LanguageChoice } from "@/lib/quick-language";
+import { getSeriesTabs } from "@/data/series-tabs";
+
+const OTHER_TAB_ID = "__other__";
 
 export function SeriesPageContent({
   set,
@@ -28,6 +31,8 @@ export function SeriesPageContent({
   const [bulkLangModalOpen, setBulkLangModalOpen] = useState(false);
   const [bulkVersion, setBulkVersion] = useState(0);
   const availableLanguages = getAvailableLanguages(set.slug);
+  const tabs = getSeriesTabs(set.slug);
+  const [activeTabId, setActiveTabId] = useState<string>(tabs?.[0]?.id ?? "");
 
   useEffect(() => {
     const stored = window.localStorage.getItem(PROMOS_FIRST_STORAGE_KEY);
@@ -49,6 +54,31 @@ export function SeriesPageContent({
   const orderedGroups = promosFirst
     ? [promoCards, mainCards]
     : [mainCards, promoCards];
+
+  /**
+   * Onglets de série (D028, demande du 08/12/2026, Native Lights pour
+   * l'instant) : remplacent, pour les séries concernées, le groupement
+   * promo/non-promo ci-dessus. Les cartes déjà cataloguées qui ne
+   * correspondent à aucun onglet documenté restent visibles dans un onglet
+   * "Autres" plutôt que masquées (data/series-tabs.ts).
+   */
+  const { tabBuckets, unclassifiedCards } = useMemo(() => {
+    if (!tabs) return { tabBuckets: {} as Record<string, CardReference[]>, unclassifiedCards: [] as CardReference[] };
+    const buckets: Record<string, CardReference[]> = {};
+    const matched = new Set<string>();
+    for (const tab of tabs) {
+      buckets[tab.id] = cards.filter((c) => tab.match(c.numberRaw));
+      for (const c of buckets[tab.id]) matched.add(c.numberRaw);
+    }
+    return { tabBuckets: buckets, unclassifiedCards: cards.filter((c) => !matched.has(c.numberRaw)) };
+  }, [tabs, cards]);
+
+  const activeTabDef = tabs?.find((tab) => tab.id === activeTabId);
+  const activeTabCards = tabs
+    ? activeTabId === OTHER_TAB_ID
+      ? unclassifiedCards
+      : tabBuckets[activeTabId] ?? []
+    : [];
 
   /**
    * Boutons "tout sélectionner" en tête de série (demande du 07/12/2026) :
@@ -128,7 +158,7 @@ export function SeriesPageContent({
               <p className="text-sm text-bellamauve-600">
                 {t("series.cardsListed", { count: cards.length })}
               </p>
-              {promoCards.length > 0 && (
+              {!tabs && promoCards.length > 0 && (
                 <label className="flex cursor-pointer items-center gap-2 text-sm text-bellamauve-600">
                   <input
                     type="checkbox"
@@ -140,21 +170,71 @@ export function SeriesPageContent({
                 </label>
               )}
             </div>
-            {orderedGroups.map((group, i) =>
-              group.length > 0 ? (
-                <div
-                  key={i}
-                  className={`grid grid-cols-2 gap-4 sm:grid-cols-3 ${i > 0 ? "mt-8" : ""}`}
-                >
-                  {group.map((card) => (
-                    <CardTile
-                      key={`${card.numberRaw}-${card.name}-${bulkVersion}`}
-                      card={card}
-                      seriesDateLabel={dateLabel}
-                    />
+
+            {tabs ? (
+              <>
+                <div className="mb-4 flex flex-wrap gap-2">
+                  {tabs.map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTabId(tab.id)}
+                      className={`rounded-full border px-3 py-1.5 text-xs transition ${
+                        activeTabId === tab.id
+                          ? "border-bellamauve-600 bg-bellamauve-600 text-white"
+                          : "border-bellamauve-300 text-bellamauve-600 hover:bg-bellamauve-300/30"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
                   ))}
+                  {unclassifiedCards.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveTabId(OTHER_TAB_ID)}
+                      className={`rounded-full border px-3 py-1.5 text-xs transition ${
+                        activeTabId === OTHER_TAB_ID
+                          ? "border-bellamauve-600 bg-bellamauve-600 text-white"
+                          : "border-bellamauve-300 text-bellamauve-600 hover:bg-bellamauve-300/30"
+                      }`}
+                    >
+                      {t("series.tabOther")}
+                    </button>
+                  )}
                 </div>
-              ) : null
+                {activeTabDef?.knownButUncatalogued || activeTabCards.length === 0 ? (
+                  <p className="rounded-xl border border-bellamauve-300 bg-white/70 p-6 text-sm text-bellamauve-600">
+                    {t("series.tabUncatalogued")}
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                    {activeTabCards.map((card) => (
+                      <CardTile
+                        key={`${card.numberRaw}-${card.name}-${bulkVersion}`}
+                        card={card}
+                        seriesDateLabel={dateLabel}
+                      />
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              orderedGroups.map((group, i) =>
+                group.length > 0 ? (
+                  <div
+                    key={i}
+                    className={`grid grid-cols-2 gap-4 sm:grid-cols-3 ${i > 0 ? "mt-8" : ""}`}
+                  >
+                    {group.map((card) => (
+                      <CardTile
+                        key={`${card.numberRaw}-${card.name}-${bulkVersion}`}
+                        card={card}
+                        seriesDateLabel={dateLabel}
+                      />
+                    ))}
+                  </div>
+                ) : null
+              )
             )}
           </>
         ) : (

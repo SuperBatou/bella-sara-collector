@@ -93,25 +93,37 @@ export function setsInChronologicalOrder(): CardSet[] {
 }
 
 /**
- * Cartes promo remontées en tête de liste si l'utilisateur active le module
- * (cf. docs/05-UX-UI-ET-PARCOURS.md §3, D011). Le reste garde l'ordre chronologique.
+ * Les séries "certificate" (Baby Bella Certificates, Dreamriders
+ * Certificates) suivent le même regroupement que les promos, à la demande
+ * du 07/12/2026 (D029) : ni catalogue principal, ni promo au sens strict,
+ * mais pas non plus mêlées à l'ordre chronologique des séries principales.
+ */
+function isPromoGroup(set: CardSet): boolean {
+  return set.setType === "promo" || set.setType === "certificate";
+}
+
+/**
+ * Cartes promo (et séries "certificate", D029) remontées en tête de liste si
+ * l'utilisateur active le module (cf. docs/05-UX-UI-ET-PARCOURS.md §3, D011).
+ * Le reste garde l'ordre chronologique.
  */
 export function setsWithPromosFirst(): CardSet[] {
   const ordered = setsInChronologicalOrder();
-  const promos = ordered.filter((s) => s.setType === "promo");
-  const others = ordered.filter((s) => s.setType !== "promo");
+  const promos = ordered.filter(isPromoGroup);
+  const others = ordered.filter((s) => !isPromoGroup(s));
   return [...promos, ...others];
 }
 
 /**
- * Par défaut (D026) : séries promo regroupées tout en bas, à part, plutôt que
- * mélangées par ordre chronologique au reste — seul l'ordre entre elles reste
- * chronologique. Inverse de `setsWithPromosFirst` (module "remonter en tête").
+ * Par défaut (D026, étendu D029) : séries promo et "certificate" regroupées
+ * tout en bas, à part, plutôt que mélangées par ordre chronologique au reste
+ * — seul l'ordre entre elles reste chronologique. Inverse de
+ * `setsWithPromosFirst` (module "remonter en tête").
  */
 export function setsWithPromosLast(): CardSet[] {
   const ordered = setsInChronologicalOrder();
-  const promos = ordered.filter((s) => s.setType === "promo");
-  const others = ordered.filter((s) => s.setType !== "promo");
+  const promos = ordered.filter(isPromoGroup);
+  const others = ordered.filter((s) => !isPromoGroup(s));
   return [...others, ...promos];
 }
 

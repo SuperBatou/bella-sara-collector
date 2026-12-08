@@ -13,11 +13,11 @@
  * (IMG_4491 → IMG_4536). L'ordre de prise de vue ne suit pas exactement
  * l'ordre alphabétique du wiki (deux inversions : Rubin/Resident et
  * Sun/Stribes) ; chaque association a donc été vérifiée individuellement
- * sur le nom imprimé de la carte plutôt que déduite de l'ordre. Seules 46
- * des 57 références de la série sont couvertes (les 10 cartes
- * « équipement » et la carte de félicitations n'ont pas été photographiées).
- * Même traitement JPEG 640 px sans EXIF/GPS. Voir
- * docs/11-DECISIONS-ET-RISQUES.md (D025).
+ * sur le nom imprimé de la carte plutôt que déduite de l'ordre. Même
+ * traitement JPEG 640 px sans EXIF/GPS. Voir docs/11-DECISIONS-ET-RISQUES.md
+ * (D025). Complété le 08/12/2026 (archive 3 : IMG_4745 → IMG_4756, 11
+ * photos) avec les 10 cartes « équipement » et la carte de félicitations,
+ * dont le code d'activation unique imprimé a été masqué : 57/57.
  *
  * Clé : setSlug → numberRaw (identifiant stable de la carte dans cards.ts).
  */

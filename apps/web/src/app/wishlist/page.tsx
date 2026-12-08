@@ -6,6 +6,7 @@ import { ALL_CARDS, type CardReference } from "@/data/cards";
 import { SETS, setsInChronologicalOrder, formatDateLabel } from "@/data/sets";
 import { isCardWishlisted, setCardWishlisted } from "@/lib/wishlist";
 import { isCardOwned } from "@/lib/ownership";
+import { isCardFavorite } from "@/lib/favorites";
 import { CardTile } from "@/components/CardTile";
 import { useLocale } from "@/i18n/LanguageContext";
 
@@ -13,6 +14,8 @@ type SortMode = "chronological" | "alphabetical";
 
 /** Message libre affiché en tête de la wishlist (demande du 07/12/2026, pour le partage). */
 const NOTE_STORAGE_KEY = "bella-sara-dex:wishlist-note";
+/** Préférence "favoris en haut" (demande du 07/12/2026), persistée comme le tri. */
+const FAVORITES_FIRST_STORAGE_KEY = "bella-sara-dex:wishlist-favorites-first";
 
 /**
  * "Ma wishlist" — séries triables chronologiquement ou alphabétiquement
@@ -26,6 +29,12 @@ export default function WishlistPage() {
   const [sortMode, setSortMode] = useState<SortMode>("chronological");
   const [wishlistBySet, setWishlistBySet] = useState<Record<string, CardReference[]>>({});
   const [note, setNote] = useState("");
+  const [noteDraft, setNoteDraft] = useState("");
+  const [editingNote, setEditingNote] = useState(true);
+  const [favoritesFirst, setFavoritesFirst] = useState(false);
+  // Incrémenté quand une étoile favorite change (CardTile), pour forcer un
+  // nouveau rendu qui ré-ordonne les cartes (orderCards relit le localStorage).
+  const [, setFavoriteVersion] = useState(0);
 
   const refreshWishlist = useCallback(() => {
     const grouped: Record<string, CardReference[]> = {};
@@ -42,28 +51,61 @@ export default function WishlistPage() {
 
   useEffect(() => {
     refreshWishlist();
-    setNote(window.localStorage.getItem(NOTE_STORAGE_KEY) ?? "");
+    const storedNote = window.localStorage.getItem(NOTE_STORAGE_KEY) ?? "";
+    setNote(storedNote);
+    setNoteDraft(storedNote);
+    setEditingNote(storedNote.length === 0);
+    setFavoritesFirst(window.localStorage.getItem(FAVORITES_FIRST_STORAGE_KEY) === "1");
     setHydrated(true);
   }, [refreshWishlist]);
 
-  function handleNoteChange(value: string) {
-    setNote(value);
-    window.localStorage.setItem(NOTE_STORAGE_KEY, value);
+  useEffect(() => {
+    if (!hydrated) return;
+    window.localStorage.setItem(FAVORITES_FIRST_STORAGE_KEY, favoritesFirst ? "1" : "0");
+  }, [favoritesFirst, hydrated]);
+
+  /** Bouton "Valider" : enregistre le message et repasse en affichage (avec bouton "Modifier"). */
+  function handleValidateNote() {
+    setNote(noteDraft);
+    window.localStorage.setItem(NOTE_STORAGE_KEY, noteDraft);
+    setEditingNote(false);
+  }
+
+  function handleEditNote() {
+    setNoteDraft(note);
+    setEditingNote(true);
   }
 
   const [autoAddChecked, setAutoAddChecked] = useState(false);
+  const [undoKeys, setUndoKeys] = useState<{ setSlug: string; numberRaw: string }[] | null>(null);
 
-  /** Case "tout ajouter" : met toutes les cartes non obtenues en wishlist (demande du 07/12/2026). Action ponctuelle, pas une préférence : la case se décoche d'elle-même. */
+  /** Case "tout ajouter" : met toutes les cartes non obtenues en wishlist (demande du 07/12/2026). Action ponctuelle, pas une préférence : la case se décoche d'elle-même. Ne retient pour l'annulation que les cartes réellement ajoutées par cette action (pas celles déjà en wishlist avant). */
   function handleAutoAddChange(checked: boolean) {
     if (!checked) return;
+    const added: { setSlug: string; numberRaw: string }[] = [];
     for (const card of ALL_CARDS) {
-      if (!isCardOwned(card.setSlug, card.numberRaw)) {
+      if (
+        !isCardOwned(card.setSlug, card.numberRaw) &&
+        !isCardWishlisted(card.setSlug, card.numberRaw)
+      ) {
         setCardWishlisted(card.setSlug, card.numberRaw, true);
+        added.push({ setSlug: card.setSlug, numberRaw: card.numberRaw });
       }
     }
     refreshWishlist();
     setAutoAddChecked(true);
     setTimeout(() => setAutoAddChecked(false), 1200);
+    setUndoKeys(added);
+  }
+
+  /** Annule l'ajout automatique précédent : ne retire que les cartes qu'il a lui-même ajoutées. */
+  function handleUndoAutoAdd() {
+    if (!undoKeys) return;
+    for (const { setSlug, numberRaw } of undoKeys) {
+      setCardWishlisted(setSlug, numberRaw, false);
+    }
+    setUndoKeys(null);
+    refreshWishlist();
   }
 
   const orderedSets = useMemo(() => {
@@ -76,6 +118,14 @@ export default function WishlistPage() {
       (a, b) => chronoSlugs.indexOf(a.slug) - chronoSlugs.indexOf(b.slug)
     );
   }, [wishlistBySet, sortMode, locale]);
+
+  /** Remonte les cartes favorites en haut de chaque série, si la case est cochée (demande du 07/12/2026). */
+  function orderCards(cards: CardReference[]): CardReference[] {
+    if (!favoritesFirst) return cards;
+    const favorites = cards.filter((c) => isCardFavorite(c.setSlug, c.numberRaw));
+    const rest = cards.filter((c) => !isCardFavorite(c.setSlug, c.numberRaw));
+    return [...favorites, ...rest];
+  }
 
   const total = useMemo(
     () => Object.values(wishlistBySet).reduce((sum, cards) => sum + cards.length, 0),
@@ -99,16 +149,48 @@ export default function WishlistPage() {
       </div>
 
       <section className="mx-auto max-w-3xl px-4 py-8">
-        <textarea
-          value={note}
-          onChange={(e) => handleNoteChange(e.target.value)}
-          placeholder={t("wishlist.notePlaceholder")}
-          aria-label={t("wishlist.noteLabel")}
-          rows={2}
-          className="mb-4 w-full rounded-xl border border-bellamauve-300 bg-white/70 px-3 py-2 text-sm text-bellamauve-700 placeholder:text-bellamauve-400"
-        />
-
         <label className="mb-4 flex cursor-pointer items-center gap-2 text-sm text-bellamauve-600">
+          <input
+            type="checkbox"
+            checked={favoritesFirst}
+            onChange={(e) => setFavoritesFirst(e.target.checked)}
+            className="h-4 w-4 accent-bellamauve-500"
+          />
+          {t("wishlist.favoritesFirst")}
+        </label>
+
+        {editingNote ? (
+          <div className="mb-4">
+            <textarea
+              value={noteDraft}
+              onChange={(e) => setNoteDraft(e.target.value)}
+              placeholder={t("wishlist.notePlaceholder")}
+              aria-label={t("wishlist.noteLabel")}
+              rows={2}
+              className="w-full rounded-xl border border-bellamauve-300 bg-white/70 px-3 py-2 text-sm text-bellamauve-700 placeholder:text-bellamauve-400"
+            />
+            <button
+              type="button"
+              onClick={handleValidateNote}
+              className="mt-2 rounded-full border border-bellamauve-600 bg-bellamauve-600 px-3 py-1.5 text-xs text-white hover:bg-bellamauve-700"
+            >
+              {t("wishlist.noteValidate")}
+            </button>
+          </div>
+        ) : (
+          <div className="mb-4 flex items-start justify-between gap-3 rounded-xl border border-bellamauve-300 bg-white/70 px-3 py-2 text-sm text-bellamauve-700">
+            <p className="whitespace-pre-wrap">{note}</p>
+            <button
+              type="button"
+              onClick={handleEditNote}
+              className="shrink-0 rounded-full border border-bellamauve-400 bg-white/80 px-3 py-1 text-xs text-bellamauve-700 hover:bg-bellamauve-300/40"
+            >
+              {t("wishlist.noteEdit")}
+            </button>
+          </div>
+        )}
+
+        <label className="mb-1 flex cursor-pointer items-center gap-2 text-sm text-bellamauve-600">
           <input
             type="checkbox"
             checked={autoAddChecked}
@@ -117,8 +199,17 @@ export default function WishlistPage() {
           />
           {t("wishlist.autoAddLabel")}
         </label>
+        {undoKeys && undoKeys.length > 0 && (
+          <button
+            type="button"
+            onClick={handleUndoAutoAdd}
+            className="mb-4 flex items-center gap-1 text-xs text-bellamauve-500 underline hover:text-bellamauve-700"
+          >
+            ↶ {t("wishlist.undoAutoAdd")}
+          </button>
+        )}
 
-        <div className="mb-6 flex items-center gap-2 text-sm text-bellamauve-600">
+        <div className="mb-6 mt-4 flex items-center gap-2 text-sm text-bellamauve-600">
           <span>{t("collection.sortBy")}</span>
           <button
             type="button"
@@ -152,7 +243,7 @@ export default function WishlistPage() {
 
         <div className="flex flex-col gap-8">
           {orderedSets.map((set) => {
-            const cards = wishlistBySet[set.slug] ?? [];
+            const cards = orderCards(wishlistBySet[set.slug] ?? []);
             return (
               <div key={set.slug}>
                 <div className="mb-3 flex items-baseline justify-between">
@@ -173,6 +264,8 @@ export default function WishlistPage() {
                       key={`${card.numberRaw}-${card.name}`}
                       card={card}
                       seriesDateLabel={formatDateLabel(set, locale)}
+                      showFavorite
+                      onFavoriteChange={() => setFavoriteVersion((v) => v + 1)}
                     />
                   ))}
                 </div>

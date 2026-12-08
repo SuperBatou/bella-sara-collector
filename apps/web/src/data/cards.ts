@@ -52,17 +52,33 @@ export function getCardsForSet(setSlug: string): CardReference[] {
 }
 
 /**
- * Cartes comptées dans la jauge de progression (D026) : à l'intérieur d'une
- * série principale, les cartes promo (`cardType === "promo"`, champ fiable
- * et déjà documenté) sont exclues du décompte (ex. le Tao promo de Bella Wise
+ * Détecte les cartes brillantes/foil par leur numéro source ("S12/17",
+ * "F3/9"…) : le wiki les transcrit comme des entrées séparées d'une carte de
+ * base numérotée normalement dans la même série. Vérifié le 08/12/2026 sur
+ * les 773 cartes concernées : leur nom correspond toujours à une carte de
+ * base existante (aucune exception), et le champ `finish`, quand renseigné,
+ * décrit explicitement un foil/brillant. Les préfixes "P"/"PS" (promo) et
+ * "L" (carte lenticulaire) et "st" (story) sont volontairement exclus : ce
+ * ne sont pas des brillantes. Contrairement aux notes en texte libre (trop
+ * peu fiables, cf. D026), ce motif de numérotation est un signal structurel
+ * de la source elle-même, pas une déduction — AGENTS.md règle 6.
+ */
+export function isShinyCard(card: Pick<CardReference, "numberRaw">): boolean {
+  return /^[SF]\d+\/\d+$/.test(card.numberRaw);
+}
+
+/**
+ * Cartes comptées dans la jauge de progression : à l'intérieur d'une série
+ * principale, les cartes promo (`cardType === "promo"`, champ fiable et déjà
+ * documenté, D026) sont exclues du décompte (ex. le Tao promo de Bella Wise
  * Warriors). Les séries qui SONT elles-mêmes des séries promo (`setType ===
  * "promo"`, ex. Plushie Promos) gardent toutes leurs cartes : rien à exclure.
- * Les cartes brillantes/foil ne sont pas exclues : la source ne les distingue
- * pas par un champ structuré (seulement des notes en texte libre, peu
- * fiables à interpréter automatiquement) — cf. docs/11-DECISIONS-ET-RISQUES.md (D026).
+ * Depuis le 08/12/2026 (D029), les cartes brillantes/foil (`isShinyCard`)
+ * sont aussi exclues partout : une série annoncée à 55 cartes ne doit plus
+ * afficher un total doublé (ex. 110/120) à cause de ses doublons brillants.
  */
 export function getCountableCardsForSet(set: Pick<CardSet, "slug" | "setType">): CardReference[] {
-  const cards = getCardsForSet(set.slug);
+  const cards = getCardsForSet(set.slug).filter((c) => !isShinyCard(c));
   if (set.setType === "promo") return cards;
   return cards.filter((c) => c.cardType !== "promo");
 }
