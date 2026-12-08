@@ -149,16 +149,6 @@ export default function WishlistPage() {
       </div>
 
       <section className="mx-auto max-w-3xl px-4 py-8">
-        <label className="mb-4 flex cursor-pointer items-center gap-2 text-sm text-bellamauve-600">
-          <input
-            type="checkbox"
-            checked={favoritesFirst}
-            onChange={(e) => setFavoritesFirst(e.target.checked)}
-            className="h-4 w-4 accent-bellamauve-500"
-          />
-          {t("wishlist.favoritesFirst")}
-        </label>
-
         {editingNote ? (
           <div className="mb-4">
             <textarea
@@ -189,6 +179,16 @@ export default function WishlistPage() {
             </button>
           </div>
         )}
+
+        <label className="mb-4 flex cursor-pointer items-center gap-2 text-sm text-bellamauve-600">
+          <input
+            type="checkbox"
+            checked={favoritesFirst}
+            onChange={(e) => setFavoritesFirst(e.target.checked)}
+            className="h-4 w-4 accent-bellamauve-500"
+          />
+          {t("wishlist.favoritesFirst")}
+        </label>
 
         <label className="mb-1 flex cursor-pointer items-center gap-2 text-sm text-bellamauve-600">
           <input

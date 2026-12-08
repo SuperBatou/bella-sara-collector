@@ -14,8 +14,6 @@ import { getAvailableLanguages } from "@/data/series-languages";
 import { recordChoice, type LanguageChoice } from "@/lib/quick-language";
 import { getSeriesTabs } from "@/data/series-tabs";
 
-const OTHER_TAB_ID = "__other__";
-
 export function SeriesPageContent({
   set,
   cards,
@@ -56,29 +54,21 @@ export function SeriesPageContent({
     : [mainCards, promoCards];
 
   /**
-   * Onglets de série (D028, demande du 08/12/2026, Native Lights pour
-   * l'instant) : remplacent, pour les séries concernées, le groupement
-   * promo/non-promo ci-dessus. Les cartes déjà cataloguées qui ne
-   * correspondent à aucun onglet documenté restent visibles dans un onglet
-   * "Autres" plutôt que masquées (data/series-tabs.ts).
+   * Onglets de série (D028/D030, Native Lights pour l'instant) : remplacent,
+   * pour les séries concernées, le groupement promo/non-promo ci-dessus
+   * (data/series-tabs.ts).
    */
-  const { tabBuckets, unclassifiedCards } = useMemo(() => {
-    if (!tabs) return { tabBuckets: {} as Record<string, CardReference[]>, unclassifiedCards: [] as CardReference[] };
+  const tabBuckets = useMemo(() => {
+    if (!tabs) return {} as Record<string, CardReference[]>;
     const buckets: Record<string, CardReference[]> = {};
-    const matched = new Set<string>();
     for (const tab of tabs) {
-      buckets[tab.id] = cards.filter((c) => tab.match(c.numberRaw));
-      for (const c of buckets[tab.id]) matched.add(c.numberRaw);
+      buckets[tab.id] = cards.filter((c) => tab.match(c));
     }
-    return { tabBuckets: buckets, unclassifiedCards: cards.filter((c) => !matched.has(c.numberRaw)) };
+    return buckets;
   }, [tabs, cards]);
 
   const activeTabDef = tabs?.find((tab) => tab.id === activeTabId);
-  const activeTabCards = tabs
-    ? activeTabId === OTHER_TAB_ID
-      ? unclassifiedCards
-      : tabBuckets[activeTabId] ?? []
-    : [];
+  const activeTabCards = tabs ? tabBuckets[activeTabId] ?? [] : [];
 
   /**
    * Boutons "tout sélectionner" en tête de série (demande du 07/12/2026) :
@@ -188,25 +178,11 @@ export function SeriesPageContent({
                       {tab.label}
                     </button>
                   ))}
-                  {unclassifiedCards.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveTabId(OTHER_TAB_ID)}
-                      className={`rounded-full border px-3 py-1.5 text-xs transition ${
-                        activeTabId === OTHER_TAB_ID
-                          ? "border-bellamauve-600 bg-bellamauve-600 text-white"
-                          : "border-bellamauve-300 text-bellamauve-600 hover:bg-bellamauve-300/30"
-                      }`}
-                    >
-                      {t("series.tabOther")}
-                    </button>
-                  )}
                 </div>
-                {activeTabDef?.knownButUncatalogued || activeTabCards.length === 0 ? (
-                  <p className="rounded-xl border border-bellamauve-300 bg-white/70 p-6 text-sm text-bellamauve-600">
-                    {t("series.tabUncatalogued")}
-                  </p>
-                ) : (
+                {activeTabDef?.note && (
+                  <p className="mb-4 text-xs text-bellamauve-500">{activeTabDef.note}</p>
+                )}
+                {activeTabCards.length > 0 && (
                   <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                     {activeTabCards.map((card) => (
                       <CardTile
@@ -214,6 +190,25 @@ export function SeriesPageContent({
                         card={card}
                         seriesDateLabel={dateLabel}
                       />
+                    ))}
+                  </div>
+                )}
+                {activeTabCards.length === 0 && !activeTabDef?.knownUncataloguedCards?.length && (
+                  <p className="rounded-xl border border-bellamauve-300 bg-white/70 p-6 text-sm text-bellamauve-600">
+                    {t("series.tabUncatalogued")}
+                  </p>
+                )}
+                {activeTabDef?.knownUncataloguedCards && activeTabDef.knownUncataloguedCards.length > 0 && (
+                  <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+                    {activeTabDef.knownUncataloguedCards.map((known) => (
+                      <div
+                        key={known.name}
+                        className="flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-bellamauve-300 bg-white/50 p-4 text-center"
+                      >
+                        <p className="text-sm font-medium text-bellamauve-700">{known.name}</p>
+                        <p className="text-xs text-bellamauve-500">{known.languages.join(" / ")}</p>
+                        <p className="text-xs italic text-bellamauve-400">{t("series.tabUncataloguedShort")}</p>
+                      </div>
                     ))}
                   </div>
                 )}

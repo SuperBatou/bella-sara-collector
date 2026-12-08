@@ -51,8 +51,8 @@ const fr: Dict = {
     "Catalogue non encore renseigné pour cette série. Aucune carte n'est inventée tant qu'elle n'est pas documentée avec sa source (cf. AGENTS.md, règle 11).",
   "series.selectAllCollection": "Tout ajouter à la collection",
   "series.selectAllWishlist": "Tout ajouter à la wishlist",
-  "series.tabOther": "Autres (non classées)",
   "series.tabUncatalogued": "Catégorie connue mais aucune carte cataloguée pour l'instant.",
+  "series.tabUncataloguedShort": "pas encore cataloguée",
 
   "langModal.prompt": "Dans quelle(s) langue(s) possédez-vous cette carte ?",
   "langModal.promptBulk": "Dans quelle(s) langue(s) possédez-vous les cartes de cette série ?",
@@ -160,8 +160,8 @@ const en: Dict = {
     "Catalog not yet filled in for this series. No card is invented until it is documented with its source (see AGENTS.md, rule 11).",
   "series.selectAllCollection": "Add all to collection",
   "series.selectAllWishlist": "Add all to wishlist",
-  "series.tabOther": "Other (unsorted)",
   "series.tabUncatalogued": "Known category, but no card catalogued for it yet.",
+  "series.tabUncataloguedShort": "not catalogued yet",
 
   "langModal.prompt": "Which language(s) do you own this card in?",
   "langModal.promptBulk": "Which language(s) do you own this series' cards in?",
@@ -269,8 +269,8 @@ const it: Dict = {
     "Catalogo non ancora compilato per questa serie. Nessuna carta viene inventata finché non è documentata con la sua fonte (cfr. AGENTS.md, regola 11).",
   "series.selectAllCollection": "Aggiungi tutto alla collezione",
   "series.selectAllWishlist": "Aggiungi tutto alla wishlist",
-  "series.tabOther": "Altre (non classificate)",
   "series.tabUncatalogued": "Categoria conosciuta ma nessuna carta catalogata per ora.",
+  "series.tabUncataloguedShort": "non ancora catalogata",
 
   "langModal.prompt": "In quale lingua (o lingue) possiedi questa carta?",
   "langModal.promptBulk": "In quale lingua (o lingue) possiedi le carte di questa serie?",
@@ -378,8 +378,8 @@ const nl: Dict = {
     "Catalogus voor deze serie nog niet ingevuld. Er wordt geen kaart verzonnen zolang die niet met haar bron is gedocumenteerd (zie AGENTS.md, regel 11).",
   "series.selectAllCollection": "Alles toevoegen aan collectie",
   "series.selectAllWishlist": "Alles toevoegen aan verlanglijst",
-  "series.tabOther": "Overige (niet ingedeeld)",
   "series.tabUncatalogued": "Bekende categorie, maar nog geen kaart voor gecatalogiseerd.",
+  "series.tabUncataloguedShort": "nog niet gecatalogiseerd",
 
   "langModal.prompt": "In welke taal/talen heb je deze kaart?",
   "langModal.promptBulk": "In welke taal/talen heb je de kaarten van deze serie?",
@@ -487,8 +487,8 @@ const de: Dict = {
     "Katalog für diese Serie noch nicht ausgefüllt. Es wird keine Karte erfunden, solange sie nicht mit ihrer Quelle dokumentiert ist (siehe AGENTS.md, Regel 11).",
   "series.selectAllCollection": "Alles zur Sammlung hinzufügen",
   "series.selectAllWishlist": "Alles zur Wunschliste hinzufügen",
-  "series.tabOther": "Weitere (nicht eingeordnet)",
   "series.tabUncatalogued": "Bekannte Kategorie, aber noch keine Karte dafür erfasst.",
+  "series.tabUncataloguedShort": "noch nicht katalogisiert",
 
   "langModal.prompt": "In welcher Sprache (oder welchen Sprachen) besitzt du diese Karte?",
   "langModal.promptBulk": "In welcher Sprache (oder welchen Sprachen) besitzt du die Karten dieser Serie?",
