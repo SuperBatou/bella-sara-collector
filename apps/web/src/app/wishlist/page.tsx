@@ -16,6 +16,8 @@ type SortMode = "chronological" | "alphabetical";
 const NOTE_STORAGE_KEY = "bella-sara-dex:wishlist-note";
 /** Préférence "favoris en haut" (demande du 07/12/2026), persistée comme le tri. */
 const FAVORITES_FIRST_STORAGE_KEY = "bella-sara-dex:wishlist-favorites-first";
+/** Dernier ajout automatique (pour la case "Annuler") — persisté pour survivre à un rechargement/une navigation (sinon la case disparaît alors que les cartes ajoutées sont toujours là). */
+const UNDO_AUTO_ADD_STORAGE_KEY = "bella-sara-dex:wishlist-undo-auto-add";
 
 /**
  * "Ma wishlist" — séries triables chronologiquement ou alphabétiquement
@@ -56,6 +58,14 @@ export default function WishlistPage() {
     setNoteDraft(storedNote);
     setEditingNote(storedNote.length === 0);
     setFavoritesFirst(window.localStorage.getItem(FAVORITES_FIRST_STORAGE_KEY) === "1");
+    const storedUndo = window.localStorage.getItem(UNDO_AUTO_ADD_STORAGE_KEY);
+    if (storedUndo) {
+      try {
+        setUndoKeys(JSON.parse(storedUndo));
+      } catch {
+        window.localStorage.removeItem(UNDO_AUTO_ADD_STORAGE_KEY);
+      }
+    }
     setHydrated(true);
   }, [refreshWishlist]);
 
@@ -96,6 +106,7 @@ export default function WishlistPage() {
     setAutoAddChecked(true);
     setTimeout(() => setAutoAddChecked(false), 1200);
     setUndoKeys(added);
+    window.localStorage.setItem(UNDO_AUTO_ADD_STORAGE_KEY, JSON.stringify(added));
   }
 
   /** Annule l'ajout automatique précédent : ne retire que les cartes qu'il a lui-même ajoutées. */
@@ -105,6 +116,7 @@ export default function WishlistPage() {
       setCardWishlisted(setSlug, numberRaw, false);
     }
     setUndoKeys(null);
+    window.localStorage.removeItem(UNDO_AUTO_ADD_STORAGE_KEY);
     refreshWishlist();
   }
 
