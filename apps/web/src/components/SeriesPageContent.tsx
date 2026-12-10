@@ -12,7 +12,6 @@ import { setCardOwned, setCardLanguageOwned } from "@/lib/ownership";
 import { setCardWishlisted } from "@/lib/wishlist";
 import { getAvailableLanguages } from "@/data/series-languages";
 import { recordChoice, type LanguageChoice } from "@/lib/quick-language";
-import { getSeriesTabs } from "@/data/series-tabs";
 
 export function SeriesPageContent({
   set,
@@ -29,8 +28,6 @@ export function SeriesPageContent({
   const [bulkLangModalOpen, setBulkLangModalOpen] = useState(false);
   const [bulkVersion, setBulkVersion] = useState(0);
   const availableLanguages = getAvailableLanguages(set.slug);
-  const tabs = getSeriesTabs(set.slug);
-  const [activeTabId, setActiveTabId] = useState<string>(tabs?.[0]?.id ?? "");
 
   useEffect(() => {
     const stored = window.localStorage.getItem(PROMOS_FIRST_STORAGE_KEY);
@@ -52,23 +49,6 @@ export function SeriesPageContent({
   const orderedGroups = promosFirst
     ? [promoCards, mainCards]
     : [mainCards, promoCards];
-
-  /**
-   * Onglets de série (D028/D030, Native Lights pour l'instant) : remplacent,
-   * pour les séries concernées, le groupement promo/non-promo ci-dessus
-   * (data/series-tabs.ts).
-   */
-  const tabBuckets = useMemo(() => {
-    if (!tabs) return {} as Record<string, CardReference[]>;
-    const buckets: Record<string, CardReference[]> = {};
-    for (const tab of tabs) {
-      buckets[tab.id] = cards.filter((c) => tab.match(c));
-    }
-    return buckets;
-  }, [tabs, cards]);
-
-  const activeTabDef = tabs?.find((tab) => tab.id === activeTabId);
-  const activeTabCards = tabs ? tabBuckets[activeTabId] ?? [] : [];
 
   /**
    * Boutons "tout sélectionner" en tête de série (demande du 07/12/2026) :
@@ -148,7 +128,7 @@ export function SeriesPageContent({
               <p className="text-sm text-bellamauve-600">
                 {t("series.cardsListed", { count: cards.length })}
               </p>
-              {!tabs && promoCards.length > 0 && (
+              {promoCards.length > 0 && (
                 <label className="flex cursor-pointer items-center gap-2 text-sm text-bellamauve-600">
                   <input
                     type="checkbox"
@@ -161,75 +141,21 @@ export function SeriesPageContent({
               )}
             </div>
 
-            {tabs ? (
-              <>
-                <div className="mb-4 flex flex-wrap gap-2">
-                  {tabs.map((tab) => (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setActiveTabId(tab.id)}
-                      className={`rounded-full border px-3 py-1.5 text-xs transition ${
-                        activeTabId === tab.id
-                          ? "border-bellamauve-600 bg-bellamauve-600 text-white"
-                          : "border-bellamauve-300 text-bellamauve-600 hover:bg-bellamauve-300/30"
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
+            {orderedGroups.map((group, i) =>
+              group.length > 0 ? (
+                <div
+                  key={i}
+                  className={`grid grid-cols-2 gap-4 sm:grid-cols-3 ${i > 0 ? "mt-8" : ""}`}
+                >
+                  {group.map((card) => (
+                    <CardTile
+                      key={`${card.numberRaw}-${card.name}-${bulkVersion}`}
+                      card={card}
+                      seriesDateLabel={dateLabel}
+                    />
                   ))}
                 </div>
-                {activeTabDef?.note && (
-                  <p className="mb-4 text-xs text-bellamauve-500">{activeTabDef.note}</p>
-                )}
-                {activeTabCards.length > 0 && (
-                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                    {activeTabCards.map((card) => (
-                      <CardTile
-                        key={`${card.numberRaw}-${card.name}-${bulkVersion}`}
-                        card={card}
-                        seriesDateLabel={dateLabel}
-                      />
-                    ))}
-                  </div>
-                )}
-                {activeTabCards.length === 0 && !activeTabDef?.knownUncataloguedCards?.length && (
-                  <p className="rounded-xl border border-bellamauve-300 bg-white/70 p-6 text-sm text-bellamauve-600">
-                    {t("series.tabUncatalogued")}
-                  </p>
-                )}
-                {activeTabDef?.knownUncataloguedCards && activeTabDef.knownUncataloguedCards.length > 0 && (
-                  <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
-                    {activeTabDef.knownUncataloguedCards.map((known) => (
-                      <div
-                        key={known.name}
-                        className="flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-bellamauve-300 bg-white/50 p-4 text-center"
-                      >
-                        <p className="text-sm font-medium text-bellamauve-700">{known.name}</p>
-                        <p className="text-xs text-bellamauve-500">{known.languages.join(" / ")}</p>
-                        <p className="text-xs italic text-bellamauve-400">{t("series.tabUncataloguedShort")}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </>
-            ) : (
-              orderedGroups.map((group, i) =>
-                group.length > 0 ? (
-                  <div
-                    key={i}
-                    className={`grid grid-cols-2 gap-4 sm:grid-cols-3 ${i > 0 ? "mt-8" : ""}`}
-                  >
-                    {group.map((card) => (
-                      <CardTile
-                        key={`${card.numberRaw}-${card.name}-${bulkVersion}`}
-                        card={card}
-                        seriesDateLabel={dateLabel}
-                      />
-                    ))}
-                  </div>
-                ) : null
-              )
+              ) : null
             )}
           </>
         ) : (

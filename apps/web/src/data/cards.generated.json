@@ -2168,6 +2168,61 @@
   },
   {
     "setSlug": "bella-wise-warriors",
+    "name": "Cajus",
+    "numberRaw": "unnumbered (wiki 1/5)",
+    "language": "English",
+    "artist": null,
+    "cardType": "unknown",
+    "finish": "foil",
+    "note": "Page states foil cards in this series depict horses with no non-foil counterpart.",
+    "sourceUrl": "https://bellasara.wiki.gg/wiki/Bella_Wise_Warriors"
+  },
+  {
+    "setSlug": "bella-wise-warriors",
+    "name": "Lucky Light",
+    "numberRaw": "unnumbered (wiki 2/5)",
+    "language": "English",
+    "artist": null,
+    "cardType": "unknown",
+    "finish": "foil",
+    "note": "",
+    "sourceUrl": "https://bellasara.wiki.gg/wiki/Bella_Wise_Warriors"
+  },
+  {
+    "setSlug": "bella-wise-warriors",
+    "name": "Ming",
+    "numberRaw": "unnumbered (wiki 3/5)",
+    "language": "English",
+    "artist": null,
+    "cardType": "unknown",
+    "finish": "foil",
+    "note": "",
+    "sourceUrl": "https://bellasara.wiki.gg/wiki/Bella_Wise_Warriors"
+  },
+  {
+    "setSlug": "bella-wise-warriors",
+    "name": "Mushu",
+    "numberRaw": "unnumbered (wiki 4/5)",
+    "language": "English",
+    "artist": null,
+    "cardType": "unknown",
+    "finish": "foil",
+    "note": "",
+    "sourceUrl": "https://bellasara.wiki.gg/wiki/Bella_Wise_Warriors"
+  },
+  {
+    "setSlug": "bella-wise-warriors",
+    "name": "Peace",
+    "numberRaw": "unnumbered (wiki 5/5)",
+    "language": "English",
+    "artist": null,
+    "cardType": "unknown",
+    "finish": "foil",
+    "note": "",
+    "sourceUrl": "https://bellasara.wiki.gg/wiki/Bella_Wise_Warriors"
+  },
+  {
+    "setSlug": "bella-wise-warriors",
     "name": "Flying Horseshoe",
     "numberRaw": "unnumbered (wiki 41/50)",
     "language": "English",
@@ -2273,61 +2328,6 @@
     "artist": null,
     "cardType": "energy",
     "finish": null,
-    "note": "",
-    "sourceUrl": "https://bellasara.wiki.gg/wiki/Bella_Wise_Warriors"
-  },
-  {
-    "setSlug": "bella-wise-warriors",
-    "name": "Cajus",
-    "numberRaw": "unnumbered (wiki 1/5)",
-    "language": "English",
-    "artist": null,
-    "cardType": "unknown",
-    "finish": "foil",
-    "note": "Page states foil cards in this series depict horses with no non-foil counterpart.",
-    "sourceUrl": "https://bellasara.wiki.gg/wiki/Bella_Wise_Warriors"
-  },
-  {
-    "setSlug": "bella-wise-warriors",
-    "name": "Lucky Light",
-    "numberRaw": "unnumbered (wiki 2/5)",
-    "language": "English",
-    "artist": null,
-    "cardType": "unknown",
-    "finish": "foil",
-    "note": "",
-    "sourceUrl": "https://bellasara.wiki.gg/wiki/Bella_Wise_Warriors"
-  },
-  {
-    "setSlug": "bella-wise-warriors",
-    "name": "Ming",
-    "numberRaw": "unnumbered (wiki 3/5)",
-    "language": "English",
-    "artist": null,
-    "cardType": "unknown",
-    "finish": "foil",
-    "note": "",
-    "sourceUrl": "https://bellasara.wiki.gg/wiki/Bella_Wise_Warriors"
-  },
-  {
-    "setSlug": "bella-wise-warriors",
-    "name": "Mushu",
-    "numberRaw": "unnumbered (wiki 4/5)",
-    "language": "English",
-    "artist": null,
-    "cardType": "unknown",
-    "finish": "foil",
-    "note": "",
-    "sourceUrl": "https://bellasara.wiki.gg/wiki/Bella_Wise_Warriors"
-  },
-  {
-    "setSlug": "bella-wise-warriors",
-    "name": "Peace",
-    "numberRaw": "unnumbered (wiki 5/5)",
-    "language": "English",
-    "artist": null,
-    "cardType": "unknown",
-    "finish": "foil",
     "note": "",
     "sourceUrl": "https://bellasara.wiki.gg/wiki/Bella_Wise_Warriors"
   },

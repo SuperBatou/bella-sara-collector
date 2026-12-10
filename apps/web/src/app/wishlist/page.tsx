@@ -200,13 +200,15 @@ export default function WishlistPage() {
           {t("wishlist.autoAddLabel")}
         </label>
         {undoKeys && undoKeys.length > 0 && (
-          <button
-            type="button"
-            onClick={handleUndoAutoAdd}
-            className="mb-4 flex items-center gap-1 text-xs text-bellamauve-500 underline hover:text-bellamauve-700"
-          >
+          <label className="mb-4 flex cursor-pointer items-center gap-2 text-xs text-bellamauve-500">
+            <input
+              type="checkbox"
+              checked={false}
+              onChange={(e) => e.target.checked && handleUndoAutoAdd()}
+              className="h-4 w-4 accent-bellamauve-500"
+            />
             ↶ {t("wishlist.undoAutoAdd")}
-          </button>
+          </label>
         )}
 
         <div className="mb-6 mt-4 flex items-center gap-2 text-sm text-bellamauve-600">

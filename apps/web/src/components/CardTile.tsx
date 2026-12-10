@@ -23,12 +23,18 @@ const VARIANT_KEYS = ["card.variantShiny"] as const;
  * Séries où le wiki n'assigne aucun vrai numéro imprimé (numérotation
  * alphabétique/positionnelle du wiki uniquement) — demande du 06/12/2026 de
  * ne plus afficher ce faux numéro sous la vignette pour ces 4 séries.
+ *
+ * Native Lights ajoutée le 10/12/2026 : la porteuse abandonne la
+ * numérotation/répartition transcrite du wiki pour cette série (plus fiable
+ * selon elle) au profit d'une simple liste par nom, qu'elle complétera avec
+ * ses propres photos (D031).
  */
 const HIDE_NUMBER_SLUGS = new Set([
   "bella-silver",
   "bella-gold",
   "bella-copper",
   "bella-wise-warriors",
+  "native-lights",
 ]);
 
 function Field({ label, value }: { label: string; value: string | null }) {
