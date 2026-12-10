@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ALL_CARDS, type CardReference } from "@/data/cards";
 import { SETS, setsInChronologicalOrder, formatDateLabel } from "@/data/sets";
-import { isCardWishlisted, setCardWishlisted } from "@/lib/wishlist";
+import { isCardWishlisted } from "@/lib/wishlist";
 import { isCardOwned } from "@/lib/ownership";
 import { isCardFavorite } from "@/lib/favorites";
 import { CardTile } from "@/components/CardTile";
@@ -16,8 +16,8 @@ type SortMode = "chronological" | "alphabetical";
 const NOTE_STORAGE_KEY = "bella-sara-dex:wishlist-note";
 /** Préférence "favoris en haut" (demande du 07/12/2026), persistée comme le tri. */
 const FAVORITES_FIRST_STORAGE_KEY = "bella-sara-dex:wishlist-favorites-first";
-/** Dernier ajout automatique (pour la case "Annuler") — persisté pour survivre à un rechargement/une navigation (sinon la case disparaît alors que les cartes ajoutées sont toujours là). */
-const UNDO_AUTO_ADD_STORAGE_KEY = "bella-sara-dex:wishlist-undo-auto-add";
+/** Marque la purge unique de la wishlist (demande du 10/12/2026, D032 — suppression de la case "tout ajouter"), pour ne la faire qu'une fois par navigateur. */
+const WISHLIST_RESET_V1_STORAGE_KEY = "bella-sara-dex:wishlist-reset-v1";
 
 /**
  * "Ma wishlist" — séries triables chronologiquement ou alphabétiquement
@@ -52,20 +52,20 @@ export default function WishlistPage() {
   }, []);
 
   useEffect(() => {
+    if (window.localStorage.getItem(WISHLIST_RESET_V1_STORAGE_KEY) !== "1") {
+      for (const key of Object.keys(window.localStorage)) {
+        if (key.startsWith("bella-sara-dex:wishlist:")) {
+          window.localStorage.removeItem(key);
+        }
+      }
+      window.localStorage.setItem(WISHLIST_RESET_V1_STORAGE_KEY, "1");
+    }
     refreshWishlist();
     const storedNote = window.localStorage.getItem(NOTE_STORAGE_KEY) ?? "";
     setNote(storedNote);
     setNoteDraft(storedNote);
     setEditingNote(storedNote.length === 0);
     setFavoritesFirst(window.localStorage.getItem(FAVORITES_FIRST_STORAGE_KEY) === "1");
-    const storedUndo = window.localStorage.getItem(UNDO_AUTO_ADD_STORAGE_KEY);
-    if (storedUndo) {
-      try {
-        setUndoKeys(JSON.parse(storedUndo));
-      } catch {
-        window.localStorage.removeItem(UNDO_AUTO_ADD_STORAGE_KEY);
-      }
-    }
     setHydrated(true);
   }, [refreshWishlist]);
 
@@ -84,40 +84,6 @@ export default function WishlistPage() {
   function handleEditNote() {
     setNoteDraft(note);
     setEditingNote(true);
-  }
-
-  const [autoAddChecked, setAutoAddChecked] = useState(false);
-  const [undoKeys, setUndoKeys] = useState<{ setSlug: string; numberRaw: string }[] | null>(null);
-
-  /** Case "tout ajouter" : met toutes les cartes non obtenues en wishlist (demande du 07/12/2026). Action ponctuelle, pas une préférence : la case se décoche d'elle-même. Ne retient pour l'annulation que les cartes réellement ajoutées par cette action (pas celles déjà en wishlist avant). */
-  function handleAutoAddChange(checked: boolean) {
-    if (!checked) return;
-    const added: { setSlug: string; numberRaw: string }[] = [];
-    for (const card of ALL_CARDS) {
-      if (
-        !isCardOwned(card.setSlug, card.numberRaw) &&
-        !isCardWishlisted(card.setSlug, card.numberRaw)
-      ) {
-        setCardWishlisted(card.setSlug, card.numberRaw, true);
-        added.push({ setSlug: card.setSlug, numberRaw: card.numberRaw });
-      }
-    }
-    refreshWishlist();
-    setAutoAddChecked(true);
-    setTimeout(() => setAutoAddChecked(false), 1200);
-    setUndoKeys(added);
-    window.localStorage.setItem(UNDO_AUTO_ADD_STORAGE_KEY, JSON.stringify(added));
-  }
-
-  /** Annule l'ajout automatique précédent : ne retire que les cartes qu'il a lui-même ajoutées. */
-  function handleUndoAutoAdd() {
-    if (!undoKeys) return;
-    for (const { setSlug, numberRaw } of undoKeys) {
-      setCardWishlisted(setSlug, numberRaw, false);
-    }
-    setUndoKeys(null);
-    window.localStorage.removeItem(UNDO_AUTO_ADD_STORAGE_KEY);
-    refreshWishlist();
   }
 
   const orderedSets = useMemo(() => {
@@ -201,27 +167,6 @@ export default function WishlistPage() {
           />
           {t("wishlist.favoritesFirst")}
         </label>
-
-        <label className="mb-1 flex cursor-pointer items-center gap-2 text-sm text-bellamauve-600">
-          <input
-            type="checkbox"
-            checked={autoAddChecked}
-            onChange={(e) => handleAutoAddChange(e.target.checked)}
-            className="h-4 w-4 accent-bellamauve-500"
-          />
-          {t("wishlist.autoAddLabel")}
-        </label>
-        {undoKeys && undoKeys.length > 0 && (
-          <label className="mb-4 flex cursor-pointer items-center gap-2 text-xs text-bellamauve-500">
-            <input
-              type="checkbox"
-              checked={false}
-              onChange={(e) => e.target.checked && handleUndoAutoAdd()}
-              className="h-4 w-4 accent-bellamauve-500"
-            />
-            ↶ {t("wishlist.undoAutoAdd")}
-          </label>
-        )}
 
         <div className="mb-6 mt-4 flex items-center gap-2 text-sm text-bellamauve-600">
           <span>{t("collection.sortBy")}</span>

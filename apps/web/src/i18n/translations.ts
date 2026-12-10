@@ -93,8 +93,6 @@ const fr: Dict = {
   "wishlist.empty":
     "Aucune carte en wishlist pour l'instant. Depuis une série, cochez ♥ sous une carte qui vous manque.",
   "wishlist.wantedCount": "{count} recherchée(s)",
-  "wishlist.autoAddLabel": "Ajouter automatiquement toutes les cartes non obtenues à la wishlist",
-  "wishlist.undoAutoAdd": "Annuler",
   "wishlist.noteLabel": "Message à afficher en haut de votre liste",
   "wishlist.notePlaceholder": "Par ex. : je recherche surtout les cartes en français…",
   "wishlist.noteValidate": "Valider",
@@ -200,8 +198,6 @@ const en: Dict = {
   "wishlist.empty":
     "No cards in your wishlist yet. From a series, tick ♥ under a card you're missing.",
   "wishlist.wantedCount": "{count} wanted",
-  "wishlist.autoAddLabel": "Automatically add all cards you don't own yet to the wishlist",
-  "wishlist.undoAutoAdd": "Undo",
   "wishlist.noteLabel": "Message to show above your list",
   "wishlist.notePlaceholder": "E.g.: I'm mainly looking for the French cards…",
   "wishlist.noteValidate": "Confirm",
@@ -307,8 +303,6 @@ const it: Dict = {
   "wishlist.empty":
     "Nessuna carta nella wishlist per ora. Da una serie, spunta ♥ sotto una carta che ti manca.",
   "wishlist.wantedCount": "{count} cercate",
-  "wishlist.autoAddLabel": "Aggiungi automaticamente alla wishlist tutte le carte non ancora possedute",
-  "wishlist.undoAutoAdd": "Annulla",
   "wishlist.noteLabel": "Messaggio da mostrare in cima alla tua lista",
   "wishlist.notePlaceholder": "Es.: cerco soprattutto le carte in francese…",
   "wishlist.noteValidate": "Conferma",
@@ -414,8 +408,6 @@ const nl: Dict = {
   "wishlist.empty":
     "Nog geen kaarten op je verlanglijst. Vink vanuit een serie ♥ aan onder een kaart die je mist.",
   "wishlist.wantedCount": "{count} gezocht",
-  "wishlist.autoAddLabel": "Automatisch alle nog niet bezeten kaarten aan de verlanglijst toevoegen",
-  "wishlist.undoAutoAdd": "Ongedaan maken",
   "wishlist.noteLabel": "Bericht om boven je lijst te tonen",
   "wishlist.notePlaceholder": "Bijv.: ik zoek vooral de Franse kaarten…",
   "wishlist.noteValidate": "Bevestigen",
@@ -521,8 +513,6 @@ const de: Dict = {
   "wishlist.empty":
     "Noch keine Karten auf deiner Wunschliste. Hake in einer Serie ♥ unter einer Karte an, die dir fehlt.",
   "wishlist.wantedCount": "{count} gesucht",
-  "wishlist.autoAddLabel": "Automatisch alle noch nicht besessenen Karten zur Wunschliste hinzufügen",
-  "wishlist.undoAutoAdd": "Rückgängig",
   "wishlist.noteLabel": "Nachricht, die oben in deiner Liste angezeigt wird",
   "wishlist.notePlaceholder": "Z. B.: Ich suche vor allem die französischen Karten…",
   "wishlist.noteValidate": "Bestätigen",
