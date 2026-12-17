@@ -35,6 +35,7 @@ const HIDE_NUMBER_SLUGS = new Set([
   "bella-copper",
   "bella-wise-warriors",
   "native-lights",
+  "native-lights-eu",
 ]);
 
 function Field({ label, value }: { label: string; value: string | null }) {

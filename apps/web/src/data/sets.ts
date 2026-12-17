@@ -22,6 +22,15 @@ export interface CardSet {
   status: ReleaseStatus;
   regionNote?: string;
   sourceUrl: string;
+  /**
+   * Total connu par la porteuse pour l'affichage de la jauge de progression
+   * (`SeriesList.tsx`), quand il diffère du nombre de cartes réellement
+   * transcrites/nommées (`getCountableCardsForSet`). Ne remplace jamais les
+   * cartes elles-mêmes : utilisé uniquement pour ne pas afficher un
+   * dénominateur trompeur tant que la liste complète des noms n'est pas
+   * connue (AGENTS.md règles 6 et 11 — ne pas inventer de carte).
+   */
+  declaredTotal?: number;
 }
 
 const SOURCE_URL = "https://bellasara.wiki.gg/wiki/Card_Series";
@@ -58,7 +67,8 @@ export const SETS: CardSet[] = [
   { slug: "plushie-promos", name: "Plushie Promos", setType: "promo", year: 2007, month: null, dateLabel: "2007", status: "released", sourceUrl: SOURCE_URL },
   { slug: "ancient-lights", name: "Ancient Lights", setType: "main", year: 2007, month: 10, dateLabel: "Octobre 2007", status: "released", sourceUrl: SOURCE_URL },
   { slug: "mythology", name: "Mythology", setType: "main", year: 2007, month: 11, dateLabel: "Novembre 2007", status: "released", sourceUrl: SOURCE_URL },
-  { slug: "native-lights", name: "Native Lights", setType: "main", year: 2008, month: 3, dateLabel: "Mars 2008", status: "released", sourceUrl: SOURCE_URL },
+  { slug: "native-lights", name: "Native Lights (US)", setType: "main", year: 2008, month: 3, dateLabel: "Mars 2008", status: "released", sourceUrl: SOURCE_URL },
+  { slug: "native-lights-eu", name: "Native Lights (EU)", setType: "main", year: 2008, month: 3, dateLabel: "Mars 2008", status: "released", sourceUrl: SOURCE_URL, declaredTotal: 65 },
   { slug: "magical-friends", name: "Magical Friends", setType: "main", year: 2008, month: 6, dateLabel: "Juin 2008", status: "released", sourceUrl: SOURCE_URL },
   { slug: "puzzle-promos", name: "Puzzle Promos", setType: "promo", year: 2008, month: null, dateLabel: "2008", status: "released", sourceUrl: SOURCE_URL },
   { slug: "baby-bella", name: "Baby Bella", setType: "main", year: 2008, month: 10, dateLabel: "Octobre 2008", status: "released", sourceUrl: SOURCE_URL },

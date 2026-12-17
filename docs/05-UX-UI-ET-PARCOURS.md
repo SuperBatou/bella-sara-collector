@@ -37,6 +37,8 @@
 
 **Revenu au groupement standard (10/12/2026, D031) :** le découpage en onglets de Native Lights (D028, révisé D030) est abandonné à la demande de la porteuse — la série affiche à nouveau une seule catégorie de cartes comme toute autre série, sans numéro sous la vignette (rejoint les 4 « Bella Series » dans `HIDE_NUMBER_SLUGS`, `CardTile.tsx`) ; elle fournira ses propres photos nommées à l'avenir. `data/series-tabs.ts` a été supprimé.
 
+**Scindée en deux séries (17/12/2026, D034) :** « Native Lights » devient « Native Lights (US) » (inchangée, 75 cartes) et une nouvelle série « Native Lights (EU) » apparaît juste en dessous dans la liste de l'accueil, avec un total `/65` (sourcé de la page wiki, galeries International/UK English jamais transcrites card par carte) affiché via le nouveau champ `CardSet.declaredTotal` plutôt qu'en inventant 65 noms de carte. Seule la carte promo Nisqually y est cataloguée pour l'instant.
+
 ## 4. Fiche d'une impression
 
 ```text

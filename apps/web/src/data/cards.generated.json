@@ -27443,5 +27443,16 @@
     "finish": null,
     "note": "Card has a 'Shiny or Foil' type icon (specific finish not specified by page). Image file Halw_05_halloween.png. Secret code pattern 'SEA#-HALW-x012' (x = card number). Copyright printed as 'conceptcard', year printed as '20012'",
     "sourceUrl": "https://bellasara.wiki.gg/wiki/Halloween_Promos"
+  },
+  {
+    "setSlug": "native-lights-eu",
+    "name": "Nisqually",
+    "numberRaw": "",
+    "language": null,
+    "artist": null,
+    "cardType": "promo",
+    "finish": null,
+    "note": "Promo card. Known languages (porteuse-connaissance-directe, 08/12/2026): English, Italian, Dutch. Part of the International/UK Native Lights set (wiki states separate /65 English International and /65 UK English galleries, not yet transcribed card-by-card).",
+    "sourceUrl": "https://bellasara.wiki.gg/wiki/Native_Lights"
   }
 ]

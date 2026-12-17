@@ -361,5 +361,16 @@
     "imageRightsNote": "No image-specific rights text found. Site-wide footer states: 'Page content is under Creative Commons Attribution-ShareAlike 4.0 License unless otherwise noted.' References section credits collectors and staff for the information.",
     "fetchStatus": "ok",
     "fetchNotes": "Page says the series 'feature 5 cards.' Each card has a thumbnail; a set image (Halloween_Card_Set.png) and three collector gallery photos also present. Fetch agent could only read filenames/alt text, not describe visual content of scans directly."
+  },
+  {
+    "setSlug": "native-lights-eu",
+    "wikiSeriesName": "Native Lights (International/UK)",
+    "sourceUrl": "https://bellasara.wiki.gg/wiki/Native_Lights",
+    "totalStatedOnPage": 65,
+    "cardsExtracted": 1,
+    "imagesPresentOnPage": true,
+    "imageRightsNote": null,
+    "fetchStatus": "partial",
+    "fetchNotes": "Split out of the 'native-lights' entry on 17/12/2026 (D034): the Native_Lights wiki page documents separate International English (/65) and UK English (/65) galleries, distinct from the North America /55 numbering already transcribed under 'native-lights'. Not card-by-card transcribed yet (page only ~first 100k chars fetched, cf. 'native-lights' entry's own fetchNotes); only 1 card (Nisqually, a promo) is catalogued so far, from porteuse-connaissance-directe. declaredTotal=65 set on the CardSet (data/sets.ts) so the homepage progress bar shows an honest 0/65 rather than inventing 64 more card names."
   }
 ]

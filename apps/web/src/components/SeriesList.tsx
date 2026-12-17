@@ -41,7 +41,10 @@ export function SeriesList() {
     const next: Record<string, { owned: number; total: number }> = {};
     for (const set of sets) {
       const cards = getCountableCardsForSet(set);
-      next[set.slug] = { owned: countOwnedForSet(set.slug, cards), total: cards.length };
+      next[set.slug] = {
+        owned: countOwnedForSet(set.slug, cards),
+        total: set.declaredTotal ?? cards.length,
+      };
     }
     setProgress(next);
   }, [sets, hydrated]);
