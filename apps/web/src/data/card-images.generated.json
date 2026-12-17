@@ -410,5 +410,305 @@
       "src": "/images/cards/bella-wise-warriors/57-congratulations-card.jpg",
       "photo": "IMG_4756.PNG"
     }
+  },
+  "native-lights": {
+    "1/55": {
+      "src": "/images/cards/native-lights/01-abenaki.jpg",
+      "photo": "IMG_4757.heic"
+    },
+    "2/55": {
+      "src": "/images/cards/native-lights/02-absaroke.jpg",
+      "photo": "IMG_4758.heic"
+    },
+    "3/55": {
+      "src": "/images/cards/native-lights/03-akama.jpg",
+      "photo": "IMG_4759.heic"
+    },
+    "4/55": {
+      "src": "/images/cards/native-lights/04-apache.jpg",
+      "photo": "IMG_4760.heic"
+    },
+    "5/55": {
+      "src": "/images/cards/native-lights/05-arapaho.jpg",
+      "photo": "IMG_4761.heic"
+    },
+    "6/55": {
+      "src": "/images/cards/native-lights/06-chiricahua.jpg",
+      "photo": "IMG_4762.heic"
+    },
+    "7/55": {
+      "src": "/images/cards/native-lights/07-cochiti.jpg",
+      "photo": "IMG_4763.heic"
+    },
+    "8/55": {
+      "src": "/images/cards/native-lights/08-comanche.jpg",
+      "photo": "IMG_4764.heic"
+    },
+    "9/55": {
+      "src": "/images/cards/native-lights/09-hidatsa.jpg",
+      "photo": "IMG_4765.heic"
+    },
+    "10/55": {
+      "src": "/images/cards/native-lights/10-huron.jpg",
+      "photo": "IMG_4766.heic"
+    },
+    "11/55": {
+      "src": "/images/cards/native-lights/11-inuit.jpg",
+      "photo": "IMG_4767.heic"
+    },
+    "12/55": {
+      "src": "/images/cards/native-lights/12-kiowa.jpg",
+      "photo": "IMG_4768.heic"
+    },
+    "13/55": {
+      "src": "/images/cards/native-lights/13-lenape.jpg",
+      "photo": "IMG_4769.heic"
+    },
+    "14/55": {
+      "src": "/images/cards/native-lights/14-lumbee.jpg",
+      "photo": "IMG_4770.heic"
+    },
+    "15/55": {
+      "src": "/images/cards/native-lights/15-menominee.jpg",
+      "photo": "IMG_4771.heic"
+    },
+    "16/55": {
+      "src": "/images/cards/native-lights/16-mohawk.jpg",
+      "photo": "IMG_4772.heic"
+    },
+    "17/55": {
+      "src": "/images/cards/native-lights/17-paiute.jpg",
+      "photo": "IMG_4773.heic"
+    },
+    "18/55": {
+      "src": "/images/cards/native-lights/18-pawnee.jpg",
+      "photo": "IMG_4774.heic"
+    },
+    "19/55": {
+      "src": "/images/cards/native-lights/19-pima.jpg",
+      "photo": "IMG_4775.heic"
+    },
+    "20/55": {
+      "src": "/images/cards/native-lights/20-ponca.jpg",
+      "photo": "IMG_4776.heic"
+    },
+    "21/55": {
+      "src": "/images/cards/native-lights/21-seneca.jpg",
+      "photo": "IMG_4777.heic"
+    },
+    "22/55": {
+      "src": "/images/cards/native-lights/22-shawnee.jpg",
+      "photo": "IMG_4778.heic"
+    },
+    "23/55": {
+      "src": "/images/cards/native-lights/23-shoshone.jpg",
+      "photo": "IMG_4779.heic"
+    },
+    "24/55": {
+      "src": "/images/cards/native-lights/24-tewa.jpg",
+      "photo": "IMG_4780.heic"
+    },
+    "25/55": {
+      "src": "/images/cards/native-lights/25-tlingit.jpg",
+      "photo": "IMG_4781.heic"
+    },
+    "26/55": {
+      "src": "/images/cards/native-lights/26-wasco.jpg",
+      "photo": "IMG_4782.heic"
+    },
+    "27/55": {
+      "src": "/images/cards/native-lights/27-wichita.jpg",
+      "photo": "IMG_4783.heic"
+    },
+    "28/55": {
+      "src": "/images/cards/native-lights/28-yakama.jpg",
+      "photo": "IMG_4784.heic"
+    },
+    "29/55": {
+      "src": "/images/cards/native-lights/29-anisinabe.jpg",
+      "photo": "IMG_4785.heic"
+    },
+    "30/55": {
+      "src": "/images/cards/native-lights/30-bella.jpg",
+      "photo": "IMG_4786.heic"
+    },
+    "31/55": {
+      "src": "/images/cards/native-lights/31-blackfeet.jpg",
+      "photo": "IMG_4787.heic"
+    },
+    "32/55": {
+      "src": "/images/cards/native-lights/32-cheyenne.jpg",
+      "photo": "IMG_4788.heic"
+    },
+    "33/55": {
+      "src": "/images/cards/native-lights/33-chumash.jpg",
+      "photo": "IMG_4789.heic"
+    },
+    "34/55": {
+      "src": "/images/cards/native-lights/34-fiona.jpg",
+      "photo": "IMG_4790.heic"
+    },
+    "35/55": {
+      "src": "/images/cards/native-lights/35-jewel.jpg",
+      "photo": "IMG_4791.heic"
+    },
+    "36/55": {
+      "src": "/images/cards/native-lights/36-laguna.jpg",
+      "photo": "IMG_4792.heic"
+    },
+    "37/55": {
+      "src": "/images/cards/native-lights/37-lakota.jpg",
+      "photo": "IMG_4793.heic"
+    },
+    "38/55": {
+      "src": "/images/cards/native-lights/38-navajo.jpg",
+      "photo": "IMG_4794.heic"
+    },
+    "39/55": {
+      "src": "/images/cards/native-lights/39-nimiipuu.jpg",
+      "photo": "IMG_4795.heic"
+    },
+    "40/55": {
+      "src": "/images/cards/native-lights/40-osage.jpg",
+      "photo": "IMG_4796.heic"
+    },
+    "41/55": {
+      "src": "/images/cards/native-lights/41-santee.jpg",
+      "photo": "IMG_4797.heic"
+    },
+    "42/55": {
+      "src": "/images/cards/native-lights/42-seminole.jpg",
+      "photo": "IMG_4798.heic"
+    },
+    "43/55": {
+      "src": "/images/cards/native-lights/43-thunder.jpg",
+      "photo": "IMG_4799.heic"
+    },
+    "44/55": {
+      "src": "/images/cards/native-lights/44-tsimshian.jpg",
+      "photo": "IMG_4800.heic"
+    },
+    "45/55": {
+      "src": "/images/cards/native-lights/45-zuni.jpg",
+      "photo": "IMG_4801.heic"
+    },
+    "46/55": {
+      "src": "/images/cards/native-lights/46-doll.jpg",
+      "photo": "IMG_4802.heic"
+    },
+    "47/55": {
+      "src": "/images/cards/native-lights/47-dreamcatcher.jpg",
+      "photo": "IMG_4803.heic"
+    },
+    "48/55": {
+      "src": "/images/cards/native-lights/48-drum.jpg",
+      "photo": "IMG_4804.heic"
+    },
+    "49/55": {
+      "src": "/images/cards/native-lights/49-headdress.jpg",
+      "photo": "IMG_4805.heic"
+    },
+    "50/55": {
+      "src": "/images/cards/native-lights/50-horse-blanket.jpg",
+      "photo": "IMG_4806.heic"
+    },
+    "51/55": {
+      "src": "/images/cards/native-lights/51-mandala.jpg",
+      "photo": "IMG_4807.heic"
+    },
+    "52/55": {
+      "src": "/images/cards/native-lights/52-moccasins.jpg",
+      "photo": "IMG_4808.heic"
+    },
+    "53/55": {
+      "src": "/images/cards/native-lights/53-soapstone-carving.jpg",
+      "photo": "IMG_4809.heic"
+    },
+    "54/55": {
+      "src": "/images/cards/native-lights/54-turquoise-necklace.jpg",
+      "photo": "IMG_4810.heic"
+    },
+    "55/55": {
+      "src": "/images/cards/native-lights/55-water-jug.jpg",
+      "photo": "IMG_4811.heic"
+    },
+    "S1/17": {
+      "src": "/images/cards/native-lights/s01-anisinabe.jpg",
+      "photo": "IMG_4814.heic"
+    },
+    "S2/17": {
+      "src": "/images/cards/native-lights/s02-bella.jpg",
+      "photo": "IMG_4815.heic"
+    },
+    "S3/17": {
+      "src": "/images/cards/native-lights/s03-blackfeet.jpg",
+      "photo": "IMG_4816.heic"
+    },
+    "S4/17": {
+      "src": "/images/cards/native-lights/s04-cheyenne.jpg",
+      "photo": "IMG_4817.heic"
+    },
+    "S5/17": {
+      "src": "/images/cards/native-lights/s05-chumash.jpg",
+      "photo": "IMG_4818.heic"
+    },
+    "S6/17": {
+      "src": "/images/cards/native-lights/s06-fiona.jpg",
+      "photo": "IMG_4819.heic"
+    },
+    "S7/17": {
+      "src": "/images/cards/native-lights/s07-jewel.jpg",
+      "photo": "IMG_4820.heic"
+    },
+    "S8/17": {
+      "src": "/images/cards/native-lights/s08-laguna.jpg",
+      "photo": "IMG_4821.heic"
+    },
+    "S9/17": {
+      "src": "/images/cards/native-lights/s09-lakota.jpg",
+      "photo": "IMG_4822.heic"
+    },
+    "S10/17": {
+      "src": "/images/cards/native-lights/s10-navajo.jpg",
+      "photo": "IMG_4823.heic"
+    },
+    "S11/17": {
+      "src": "/images/cards/native-lights/s11-nimiipuu.jpg",
+      "photo": "IMG_4824.heic"
+    },
+    "S12/17": {
+      "src": "/images/cards/native-lights/s12-osage.jpg",
+      "photo": "IMG_4825.heic"
+    },
+    "S13/17": {
+      "src": "/images/cards/native-lights/s13-santee.jpg",
+      "photo": "IMG_4826.heic"
+    },
+    "S14/17": {
+      "src": "/images/cards/native-lights/s14-seminole.jpg",
+      "photo": "IMG_4827.heic"
+    },
+    "S15/17": {
+      "src": "/images/cards/native-lights/s15-thunder.jpg",
+      "photo": "IMG_4828.heic"
+    },
+    "S16/17": {
+      "src": "/images/cards/native-lights/s16-tsimshian.jpg",
+      "photo": "IMG_4829.heic"
+    },
+    "S17/17": {
+      "src": "/images/cards/native-lights/s17-zuni.jpg",
+      "photo": "IMG_4830.heic"
+    },
+    "unnumbered (promo)": {
+      "src": "/images/cards/native-lights/promo-congratulations-flower-basket.jpg",
+      "photo": "WhatsApp Image 2026-12-14 at 08.40.18.jpeg"
+    }
+  },
+  "native-lights-eu": {
+    "unnumbered (promo)": {
+      "src": "/images/cards/native-lights-eu/promo-keetowah.jpg",
+      "photo": "WhatsApp Image 2026-12-14 at 08.40.17.jpeg"
+    }
   }
 }

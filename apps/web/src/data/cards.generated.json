@@ -8274,7 +8274,7 @@
   {
     "setSlug": "native-lights",
     "name": "Congratulations! Flower Basket",
-    "numberRaw": "",
+    "numberRaw": "unnumbered (promo)",
     "language": "English",
     "artist": null,
     "cardType": "promo",
@@ -27453,6 +27453,17 @@
     "cardType": "promo",
     "finish": null,
     "note": "Promo card. Known languages (porteuse-connaissance-directe, 08/12/2026): English, Italian, Dutch. Part of the International/UK Native Lights set (wiki states separate /65 English International and /65 UK English galleries, not yet transcribed card-by-card).",
+    "sourceUrl": "https://bellasara.wiki.gg/wiki/Native_Lights"
+  },
+  {
+    "setSlug": "native-lights-eu",
+    "name": "Keetowah",
+    "numberRaw": "unnumbered (promo)",
+    "language": null,
+    "artist": null,
+    "cardType": "promo",
+    "finish": null,
+    "note": "Promo card. Known language (porteuse-connaissance-directe, 08/12/2026): English only. Part of the International/UK Native Lights set (wiki states separate /65 English International and /65 UK English galleries, not yet transcribed card-by-card).",
     "sourceUrl": "https://bellasara.wiki.gg/wiki/Native_Lights"
   }
 ]

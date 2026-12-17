@@ -19,6 +19,24 @@
  * photos) avec les 10 cartes « équipement » et la carte de félicitations,
  * dont le code d'activation unique imprimé a été masqué : 57/57.
  *
+ * Native Lights (17/12/2026, D036) : contrairement aux séries précédentes,
+ * ces photos ne montrent que l'illustration (recadrée), sans bordure ni nom
+ * imprimé visible — association donc faite par ordre de prise de vue plutôt
+ * que par lecture du nom, avec confirmation explicite de la porteuse avant
+ * application (proposition envoyée, corrections reçues). Archive 4 (55
+ * photos HEIC, IMG_4757→IMG_4811) = les 55 cartes numérotées 1/55-55/55
+ * (Communes puis Rares) dans l'ordre déjà catalogué ; Archive 5 (17 photos,
+ * IMG_4814→IMG_4830) = leurs 17 versions brillantes S1/17-S17/17, même
+ * ordre. 2 photos envoyées séparément par WhatsApp le 14/12/2026,
+ * explicitement nommées par la porteuse : « Congratulations! Flower Basket »
+ * (promo déjà catalogué, native-lights) et « Keetowah » (nouvelle carte
+ * promo ajoutée pour native-lights-eu, anglais uniquement). Les 3 cartes
+ * promo de native-lights partageant un `numberRaw` vide (pas de numéro
+ * imprimé sur la page source), celui de Flower Basket a été rendu unique
+ * (`"unnumbered (promo)"`) pour permettre l'association photo, sans toucher
+ * aux 2 autres promos (toujours sans photo). Même traitement JPEG 640 px
+ * sans EXIF/GPS. Voir docs/11-DECISIONS-ET-RISQUES.md (D034-D036).
+ *
  * Clé : setSlug → numberRaw (identifiant stable de la carte dans cards.ts).
  */
 import generated from "./card-images.generated.json";
