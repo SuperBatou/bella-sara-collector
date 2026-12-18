@@ -703,12 +703,232 @@
     "unnumbered (promo)": {
       "src": "/images/cards/native-lights/promo-congratulations-flower-basket.jpg",
       "photo": "WhatsApp Image 2026-12-14 at 08.40.18.jpeg"
+    },
+    "unnumbered (promo) 2": {
+      "src": "/images/cards/native-lights/promo-keetowah.jpg",
+      "photo": "WhatsApp Image 2026-12-14 at 08.40.17.jpeg"
     }
   },
-  "native-lights-eu": {
-    "unnumbered (promo)": {
-      "src": "/images/cards/native-lights-eu/promo-keetowah.jpg",
-      "photo": "WhatsApp Image 2026-12-14 at 08.40.17.jpeg"
+  "magical-chibis": {
+    "1/55": {
+      "src": "/images/cards/magical-chibis/01-airy.jpg",
+      "photo": "IMG_5596.heic"
+    },
+    "2/55": {
+      "src": "/images/cards/magical-chibis/02-bella.jpg",
+      "photo": "IMG_5598.heic"
+    },
+    "3/55": {
+      "src": "/images/cards/magical-chibis/03-bella-and-sara.jpg",
+      "photo": "IMG_5599.heic"
+    },
+    "4/55": {
+      "src": "/images/cards/magical-chibis/04-bluebell.jpg",
+      "photo": "IMG_5600.heic"
+    },
+    "5/55": {
+      "src": "/images/cards/magical-chibis/05-bluma.jpg",
+      "photo": "IMG_5601.heic"
+    },
+    "6/55": {
+      "src": "/images/cards/magical-chibis/06-bubble-turtle.jpg",
+      "photo": "IMG_5602.heic"
+    },
+    "7/55": {
+      "src": "/images/cards/magical-chibis/07-bunnyfly.jpg",
+      "photo": "IMG_5603.heic"
+    },
+    "8/55": {
+      "src": "/images/cards/magical-chibis/08-chibis-boutique.jpg",
+      "photo": "IMG_5604.heic"
+    },
+    "9/55": {
+      "src": "/images/cards/magical-chibis/09-chuckle-puck.jpg",
+      "photo": "IMG_5605.heic"
+    },
+    "10/55": {
+      "src": "/images/cards/magical-chibis/10-citrustack.jpg",
+      "photo": "IMG_5606.heic"
+    },
+    "11/55": {
+      "src": "/images/cards/magical-chibis/11-cobalt-bear.jpg",
+      "photo": "IMG_5607.heic"
+    },
+    "12/55": {
+      "src": "/images/cards/magical-chibis/12-coral.jpg",
+      "photo": "IMG_5608.heic"
+    },
+    "13/55": {
+      "src": "/images/cards/magical-chibis/13-crimson.jpg",
+      "photo": "IMG_5609.heic"
+    },
+    "14/55": {
+      "src": "/images/cards/magical-chibis/14-emma-roland.jpg",
+      "photo": "IMG_5610.heic"
+    },
+    "15/55": {
+      "src": "/images/cards/magical-chibis/15-fiona.jpg",
+      "photo": "IMG_5611.heic"
+    },
+    "16/55": {
+      "src": "/images/cards/magical-chibis/16-frostfire.jpg",
+      "photo": "IMG_5612.heic"
+    },
+    "17/55": {
+      "src": "/images/cards/magical-chibis/17-icicle.jpg",
+      "photo": "IMG_5613.heic"
+    },
+    "18/55": {
+      "src": "/images/cards/magical-chibis/18-islandar.jpg",
+      "photo": "IMG_5614.heic"
+    },
+    "19/55": {
+      "src": "/images/cards/magical-chibis/19-ivenna.jpg",
+      "photo": "IMG_5615.heic"
+    },
+    "20/55": {
+      "src": "/images/cards/magical-chibis/20-jewel.jpg",
+      "photo": "IMG_5616.heic"
+    },
+    "21/55": {
+      "src": "/images/cards/magical-chibis/21-leolynx.jpg",
+      "photo": "IMG_5617.heic"
+    },
+    "22/55": {
+      "src": "/images/cards/magical-chibis/22-lien.jpg",
+      "photo": "IMG_5618.heic"
+    },
+    "23/55": {
+      "src": "/images/cards/magical-chibis/23-lotus-hedgehog.jpg",
+      "photo": "IMG_5619.heic"
+    },
+    "24/55": {
+      "src": "/images/cards/magical-chibis/24-minty.jpg",
+      "photo": "IMG_5620.heic"
+    },
+    "25/55": {
+      "src": "/images/cards/magical-chibis/25-mireldis.jpg",
+      "photo": "IMG_5621.heic"
+    },
+    "26/55": {
+      "src": "/images/cards/magical-chibis/26-mote.jpg",
+      "photo": "IMG_5622.heic"
+    },
+    "27/55": {
+      "src": "/images/cards/magical-chibis/27-mustang.jpg",
+      "photo": "IMG_5623.heic"
+    },
+    "28/55": {
+      "src": "/images/cards/magical-chibis/28-myrfor.jpg",
+      "photo": "IMG_5624.heic"
+    },
+    "29/55": {
+      "src": "/images/cards/magical-chibis/29-nike.jpg",
+      "photo": "IMG_5625.heic"
+    },
+    "30/55": {
+      "src": "/images/cards/magical-chibis/30-pantheon.jpg",
+      "photo": "IMG_5626.heic"
+    },
+    "31/55": {
+      "src": "/images/cards/magical-chibis/31-philenia-true.jpg",
+      "photo": "IMG_5627.heic"
+    },
+    "32/55": {
+      "src": "/images/cards/magical-chibis/32-pink-lady.jpg",
+      "photo": "IMG_5628.heic"
+    },
+    "33/55": {
+      "src": "/images/cards/magical-chibis/33-purrwing-kitty.jpg",
+      "photo": "IMG_5629.heic"
+    },
+    "34/55": {
+      "src": "/images/cards/magical-chibis/34-rose-dragon.jpg",
+      "photo": "IMG_5630.heic"
+    },
+    "35/55": {
+      "src": "/images/cards/magical-chibis/35-sara.jpg",
+      "photo": "IMG_5631.heic"
+    },
+    "36/55": {
+      "src": "/images/cards/magical-chibis/36-shahazar.jpg",
+      "photo": "IMG_5632.heic"
+    },
+    "37/55": {
+      "src": "/images/cards/magical-chibis/37-shine-anders.jpg",
+      "photo": "IMG_5633.heic"
+    },
+    "38/55": {
+      "src": "/images/cards/magical-chibis/38-snowdreamer.jpg",
+      "photo": "IMG_5635.heic"
+    },
+    "39/55": {
+      "src": "/images/cards/magical-chibis/39-snowy-otter.jpg",
+      "photo": "IMG_5636.heic"
+    },
+    "40/55": {
+      "src": "/images/cards/magical-chibis/40-starlight.jpg",
+      "photo": "IMG_5637.heic"
+    },
+    "41/55": {
+      "src": "/images/cards/magical-chibis/41-starstone-otter.jpg",
+      "photo": "IMG_5638.heic"
+    },
+    "42/55": {
+      "src": "/images/cards/magical-chibis/42-steampoppo.jpg",
+      "photo": "IMG_5639.heic"
+    },
+    "43/55": {
+      "src": "/images/cards/magical-chibis/43-sunflower.jpg",
+      "photo": "IMG_5640.heic"
+    },
+    "44/55": {
+      "src": "/images/cards/magical-chibis/44-sweetpea-reindeer.jpg",
+      "photo": "IMG_5641.heic"
+    },
+    "45/55": {
+      "src": "/images/cards/magical-chibis/45-tassel-mouse.jpg",
+      "photo": "IMG_5642.heic"
+    },
+    "46/55": {
+      "src": "/images/cards/magical-chibis/46-tea-leaf-panda.jpg",
+      "photo": "IMG_5643.heic"
+    },
+    "47/55": {
+      "src": "/images/cards/magical-chibis/47-thunder.jpg",
+      "photo": "IMG_5644.heic"
+    },
+    "48/55": {
+      "src": "/images/cards/magical-chibis/48-tiara.jpg",
+      "photo": "IMG_5645.heic"
+    },
+    "49/55": {
+      "src": "/images/cards/magical-chibis/49-tomtomme.jpg",
+      "photo": "IMG_5646.heic"
+    },
+    "50/55": {
+      "src": "/images/cards/magical-chibis/50-twinkle-imp.jpg",
+      "photo": "IMG_5647.heic"
+    },
+    "51/55": {
+      "src": "/images/cards/magical-chibis/51-ursa-minor.jpg",
+      "photo": "IMG_5648.heic"
+    },
+    "52/55": {
+      "src": "/images/cards/magical-chibis/52-valeryk-husky.jpg",
+      "photo": "IMG_5649.heic"
+    },
+    "53/55": {
+      "src": "/images/cards/magical-chibis/53-rainbow-wheebee.jpg",
+      "photo": "IMG_5650.heic"
+    },
+    "54/55": {
+      "src": "/images/cards/magical-chibis/54-whiffle-bear.jpg",
+      "photo": "IMG_5651.heic"
+    },
+    "55/55": {
+      "src": "/images/cards/magical-chibis/55-wings.jpg",
+      "photo": "IMG_5652.heic"
     }
   }
 }

@@ -6,7 +6,7 @@ import { formatDateLabel, setsWithPromosFirst, setsWithPromosLast } from "@/data
 import { getCountableCardsForSet } from "@/data/cards";
 import { countOwnedForSet } from "@/lib/ownership";
 import { useLocale } from "@/i18n/LanguageContext";
-import { PROMOS_FIRST_STORAGE_KEY } from "@/lib/preferences";
+import { promosFirstStorageKey } from "@/lib/preferences";
 import { clearQuickChoice } from "@/lib/quick-language";
 
 export function SeriesList() {
@@ -15,7 +15,7 @@ export function SeriesList() {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(PROMOS_FIRST_STORAGE_KEY);
+    const stored = window.localStorage.getItem(promosFirstStorageKey("home"));
     if (stored === "1") setPromosFirst(true);
     setHydrated(true);
     // Retour sur la page de toutes les séries : on réinitialise le raccourci
@@ -25,7 +25,7 @@ export function SeriesList() {
 
   useEffect(() => {
     if (!hydrated) return;
-    window.localStorage.setItem(PROMOS_FIRST_STORAGE_KEY, promosFirst ? "1" : "0");
+    window.localStorage.setItem(promosFirstStorageKey("home"), promosFirst ? "1" : "0");
   }, [promosFirst, hydrated]);
 
   const sets = useMemo(

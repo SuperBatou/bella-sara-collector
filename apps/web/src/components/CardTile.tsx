@@ -104,6 +104,20 @@ export function CardTile({
   }
 
   /**
+   * Clic sur le bouton ✓ de la vignette (grille de cartes). Quand la série
+   * documente ses langues (D026), une carte peut être possédée dans
+   * plusieurs langues à la fois : ce bouton ne décoche donc jamais
+   * directement dans ce cas, il (re)propose toujours d'ajouter une langue,
+   * qu'elle soit déjà possédée ou non — pour retirer complètement une carte
+   * déjà possédée, ouvrir sa fiche et décocher "je la possède" (ou chaque
+   * langue individuellement). Sans langues documentées pour la série : coche
+   * simple comme avant. Demande de la porteuse du 18/12/2026 (D038).
+   */
+  function handleTileCheckClick() {
+    requestOwned(availableLanguages ? true : !owned);
+  }
+
+  /**
    * Coche/décoche "possédée". Quand la série documente ses langues (D026),
    * cocher ouvre une petite modale de choix de langue — sur la grille de
    * cartes, pas seulement dans la fiche détaillée (demande du 07/12/2026) —
@@ -193,10 +207,22 @@ export function CardTile({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => requestOwned(!owned)}
+            onClick={handleTileCheckClick}
             aria-pressed={owned}
-            aria-label={owned ? t("card.removeOwned") : t("card.markOwned")}
-            title={owned ? t("card.removeOwned") : t("card.markOwned")}
+            aria-label={
+              owned
+                ? availableLanguages
+                  ? t("card.addLanguage")
+                  : t("card.removeOwned")
+                : t("card.markOwned")
+            }
+            title={
+              owned
+                ? availableLanguages
+                  ? t("card.addLanguage")
+                  : t("card.removeOwned")
+                : t("card.markOwned")
+            }
             className={`flex h-7 w-7 items-center justify-center rounded-md border text-sm transition ${
               owned
                 ? "border-green-600 bg-green-500 text-white"

@@ -11,6 +11,15 @@
  * communiquée le 06/12/2026 (`porteuse-connaissance-directe` dans
  * services/etl/sources.json). Voir docs/11-DECISIONS-ET-RISQUES.md (D026).
  * Séries non listées ici : langues non documentées, pas de sélecteur affiché.
+ *
+ * Ajouts du 18/12/2026 : `magical-chibis` (D037) déduit directement des
+ * photos elle-même fournies (texte imprimé en allemand, vérifié sur un
+ * échantillon couvrant toute la série) ; `plushie-promos`, `puzzle-promos`,
+ * `happy-meal-promos`, `foals-2017-promos` (D038) d'après la connaissance
+ * directe de la porteuse. `toy-promos` et les séries "certificate" : une
+ * langue unique existe aussi mais n'est pas connue précisément —
+ * volontairement absentes d'ici plutôt que d'en deviner une (AGENTS.md
+ * règle 6).
  */
 
 export const SERIES_LANGUAGES: Record<string, string[]> = {
@@ -35,6 +44,11 @@ export const SERIES_LANGUAGES: Record<string, string[]> = {
   "the-best-of-bella-sara": ["English", "French", "Italian", "German", "Dutch"],
   "herds-from-north-of-north": ["English", "French", "Czech"],
   foals: ["English"],
+  "magical-chibis": ["German"],
+  "plushie-promos": ["English"],
+  "puzzle-promos": ["German"],
+  "happy-meal-promos": ["French"],
+  "foals-2017-promos": ["English"],
 };
 
 /** Langues connues pour une série, ou null si non documentées (pas de sélecteur). */

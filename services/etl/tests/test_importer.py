@@ -13,15 +13,15 @@ def test_seed_real_sets_and_idempotency(tmp_path):
     db=db_new(tmp_path)
     sets=bi.read_rows(bi.HERE/'data'/'seed_sets.csv')
     cards=bi.read_rows(bi.HERE/'data'/'seed_cards_wiki_excerpt.csv')
-    assert len(sets)==34
+    assert len(sets)==36
     bi.ingest_sets(db,'wiki-seed',sets)
-    assert db.execute('SELECT COUNT(*) FROM sets').fetchone()[0]==34
+    assert db.execute('SELECT COUNT(*) FROM sets').fetchone()[0]==36
     bi.ingest_cards(db,'wiki-seed',cards)
     assert db.execute('SELECT COUNT(*) FROM printings').fetchone()[0]==5
     second=bi.ingest_cards(db,'wiki-seed',cards)
     assert second['unchanged']==5 and second['created']==0
     assert db.execute('SELECT COUNT(*) FROM printings').fetchone()[0]==5
-    assert db.execute('SELECT COUNT(*) FROM source_versions').fetchone()[0]==39
+    assert db.execute('SELECT COUNT(*) FROM source_versions').fetchone()[0]==41
     db.close()
 
 

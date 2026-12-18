@@ -7,11 +7,28 @@ import { LanguageChoiceModal } from "@/components/LanguageChoiceModal";
 import { useLocale } from "@/i18n/LanguageContext";
 import { formatDateLabel, type CardSet } from "@/data/sets";
 import type { CardReference } from "@/data/cards";
-import { PROMOS_FIRST_STORAGE_KEY } from "@/lib/preferences";
+import { promosFirstStorageKey } from "@/lib/preferences";
 import { setCardOwned, setCardLanguageOwned } from "@/lib/ownership";
 import { setCardWishlisted } from "@/lib/wishlist";
 import { getAvailableLanguages } from "@/data/series-languages";
 import { recordChoice, type LanguageChoice } from "@/lib/quick-language";
+import { GROUP_GAP_AFTER } from "@/data/card-group-gaps";
+
+/**
+ * Découpe une liste de cartes en sous-groupes contigus, avec un espace visuel
+ * entre chaque, aux endroits marqués par `GROUP_GAP_AFTER` pour cette série
+ * (demande du 18/12/2026, D038). Sans marqueur pour la série : un seul groupe.
+ */
+function splitIntoVisualGroups(setSlug: string, cards: CardReference[]): CardReference[][] {
+  const gapAfter = GROUP_GAP_AFTER[setSlug];
+  if (!gapAfter) return [cards];
+  const groups: CardReference[][] = [[]];
+  for (const card of cards) {
+    groups[groups.length - 1].push(card);
+    if (gapAfter.has(card.numberRaw)) groups.push([]);
+  }
+  return groups.filter((g) => g.length > 0);
+}
 
 export function SeriesPageContent({
   set,
@@ -30,15 +47,15 @@ export function SeriesPageContent({
   const availableLanguages = getAvailableLanguages(set.slug);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(PROMOS_FIRST_STORAGE_KEY);
+    const stored = window.localStorage.getItem(promosFirstStorageKey(set.slug));
     if (stored === "1") setPromosFirst(true);
     setHydrated(true);
-  }, []);
+  }, [set.slug]);
 
   useEffect(() => {
     if (!hydrated) return;
-    window.localStorage.setItem(PROMOS_FIRST_STORAGE_KEY, promosFirst ? "1" : "0");
-  }, [promosFirst, hydrated]);
+    window.localStorage.setItem(promosFirstStorageKey(set.slug), promosFirst ? "1" : "0");
+  }, [promosFirst, hydrated, set.slug]);
 
   const { mainCards, promoCards } = useMemo(() => {
     const main = cards.filter((c) => c.cardType !== "promo");
@@ -46,9 +63,14 @@ export function SeriesPageContent({
     return { mainCards: main, promoCards: promo };
   }, [cards]);
 
+  const mainSubGroups = useMemo(
+    () => splitIntoVisualGroups(set.slug, mainCards),
+    [set.slug, mainCards]
+  );
+
   const orderedGroups = promosFirst
-    ? [promoCards, mainCards]
-    : [mainCards, promoCards];
+    ? [promoCards, ...mainSubGroups]
+    : [...mainSubGroups, promoCards];
 
   /**
    * Boutons "tout sélectionner" en tête de série (demande du 07/12/2026) :

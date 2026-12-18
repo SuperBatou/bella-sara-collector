@@ -61,6 +61,7 @@ const fr: Dict = {
 
   "card.openSheet": "Ouvrir la fiche de {name}",
   "card.markOwned": "Marquer comme possédée",
+  "card.addLanguage": "Ajouter une langue possédée",
   "card.removeOwned": "Retirer de la collection",
   "card.addWishlist": "Ajouter à la wishlist",
   "card.removeWishlist": "Retirer de la wishlist",
@@ -87,6 +88,8 @@ const fr: Dict = {
   "collection.empty":
     "Vous n'avez encore marqué aucune carte comme possédée. Depuis une série, cochez ✓ sous une carte pour l'ajouter ici.",
   "collection.ownedCount": "{count} possédée(s)",
+  "collection.sortByLanguage": "Trier par langue",
+  "collection.unspecifiedLanguage": "Langue non précisée",
 
   "wishlist.title": "Ma wishlist",
   "wishlist.count": "{count} carte(s) recherchée(s), pas encore possédée(s)",
@@ -166,6 +169,7 @@ const en: Dict = {
 
   "card.openSheet": "Open the sheet for {name}",
   "card.markOwned": "Mark as owned",
+  "card.addLanguage": "Add an owned language",
   "card.removeOwned": "Remove from collection",
   "card.addWishlist": "Add to wishlist",
   "card.removeWishlist": "Remove from wishlist",
@@ -192,6 +196,8 @@ const en: Dict = {
   "collection.empty":
     "You haven't marked any card as owned yet. From a series, tick ✓ under a card to add it here.",
   "collection.ownedCount": "{count} owned",
+  "collection.sortByLanguage": "Sort by language",
+  "collection.unspecifiedLanguage": "Unspecified language",
 
   "wishlist.title": "My wishlist",
   "wishlist.count": "{count} card(s) wanted, not owned yet",
@@ -271,6 +277,7 @@ const it: Dict = {
 
   "card.openSheet": "Apri la scheda di {name}",
   "card.markOwned": "Segna come posseduta",
+  "card.addLanguage": "Aggiungi una lingua posseduta",
   "card.removeOwned": "Rimuovi dalla collezione",
   "card.addWishlist": "Aggiungi alla wishlist",
   "card.removeWishlist": "Rimuovi dalla wishlist",
@@ -297,6 +304,8 @@ const it: Dict = {
   "collection.empty":
     "Non hai ancora segnato nessuna carta come posseduta. Da una serie, spunta ✓ sotto una carta per aggiungerla qui.",
   "collection.ownedCount": "{count} possedute",
+  "collection.sortByLanguage": "Ordina per lingua",
+  "collection.unspecifiedLanguage": "Lingua non precisata",
 
   "wishlist.title": "La mia wishlist",
   "wishlist.count": "{count} carta/e cercata/e, non ancora posseduta/e",
@@ -376,6 +385,7 @@ const nl: Dict = {
 
   "card.openSheet": "Fiche van {name} openen",
   "card.markOwned": "Markeren als bezit",
+  "card.addLanguage": "Een bezeten taal toevoegen",
   "card.removeOwned": "Verwijderen uit collectie",
   "card.addWishlist": "Toevoegen aan verlanglijst",
   "card.removeWishlist": "Verwijderen uit verlanglijst",
@@ -402,6 +412,8 @@ const nl: Dict = {
   "collection.empty":
     "Je hebt nog geen enkele kaart als bezit gemarkeerd. Vink vanuit een serie ✓ aan onder een kaart om die hier toe te voegen.",
   "collection.ownedCount": "{count} in bezit",
+  "collection.sortByLanguage": "Sorteren op taal",
+  "collection.unspecifiedLanguage": "Taal niet gespecificeerd",
 
   "wishlist.title": "Mijn verlanglijst",
   "wishlist.count": "{count} kaart(en) gezocht, nog niet in bezit",
@@ -481,6 +493,7 @@ const de: Dict = {
 
   "card.openSheet": "Karteikarte von {name} öffnen",
   "card.markOwned": "Als besessen markieren",
+  "card.addLanguage": "Eine besessene Sprache hinzufügen",
   "card.removeOwned": "Aus der Sammlung entfernen",
   "card.addWishlist": "Zur Wunschliste hinzufügen",
   "card.removeWishlist": "Von der Wunschliste entfernen",
@@ -507,6 +520,8 @@ const de: Dict = {
   "collection.empty":
     "Du hast noch keine Karte als besessen markiert. Hake in einer Serie ✓ unter einer Karte an, um sie hier hinzuzufügen.",
   "collection.ownedCount": "{count} besessen",
+  "collection.sortByLanguage": "Nach Sprache sortieren",
+  "collection.unspecifiedLanguage": "Sprache nicht angegeben",
 
   "wishlist.title": "Meine Wunschliste",
   "wishlist.count": "{count} Karte(n) gesucht, noch nicht im Besitz",
